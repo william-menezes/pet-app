@@ -59,7 +59,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
   quatro vídeos; rodar o script duas vezes não muda nada (`git status` limpo).
 - [ ] T003 [P] [FE] `src/app/models/pet-limits.ts` com `PET_NAME_MAX = 40`; `core/pets/pet.service.ts` passa a
   reexportá-lo (research R12). **Feito quando**: testes atuais verdes, sem nenhuma edição neles.
-- [ ] T004 [P] [QA] Criar `execution-log.md` e registrar as linhas de base: saída do `check:bundle` (tamanho gzip
+- [x] T004 [P] [QA] Criar `execution-log.md` e registrar as linhas de base: saída do `check:bundle` (tamanho gzip
   da rota da tag e da rota `/` atual) e o commit medido. **Feito quando**: números anotados.
 
 **Checkpoint**: mídia gerada, linha de base anotada.
@@ -80,7 +80,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 
   **Feito quando**: teste unitário do botão (sem destino: clicar não navega e não lança erro; com destino: vira
   link) e do serviço de movimento (reduzido não liga nada; pausa reflete em `data-motion`); `/` pré-renderiza.
-- [ ] T006 [P] [QA] Rotas reservadas e cabeçalhos (`contracts/routes-and-assets.contract.md` §1):
+- [x] T006 [P] [QA] Rotas reservadas e cabeçalhos (`contracts/routes-and-assets.contract.md` §1):
   - `app.routes.spec.ts` lê o primeiro nível de `public/` e acrescenta as entradas à regra do Princípio VIII;
   - `scripts/security/check-headers.mjs` ganha as amostras novas.
 
