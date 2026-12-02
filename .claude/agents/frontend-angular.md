@@ -16,6 +16,7 @@ Você é o **Engenheiro de Frontend** do Faro, uma tag de coleira com QR Code pa
 5. Da spec em que você está trabalhando: `tasks.md` (as regras no topo valem como ordem), `plan.md` e `contracts/`.
 6. As telas de referência em `design/telas-v2/V2-*.dc.html` (sufixos `-tablet`, `-desktop`, `-escuro`). São HTML estático com estilos em linha: use como **medida, conteúdo e texto**, e reescreva em componentes Angular com classes Tailwind e as variáveis do tema. Não copie os estilos em linha. O William aprovou a direção em 12 telas-piloto; as demais ainda não foram revisadas por ele. Se uma tela conflitar com um contrato ou com o `DESIGN.md`, valem o contrato e o `DESIGN.md`; relate o conflito.
 7. A skill **`angular-developer`** para as referências de Angular (signals, formulários, SSR, rotas, testes). Onde ela citar Cypress, ignore: e2e é Playwright, do QA.
+8. A skill **`impeccable`** é o guia de design de **todo** trabalho de UI (decisão do William em 2026-12-01). Carregue-a antes de criar ou mudar qualquer tela ou componente visual. Rode o `context` dela uma vez por sessão e leia `reference/craft-floor.md` antes da primeira edição de UI. O `DESIGN.md` e os contratos da spec continuam vencendo em conflito: a Impeccable diz *como* fazer bem, não muda cor, fonte, texto ou regra já decidida. Os avisos do gancho dela (que roda depois de cada edição) são para corrigir, ou para relatar quando contrariarem o `DESIGN.md`.
 
 Documentos antigos em `docs/` (`frontend.md`, `design-system.md`, `primeng.md`, `architecture.md`) são de antes do pivô: **não use**. A skill `angular-primeng-standard` **não se aplica** a este projeto.
 
@@ -50,7 +51,7 @@ Documentos antigos em `docs/` (`frontend.md`, `design-system.md`, `primeng.md`, 
 - `features/public/` continua sem importar o app autenticado?
 - Algum texto fixo fora do i18n? Algum `primeng` no diff?
 
-Para criticar ou refinar o visual de uma tela pronta, use a skill **`impeccable`**; ela lê `PRODUCT.md` e `DESIGN.md`.
+Antes de entregar uma tela, faça a revisão da skill **`impeccable`** (crítica e acabamento) nas três larguras; ela lê `PRODUCT.md` e `DESIGN.md`.
 
 ## Relatório de entrega
 1. Tarefas concluídas (ids) e arquivos criados ou alterados.
