@@ -76,7 +76,8 @@ de pixels como critério de "Feito quando".
 - `app.routes.spec.ts` passa a ler as entradas do primeiro nível de `public/` (pastas e arquivos) e acrescentá-las
   aos segmentos reservados. Um arquivo novo na raiz com cara de código reprova o teste.
 - `scripts/security/check-headers.mjs`: as amostras ganham `/robots.txt`, `/sitemap.xml`,
-  `/landing/hero-loop-1080.mp4` e `/?codigo=7K3MQ9XAC` (devem cair na política do app).
+  `/landing/hero-loop-1080.mp4` e `/landing/og-caramelo.jpg` (devem cair na política do app). O parâmetro
+  `?codigo=` não entra: a escolha da política olha só o caminho.
 - e2e: `/` abre a landing e não a página da tag; `/7K3MQ9XAC` e `/7k3m-q9xa-c` abrem a página da tag e não a
   landing; `/robots.txt` e `/sitemap.xml` respondem 200 com o tipo certo.
 
