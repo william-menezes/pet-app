@@ -57,7 +57,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
   teto. Commit dos arquivos gerados. **Depende de T001.**
   **Feito quando**: todos os arquivos existem dentro do teto; `ffprobe` mostra **nenhuma** trilha de áudio nos
   quatro vídeos; rodar o script duas vezes não muda nada (`git status` limpo).
-- [ ] T003 [P] [FE] `src/app/models/pet-limits.ts` com `PET_NAME_MAX = 40`; `core/pets/pet.service.ts` passa a
+- [x] T003 [P] [FE] `src/app/models/pet-limits.ts` com `PET_NAME_MAX = 40`; `core/pets/pet.service.ts` passa a
   reexportá-lo (research R12). **Feito quando**: testes atuais verdes, sem nenhuma edição neles.
 - [x] T004 [P] [QA] Criar `execution-log.md` e registrar as linhas de base: saída do `check:bundle` (tamanho gzip
   da rota da tag e da rota `/` atual) e o commit medido. **Feito quando**: números anotados.

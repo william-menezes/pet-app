@@ -58,3 +58,7 @@ está acima da meta informativa de 100 kB (133,5 kB), antes desta feature.
 | hero-loop-1080.mp4 / .webm | 784,6 / 394,7 KB | 3 MB |
 
 - Ferramentas: ffmpeg 9.1 com `libaom-av1` (AVIF), `libwebp`, `mjpeg`, `libx264`, `libvpx-vp9`.
+
+## T003 — limite do nome do pet
+
+- `src/app/models/pet-limits.ts` (puro) exporta `PET_NAME_MAX = 40`; `core/pets/pet.service.ts` importa e reexporta. Nenhum teste editado: os 3 arquivos de teste de pets/novo pet passam (57 testes).
