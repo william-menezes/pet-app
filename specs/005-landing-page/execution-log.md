@@ -62,3 +62,35 @@ está acima da meta informativa de 100 kB (133,5 kB), antes desta feature.
 ## T003 — limite do nome do pet
 
 - `src/app/models/pet-limits.ts` (puro) exporta `PET_NAME_MAX = 40`; `core/pets/pet.service.ts` importa e reexporta. Nenhum teste editado: os 3 arquivos de teste de pets/novo pet passam (57 testes).
+
+## T005 — esqueleto da landing
+
+- `features/public/landing/`: `landing.ts` (raiz `landing-root faro-light`, atalho "Pular para o conteúdo", `<main id="conteudo">`),
+  `landing-cta.ts` (`LANDING_CTA = { href: null }` e o componente do botão com o disco de seta; `<button type="button">`
+  sem destino, `<a href>` com destino, `rel="noopener"` se externo), `landing-motion.ts` (MotionState: `reduced` ao vivo,
+  `paused`, `videoPaused`, `saveData`, `scrolled` por sentinela, revelação por `IntersectionObserver`; `data-motion`
+  e `data-reveal` na raiz; nada gravado no aparelho) e um componente por seção (marquee, site-header, hero,
+  code-entry, demo, why, rescue-band, faq, final-cta, site-footer), cada um só com o mínimo estrutural (`id` e
+  `data-testid` do contrato §1).
+- Mínimo de conteúdo que **não** é de uma tarefa futura: o `<h1>` da primeira tela leva provisoriamente o texto do
+  `og:title` do contrato ("Se ele se perder, a coleira fala por ele."), para a página ter um h1 e `landing-hero`
+  ficar visível no smoke. T009 define o título definitivo.
+- `src/styles.css`: bloco "Landing (005)" (altura do cabeçalho em `--landing-header-h`, `scroll-margin-top` das
+  âncoras, rolagem suave só com movimento permitido, revelação ao rolar, pausa de animações por `data-motion`).
+- Substituídos: `landing.html`, `landing.css` e `landing.spec.ts` provisórios. `e2e/smoke.spec.ts` agora espera `landing-hero`.
+- Não tocados: `rescue-view.*`, `public-layout.ts`, `public-footer.ts`.
+- Testes novos: `landing-cta.spec.ts` (sem destino não navega nem lança erro; com destino vira link),
+  `landing-motion.spec.ts` (reduzido não liga nada, acompanha ao vivo, pausa em `data-motion`, sentinela, nada no
+  aparelho), `landing.spec.ts` (marcos, ordem, âncoras).
+- Ajustes de lint: `data-cta` precisou de `[attr.data-cta]` (regra de i18n de atributos); o SVG usa classes
+  `[stroke-linecap:round]`.
+
+### Verificação da Fase 1/2 parcial (T002, T003, T005)
+
+- `npm run lint`: ok. `npm test -- --watch=false` (PowerShell): 128 arquivos, 1340 testes passam (linha de base: 126 e 1325).
+- `npm run build`, `check:ui` (stack, boundary), `check:bundle`, `check:headers`, `check:templates`: ok.
+- `check:bundle` (gzip): pacote inicial 106,5 kB; **rota da tag 132,7 kB** (linha de base 133,5; teto 134,5);
+  **rota `/` 108,5 kB** (linha de base 123,2 kB, com o provisório); não encontrada 123,5 kB.
+- `npx playwright test e2e/smoke.spec.ts`: 1 passou.
+- O HTML pré-renderizado de `/` traz todos os `data-testid` do contrato §1 que existem nesta fase e `data-motion="on"`,
+  sem `data-reveal`.

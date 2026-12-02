@@ -68,7 +68,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 
 ## Phase 2: Foundational (bloqueia todas as histórias)
 
-- [ ] T005 [FE] Esqueleto da landing em `features/public/landing/` substituindo o componente provisório:
+- [x] T005 [FE] Esqueleto da landing em `features/public/landing/` substituindo o componente provisório:
   - estrutura e ordem das seções, `id` de âncora, marcos e o atalho "Pular para o conteúdo" (contrato §1),
     com cada seção como componente vazio;
   - tema claro forçado na raiz;

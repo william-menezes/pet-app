@@ -1,0 +1,70 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+
+import { ZardButtonComponent } from '@/shared/components/button';
+
+/**
+ * Destino único de todo "Quero a tag" da landing (FR-012).
+ * `null` = os botões aparecem e não fazem nada, sem erro. Ligar o destino depois é mudar só esta linha.
+ * TODO(CTA_DESTINATION)
+ */
+export const LANDING_CTA: { href: string | null } = { href: null };
+
+/**
+ * "Quero a tag" (DESIGN.md, "Landing"): botão principal lima, texto tinta, Outfit 600, 56px, com um disco
+ * tinta de 40px na ponta e uma seta lima dentro. O disco é decorativo; a seta anda 3px no hover, e não anda
+ * com "reduzir movimento". Sem destino é um `<button type="button">` sem ação; com destino, um `<a href>`.
+ */
+@Component({
+  selector: 'app-landing-cta',
+  imports: [NgTemplateOutlet, ZardButtonComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'inline-flex' },
+  template: `
+    @if (href(); as destination) {
+      <a
+        z-button
+        zSize="lg"
+        class="group pr-2 pl-6"
+        [href]="destination"
+        [attr.rel]="external() ? 'noopener' : null"
+        [attr.data-cta]="'quero-a-tag'"
+        [attr.data-testid]="testId()">
+        {{ label() }}
+        <ng-container *ngTemplateOutlet="disc" />
+      </a>
+    } @else {
+      <button
+        z-button
+        zSize="lg"
+        type="button"
+        class="group pr-2 pl-6"
+        [attr.data-cta]="'quero-a-tag'"
+        [attr.data-testid]="testId()">
+        {{ label() }}
+        <ng-container *ngTemplateOutlet="disc" />
+      </button>
+    }
+
+    <ng-template #disc>
+      <span aria-hidden="true" class="grid size-10 place-items-center rounded-full bg-ink text-primary">
+        <svg
+          viewBox="0 0 20 20"
+          class="size-5 [stroke-linecap:round] [stroke-linejoin:round] transition-transform duration-150 group-hover:translate-x-[3px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2">
+          <path d="M4 10h11M11 5l5 5-5 5" />
+        </svg>
+      </span>
+    </ng-template>
+  `,
+})
+export class LandingCta {
+  /** `data-testid` do botão (`landing-header-cta`, `landing-hero-cta`, `landing-demo-cta`, `landing-final-cta`). */
+  readonly testId = input.required<string>();
+  readonly label = input($localize`Quero a tag`);
+
+  protected readonly href = computed(() => LANDING_CTA.href);
+  protected readonly external = computed(() => /^https?:\/\//i.test(LANDING_CTA.href ?? ''));
+}

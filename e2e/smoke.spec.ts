@@ -7,5 +7,5 @@ import { test, expect } from '@playwright/test';
 test('landing pública responde e renderiza o app', async ({ page }) => {
   const response = await page.goto('/');
   expect(response?.ok()).toBeTruthy();
-  await expect(page.locator('[data-testid="public-landing"]')).toBeVisible();
+  await expect(page.locator('[data-testid="landing-hero"]')).toBeVisible();
 });

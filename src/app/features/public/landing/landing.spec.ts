@@ -1,25 +1,55 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { Landing } from './landing';
 
 describe('Landing', () => {
-  let component: Landing;
-  let fixture: ComponentFixture<Landing>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Landing],
-      providers: [provideRouter([])],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(Landing);
-    component = fixture.componentInstance;
+  async function render() {
+    await TestBed.configureTestingModule({ imports: [Landing], providers: [provideRouter([])] }).compileComponents();
+    const fixture = TestBed.createComponent(Landing);
     await fixture.whenStable();
+    return fixture.nativeElement as HTMLElement;
+  }
+  const byId = (el: HTMLElement, id: string) => el.querySelector(`[data-testid="${id}"]`);
+
+  it('tem os marcos, o atalho e um único h1', async () => {
+    const el = await render();
+    expect(el.querySelector('main#conteudo')).not.toBeNull();
+    expect(el.querySelector('header')).not.toBeNull();
+    expect(el.querySelector('footer')).not.toBeNull();
+    expect(el.querySelectorAll('h1').length).toBe(1);
+    expect(byId(el, 'landing-skip')?.getAttribute('href')).toBe('#conteudo');
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('segue a ordem do contrato e as âncoras', async () => {
+    const el = await render();
+    const order = [
+      'landing-marquee',
+      'landing-header',
+      'landing-hero',
+      'landing-code',
+      'landing-demo',
+      'landing-why',
+      'landing-rescue-band',
+      'landing-faq',
+      'landing-final',
+      'landing-footer',
+    ];
+    const nodes = order.map((id) => byId(el, id) as Element);
+    nodes.forEach((n, i) => expect(n, order[i]).not.toBeNull());
+    for (let i = 1; i < nodes.length; i++) {
+      expect(nodes[i - 1].compareDocumentPosition(nodes[i]) & Node.DOCUMENT_POSITION_FOLLOWING, order[i]).toBeTruthy();
+    }
+    expect(byId(el, 'landing-code')?.id).toBe('achou-um-pet');
+    expect(byId(el, 'landing-demo')?.id).toBe('demonstracao');
+    expect(byId(el, 'landing-why')?.id).toBe('por-que');
+    expect(byId(el, 'landing-faq')?.id).toBe('perguntas');
+  });
+
+  it('a raiz é sempre clara e nada fica escondido antes da hidratação', async () => {
+    const el = await render();
+    const root = el.querySelector('.landing-root') as HTMLElement;
+    expect(root.classList.contains('faro-light')).toBe(true);
+    expect(root.hasAttribute('data-reveal')).toBe(false);
   });
 });

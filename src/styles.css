@@ -352,3 +352,32 @@
     }
   }
 }
+
+/* Landing (005). Tudo é visível por padrão: o JS só liga data-reveal depois da hidratação e com movimento
+   permitido. A altura do cabeçalho alimenta o scroll-margin-top das âncoras. */
+.landing-root {
+  --landing-header-h: 4rem;
+}
+.landing-root [id] {
+  scroll-margin-top: calc(var(--landing-header-h) + 1rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing-root) {
+    scroll-behavior: smooth;
+  }
+}
+.landing-root[data-reveal='on'] [data-reveal-item] {
+  transition:
+    opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.landing-root[data-reveal='on'] [data-reveal-item]:not([data-seen]) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+/* "Pausar animações": para a faixa rolante e os elementos flutuantes. */
+.landing-root[data-motion='paused'] *,
+.landing-root[data-motion='paused'] ::before,
+.landing-root[data-motion='paused'] ::after {
+  animation-play-state: paused !important;
+}
