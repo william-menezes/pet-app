@@ -209,7 +209,10 @@ O que está impresso é para sempre. Nada aqui muda sem aprovação explícita d
 - **Outfit** em títulos e botões; **Inter** no texto.
 - WhatsApp e Google usam o ícone oficial da empresa.
 - As telas de referência são as páginas "MVP v2" do canvas *Faro · Telas do MVP*, com cópia em `design/telas-v2/`. A direção foi aprovada em 12 telas-piloto; as demais ainda não foram revisadas pelo William. Em conflito, `DESIGN.md` e os contratos vencem a tela.
-- Para criticar ou refinar UI, use a skill **`impeccable`**.
+- A skill **`impeccable`** (4.13.0, em `.claude/skills/impeccable/`) é o guia de design de **todo** trabalho de
+  UI: carregue antes de criar ou mudar telas e use para criticar e refinar. O gancho dela (em
+  `.claude/settings.local.json`) roda o detector depois de cada edição. Em conflito, `DESIGN.md` e os contratos
+  vencem. Telemetria desligada. Atualizar: `npx impeccable@<versão> update`.
 
 ## Code Style
 
@@ -233,7 +236,7 @@ O que está impresso é para sempre. Nada aqui muda sem aprovação explícita d
 ## Fases
 
 - **MVP (em andamento)**: `001-login` (feito, em PrimeNG) · `002-ui-zardui` · `003-tag-qr` ·
-  `004-conta-tutor`.
+  `004-conta-tutor` · `005-landing-page` (landing em `/`).
 - **Fase 2**: carteira de saúde (vacinas, remédios, consultas, documentos) + lembretes.
 - **Depois, sem ordem**: emergência, família e cuidadores, peso, relatório para o veterinário.
 - **Ideia, sem compromisso**: checagem de sintomas por IA.
@@ -264,6 +267,10 @@ Pipeline em [docs/dev-pipeline.md](docs/dev-pipeline.md). Specs, planos e tarefa
 - 2026-11-21: Decisões de marca e produto fechadas em entrevista ([docs/decisoes-pivo.md](docs/decisoes-pivo.md)): lima como cor de ação, navy `#25337A`, Outfit, responsivo em três larguras, tema escuro só no app do tutor, sem service worker, SMS para confirmar celular. Telas "MVP v2" (87) e design system revisados no Claude Design.
 - 2026-11-21 (retomada): William confirmou as decisões das specs, com duas mudanças (WhatsApp começa marcado na ativação, com aviso; excluir conta mantém o PIN). Constituição **v2.1.0**. Logo em Outfit, `tools/tag-generator/gerar_tags.py` e o lote-001 entregues. Implementação **liberada**, começando pela `002`.
 - 2026-11-21: **Spec `002-ui-zardui` executada**: PrimeNG, PrimeIcons e `@primeuix/themes` saíram; ZardUI + Tailwind v4 com tema único em `src/styles.css`, componentes próprios em `shared/components/faro/`, cascas em `shared/shells/`, tema escuro só na casca do tutor, login refeito, service worker removido (arquivo de desligamento em `public/`), ícones do app a partir do focinho. Detalhe em `specs/002-ui-zardui/execution-log.md`.
+- 2026-12-01: Spec **`005-landing-page`** aprovada, com plano e tarefas (branch a partir da `003-tag-qr`).
+  `DESIGN.md` ganhou a seção "Landing" (padrões só da página inicial). A demonstração mostra a própria
+  página de resgate numa moldura, por variantes `pub-md`/`pub-xl` que não mudam a página real. "Quero a
+  tag" sem destino por ora (`TODO(CTA_DESTINATION)`). Mídia original em `design/landing/` (fora do git).
 - 2026-11-21: `CLAUDE.md` reescrito; `DESIGN.md` e `PRODUCT.md` criados; specs **`002-ui-zardui`**, **`003-tag-qr`** e **`004-conta-tutor`** criadas com plano e tarefas; subagentes reduzidos a três (backend, frontend, QA) e reescritos para o pivô. Implementação ainda **não iniciada**.
 
 <!-- MANUAL ADDITIONS START -->

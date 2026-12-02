@@ -162,7 +162,8 @@ um elemento é simples: ele ajuda alguém a dar o próximo passo? Se não, sai.
 
 A interface é clara, direta e calorosa. A foto do pet é a protagonista. Uma única cor age, uma
 única cor marca seleção, e o texto grande fala na voz do pet. Não há decoração que não venha do
-próprio produto: o único motivo gráfico é o focinho do logo em escala gigante.
+próprio produto: o único motivo gráfico é o focinho do logo em escala gigante. A exceção é a
+landing (`/`), que tem padrões de marketing próprios, descritos em "Landing", e que não saem dela.
 
 As telas de referência são as páginas "MVP v2" do canvas *Faro · Telas do MVP* no Claude Design
 (87 telas: 25 telas em celular, tablet e desktop, mais 12 versões escuras do app do tutor), com
@@ -324,6 +325,55 @@ Formas redondas e amigáveis, vindas do próprio focinho.
 - **Foco**: anel de 2px em tinta com folga branca de 2px (no escuro, anel claro).
 - **Movimento**: transições de ~150ms em cor e borda; respeitar `prefers-reduced-motion`.
 
+## Landing (só na página inicial `/`)
+
+A landing apresenta a tag a quem ainda não a tem. Para isso ela usa alguns padrões de marketing que
+**não existem em nenhuma outra tela**: nem na página de resgate, nem no app, nos fluxos, na conta
+ou no admin. As regras de cor, tipo, foco e contraste acima continuam valendo. Aprovado pelo William
+em 2026-12-01 (spec `005-landing-page`).
+
+- **Botão com disco de seta**: o botão principal de sempre (pílula lima, texto tinta, Outfit 600,
+  56px) com um disco tinta de 40px na ponta direita e uma seta lima dentro (7,8:1). O disco é
+  decorativo. O mesmo botão vale sobre fundo claro e sobre o noturno (lima sobre `#0E1336` tem
+  8,4:1). No hover a seta anda 3px para a direita; com `prefers-reduced-motion`, não anda.
+- **Primeira tela emoldurada**: painel noturno (`#0E1336`, navy 900, o mesmo fundo do vídeo), raio
+  de 28px no celular e 32px a partir do tablet, com uma margem do fundo da página em volta. Texto
+  branco; texto secundário `#DADFF0`. A ação secundária ("Ver como funciona") é um link de texto
+  branco sublinhado.
+- **Noturno como fundo**: só na primeira tela, na faixa rolante e no rodapé da landing. Não é tema
+  escuro: a landing é clara em qualquer preferência do aparelho.
+- **Lima como texto**: só sobre noturno (8,4:1) ou navy 700 (5,3:1), em Outfit 600 ou mais. Sobre
+  branco continua proibido.
+- **Faixa rolante**: faixa noturno de 36–40px no topo, texto lima em Outfit 600 de 15px, itens
+  separados por "·", rolando devagar. Para com o ponteiro ou o foco em cima e com o controle de
+  pausa; fica parada com `prefers-reduced-motion`.
+- **Rabiscos de traço**: traços à mão em lima, de 3–4px, com pontas redondas, desenhados uma vez ao
+  abrir a página (até 2 s). Só sobre noturno ou navy, nunca sobre branco. No máximo um grupo por
+  seção, nunca sobre texto. São decorativos.
+- **Seções alternadas com borda curva**: seções brancas e em fundo (`#F7F8F8`), alternadas. Cada
+  seção sobe sobre a anterior com os cantos de cima arredondados: 32px no celular, 48px no desktop.
+  A chamada final tem a foto recortada com a borda de cima em arco.
+- **Focinho e pedaços de QR flutuando**: só em "Por que o Faro". Os pedaços de QR repetem o desenho
+  da etiqueta (módulos em ponto e olhos arredondados). Sobre fundo claro, em navy 200 (`#B8C0E2`);
+  sobre noturno, em lima. Flutuam devagar (ciclo de 6 a 10 s, até 8px), param com o controle de
+  pausa e ficam parados com `prefers-reduced-motion`. Nunca atrás de texto corrido.
+- **Moldura de celular** (demonstração): a página de resgate dentro de um aparelho desenhado, com
+  corpo noturno de 10–12px e raio externo de 44px, sem entalhe e sem botões laterais realistas.
+  Acima dela, um selo neutro "Exemplo".
+- **Cartões de benefício**: os cartões do sistema (brancos, sem borda e sem sombra) com raio de
+  24px, ícone em quadrado, título e uma frase.
+- **Perguntas em acordeão**: linhas sobre branco separadas por divisor; pergunta em Outfit 600 de
+  18–20px em tinta, com um ícone de mais e menos em tinta à direita; resposta em Inter 16px. A linha
+  inteira é o alvo, com 56px ou mais.
+- **Cabeçalho fixo**: sem fundo sobre o topo da página; ao rolar, fundo branco com a sombra
+  Flutuante.
+- **Uma frase grande**: o display da landing é só o título da primeira tela. Os títulos de seção são
+  headline.
+- **Movimento**: entrada das seções ao rolar (opacidade e 16px de deslocamento, 400ms, uma vez só),
+  rabiscos, flutuação e faixa rolante. Tudo o que se move sozinho por mais de 5 s tem um controle
+  visível de pausa. Com `prefers-reduced-motion`, nada se move. Nenhum conteúdo fica invisível à
+  espera da animação.
+
 ## Do's and Don'ts
 
 **Faça**
@@ -343,3 +393,5 @@ Formas redondas e amigáveis, vindas do próprio focinho.
 - Não use overlay na página pública.
 - Não aplique o tema escuro na página de resgate, nos fluxos de conta e ativação ou no admin.
 - Não copie telas, textos ou motivos do app de referência (Bramble); ele inspirou princípios.
+- Não copie cores, fontes, textos ou ativos da landing usada como referência de estrutura.
+- Não leve os padrões da seção "Landing" para outras telas.
