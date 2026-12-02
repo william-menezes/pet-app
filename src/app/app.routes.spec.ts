@@ -1,3 +1,6 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter, type Route, type Routes } from '@angular/router';
@@ -106,6 +109,8 @@ describe('app.routes (T024)', () => {
     );
     // `api` é do servidor Express (src/server.ts), não do roteador: também entra na regra.
     ['api', 'app', 'admin', 'auth', 'ativar', 'legal', 'dev', 'novo-pet', 'vincular'].forEach((s) => firstSegments.add(s));
+    // Cada entrada do primeiro nível de `public/` (pastas e arquivos) é servida na raiz do domínio.
+    readdirSync(join(process.cwd(), 'public')).forEach((entry) => firstSegments.add(entry));
     expect(firstSegments.size).toBeGreaterThan(5);
     for (const segment of firstSegments) {
       expect(looksLikeTagCode(segment), `"${segment}" parece um código de tag`).toBe(false);

@@ -48,6 +48,10 @@ const SAMPLE_PATHS = [
   '/123456789012',
   '/recuperar-senha',
   '/nao-existe',
+  '/robots.txt',
+  '/sitemap.xml',
+  '/landing/hero-loop-1080.mp4',
+  '/landing/og-caramelo.jpg',
 ];
 
 /** `:code(RE)` da Vercel vira o grupo `(RE)`; o resto dos `source` usados aqui já é regex. */
