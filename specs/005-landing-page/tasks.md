@@ -51,7 +51,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
   *Feito em 2026-12-01 (ffmpeg 9.1, full build). O winget não atualiza o PATH de sessões já abertas: o
   executável está em `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin\`.
   O script da T002 aceita `FFMPEG` e `FFPROBE` como variáveis de ambiente, com o `PATH` como alternativa.*
-- [ ] T002 [FE] `scripts/landing-assets/build.mjs`: gera `public/landing/` a partir de `design/landing/`
+- [x] T002 [FE] `scripts/landing-assets/build.mjs`: gera `public/landing/` a partir de `design/landing/`
   (`caramelo-loop.mp4`, `caramelo-retrato.jpg`), com a lista, os formatos e os tetos de `research.md` R7 e
   `contracts/routes-and-assets.contract.md` §3. Vídeos com `-an` e `+faststart`. Falha se um arquivo passar do
   teto. Commit dos arquivos gerados. **Depende de T001.**
