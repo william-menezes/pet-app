@@ -94,3 +94,33 @@ está acima da meta informativa de 100 kB (133,5 kB), antes desta feature.
 - `npx playwright test e2e/smoke.spec.ts`: 1 passou.
 - O HTML pré-renderizado de `/` traz todos os `data-testid` do contrato §1 que existem nesta fase e `data-motion="on"`,
   sem `data-reveal`.
+
+## T007 a T014 — User Story 1 (faixa, cabeçalho, primeira tela, vídeo, "Por que o Faro", faixa de resgate, chamada final, rodapé)
+
+- Arquivos: `marquee/marquee.ts`, `site-header/site-header.ts`, `hero/hero.ts`, `why/why.ts` (+ `why/qr-piece.ts`),
+  `rescue-band/rescue-band.ts`, `final-cta/final-cta.ts`, `site-footer/site-footer.ts`, um `.spec.ts` por componente;
+  `landing-cta.ts` ganhou a entrada `compact` (botão de 44px no cabeçalho); `faro-icons.ts` ganhou `battery`, `pause` e
+  `play` (o teste de contagem de ícones passou de 32 para 35); `styles.css` ganhou os keyframes da faixa, dos rabiscos e
+  da flutuação (todos com `animation: none` em "reduzir movimento").
+- Vídeo (R6): `<video>` sai do HTML sem `src` e sem `autoplay`. As fontes entram depois da hidratação **e depois da
+  imagem da primeira tela ter carregado** (evento `load` ou `error`), só sem "reduzir movimento" nem `saveData`: WebM
+  antes do MP4, 720 abaixo de 768 px e 1080 acima. Aparece no `playing`; falha do `play()` ou da fonte volta à imagem.
+  Se a preferência mudar com a página aberta, para, tira as fontes e some.
+- Verificado no Chromium contra o servidor de produção (`dist/faro/server`): 390, 768 e 1440 px, sem rolagem
+  horizontal; com "reduzir movimento" nenhuma fonte de vídeo é criada e o botão de pausa não existe.
+  Primeira tela em 390x844: título, subtítulo, "Quero a tag" (base em y=441), "Ver como funciona" e o atalho do
+  código (base em y=545) cabem sem rolar. Capturas em `screens/us1-{390,768,1440}.png` (página inteira, com movimento).
+- Correções vindas das capturas: links do cabeçalho quebravam em duas linhas em 768 px (`whitespace-nowrap`, `px-3`);
+  pedaços de QR se sobrepunham em "Por que o Faro"; cantos da chamada final mostravam o fundo da página (agora sobe
+  sobre a faixa de resgate, como o rodapé sobe sobre a chamada); espaço vertical excessivo entre faixa e chamada.
+- Verificação: `npm run lint`, `npm test -- --watch=false` (135 arquivos, 1362 testes), `npm run build`, `check:ui`,
+  `check:headers`, `check:templates` e `npx playwright test e2e/smoke.spec.ts` passam.
+- `check:bundle` (gzip): pacote inicial 106,8 kB; **rota `/` 128,0 kB** (teto 170); **rota da tag 133,0 kB**
+  (linha de base 133,5; teto 134,5); não encontrada 123,8 kB.
+- Desvios e pontos para o William: (1) o atalho "Achou um pet? Digite o código" aparece em **todas** as larguras, não
+  some no desktop (o campo está logo abaixo da primeira tela, não dentro dela); (2) a faixa de resgate e a chamada
+  final são navy 700 e o focinho gigante lima só aparece a partir de `xl` na faixa; (3) as seções que "sobem" usam
+  margem negativa (-32/-48 px): a seção de **Perguntas (T025)** precisa manter `pb` de pelo menos 96 px, e a
+  demonstração (T023) e o campo do código (T017), se forem brancos, precisam de `pb` para a faixa de cantos curvos
+  de "Por que o Faro" não cobrir o conteúdo. `prettier --write` reformatou, por engano, `landing.ts`,
+  `landing-motion.ts` e os specs `landing*.spec.ts` (só quebra de linha); sem mudança de comportamento.

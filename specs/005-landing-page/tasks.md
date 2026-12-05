@@ -96,16 +96,16 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 **Goal**: primeira tela, cabeçalho, faixa, "Por que o Faro", faixa de resgate, chamada final e rodapé.
 **Independent Test**: abrir `/` num celular, seguir os links do cabeçalho e tocar nos quatro "Quero a tag".
 
-- [ ] T007 [US1] [FE] Faixa rolante com o botão "Pausar animações" (`DESIGN.md` "Landing"; research R9):
+- [x] T007 [US1] [FE] Faixa rolante com o botão "Pausar animações" (`DESIGN.md` "Landing"; research R9):
   - cópia duplicada com `aria-hidden`;
   - para com `:hover` e `:focus-within`;
   - parada com "reduzir movimento".
 
   **Feito quando**: teste de componente cobre o botão (`aria-pressed`, rótulo) e o `aria-hidden` da cópia.
-- [ ] T008 [US1] [FE] Cabeçalho (FR-010; contrato §2): logo oficial, três links para as âncoras (a partir de
+- [x] T008 [US1] [FE] Cabeçalho (FR-010; contrato §2): logo oficial, três links para as âncoras (a partir de
   `md`), "Entrar" (`/auth/login`) e "Quero a tag"; `sticky`; sombra pelo sentinela; `scroll-margin-top` nas
   seções. **Feito quando**: teste de componente cobre os links e o destino de "Entrar".
-- [ ] T009 [US1] [FE] Primeira tela, parte estática (FR-014, FR-015, FR-019, FR-020):
+- [x] T009 [US1] [FE] Primeira tela, parte estática (FR-014, FR-015, FR-019, FR-020):
   - painel noturno emoldurado;
   - `<picture>` com `hero-poster-*` (`fetchpriority="high"`, `width`/`height`);
   - título (`<h1>`), subtítulo, "Quero a tag" e "Ver como funciona" (`#demonstracao`);
@@ -114,7 +114,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 
   **Feito quando**: em 390×844, título, subtítulo, "Quero a tag", "Ver como funciona" e o atalho do código
   aparecem sem rolar (teste e2e da T015).
-- [ ] T010 [US1] [FE] Vídeo da primeira tela (research R6):
+- [x] T010 [US1] [FE] Vídeo da primeira tela (research R6):
   - fontes só depois da hidratação, se não houver "reduzir movimento" nem economia de dados;
   - 720 ou 1080 conforme a largura;
   - aparece no `playing`;
@@ -123,14 +123,14 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
   - falha deixa a imagem.
 
   **Feito quando**: teste de componente cobre o "não liga com reduzido/economia" e os estados do botão.
-- [ ] T011 [P] [US1] [FE] "Por que o Faro": quatro cartões (texto da spec), focinho e pedaços de QR flutuando,
+- [x] T011 [P] [US1] [FE] "Por que o Faro": quatro cartões (texto da spec), focinho e pedaços de QR flutuando,
   com pontos e olhos arredondados como na etiqueta, em navy 200 sobre fundo claro; parados com a pausa e com
   "reduzir movimento". **Feito quando**: teste de componente cobre os quatro cartões.
-- [ ] T012 [P] [US1] [FE] Faixa de resgate com o texto da spec. **Feito quando**: teste de componente cobre o
+- [x] T012 [P] [US1] [FE] Faixa de resgate com o texto da spec. **Feito quando**: teste de componente cobre o
   texto.
-- [ ] T013 [P] [US1] [FE] Chamada final: `cta-caramelo-*` recortada com a borda de cima em arco, texto e "Quero a
+- [x] T013 [P] [US1] [FE] Chamada final: `cta-caramelo-*` recortada com a borda de cima em arco, texto e "Quero a
   tag". **Feito quando**: teste de componente cobre o `alt` e o botão.
-- [ ] T014 [P] [US1] [FE] Rodapé noturno: `logo-full-dark.svg`, "Como funciona" (`#demonstracao`), "Perguntas",
+- [x] T014 [P] [US1] [FE] Rodapé noturno: `logo-full-dark.svg`, "Como funciona" (`#demonstracao`), "Perguntas",
   "Entrar", Termos (`/legal/termos`) e Privacidade (`/legal/privacidade`); **sem** contato e sem redes.
   **Feito quando**: teste de componente cobre os links e a ausência de contato.
 - [ ] T015 [US1] [QA] `e2e/landing.spec.ts`, parte US1, nas três larguras:
