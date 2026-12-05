@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  afterNextRender,
+  inject,
+  viewChild,
+} from '@angular/core';
 
 import { CodeEntry } from './code-entry/code-entry';
 import { Demo } from './demo/demo';
@@ -27,14 +34,20 @@ import { Why } from './why/why';
       #root
       class="landing-root faro-light relative bg-background"
       [attr.data-motion]="motion.mode()"
-      [attr.data-reveal]="motion.revealOn() ? 'on' : null">
-      <div #sentinel aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px"></div>
+      [attr.data-reveal]="motion.revealOn() ? 'on' : null"
+    >
+      <div
+        #sentinel
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-0 h-px"
+      ></div>
 
       <a
         href="#conteudo"
         class="absolute top-2 left-2 z-50 -translate-y-20 rounded-full bg-ink px-5 py-3 font-display font-semibold text-ink-foreground focus-visible:translate-y-0"
         data-testid="landing-skip"
-        i18n>
+        i18n
+      >
         Pular para o conteúdo
       </a>
 
@@ -62,6 +75,8 @@ export class Landing {
   private readonly sentinel = viewChild.required<ElementRef<HTMLElement>>('sentinel');
 
   constructor() {
-    afterNextRender(() => this.motion.init(this.root().nativeElement, this.sentinel().nativeElement));
+    afterNextRender(() =>
+      this.motion.init(this.root().nativeElement, this.sentinel().nativeElement),
+    );
   }
 }

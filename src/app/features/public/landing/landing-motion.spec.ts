@@ -120,7 +120,10 @@ describe('LandingMotion', () => {
 
   it('economia de dados desliga só o vídeo', () => {
     const motion = setup(false);
-    Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true });
+    Object.defineProperty(navigator, 'connection', {
+      value: { saveData: true },
+      configurable: true,
+    });
     try {
       motion.init(root, sentinel);
     } finally {
@@ -144,7 +147,11 @@ describe('LandingMotion', () => {
 
   it('não grava nada no aparelho', () => {
     const motion = setup(false);
-    const snapshot = () => [window.localStorage.length, window.sessionStorage.length, document.cookie];
+    const snapshot = () => [
+      window.localStorage.length,
+      window.sessionStorage.length,
+      document.cookie,
+    ];
     const before = snapshot();
     motion.init(root, sentinel);
     motion.togglePaused();

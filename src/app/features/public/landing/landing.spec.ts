@@ -5,7 +5,10 @@ import { Landing } from './landing';
 
 describe('Landing', () => {
   async function render() {
-    await TestBed.configureTestingModule({ imports: [Landing], providers: [provideRouter([])] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [Landing],
+      providers: [provideRouter([])],
+    }).compileComponents();
     const fixture = TestBed.createComponent(Landing);
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
@@ -38,7 +41,10 @@ describe('Landing', () => {
     const nodes = order.map((id) => byId(el, id) as Element);
     nodes.forEach((n, i) => expect(n, order[i]).not.toBeNull());
     for (let i = 1; i < nodes.length; i++) {
-      expect(nodes[i - 1].compareDocumentPosition(nodes[i]) & Node.DOCUMENT_POSITION_FOLLOWING, order[i]).toBeTruthy();
+      expect(
+        nodes[i - 1].compareDocumentPosition(nodes[i]) & Node.DOCUMENT_POSITION_FOLLOWING,
+        order[i],
+      ).toBeTruthy();
     }
     expect(byId(el, 'landing-code')?.id).toBe('achou-um-pet');
     expect(byId(el, 'landing-demo')?.id).toBe('demonstracao');

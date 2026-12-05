@@ -3,8 +3,8 @@ import { faroIcons } from './faro-icons';
 describe('faroIcons', () => {
   const entries = Object.entries(faroIcons);
 
-  it('registra exatamente 32 ícones', () => {
-    expect(entries.length).toBe(32);
+  it('registra exatamente 35 ícones', () => {
+    expect(entries.length).toBe(35);
   });
 
   it('cada valor é um SVG com viewBox', () => {

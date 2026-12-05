@@ -1,6 +1,7 @@
 import type { IconDefinition, IconPack } from '@boxicons/js';
 import { AlertCircle } from '@boxicons/js/icons/AlertCircle';
 import { AlertTriangle } from '@boxicons/js/icons/AlertTriangle';
+import { Battery } from '@boxicons/js/icons/Battery';
 import { Bell } from '@boxicons/js/icons/Bell';
 import { Block } from '@boxicons/js/icons/Block';
 import { Camera } from '@boxicons/js/icons/Camera';
@@ -21,6 +22,8 @@ import { Location } from '@boxicons/js/icons/Location';
 import { Lock } from '@boxicons/js/icons/Lock';
 import { Minus } from '@boxicons/js/icons/Minus';
 import { PawPrint } from '@boxicons/js/icons/PawPrint';
+import { Pause } from '@boxicons/js/icons/Pause';
+import { Play } from '@boxicons/js/icons/Play';
 import { Plus } from '@boxicons/js/icons/Plus';
 import { Printer } from '@boxicons/js/icons/Printer';
 import { Qr } from '@boxicons/js/icons/Qr';
@@ -79,6 +82,9 @@ export const faroIcons = {
   loader: svg(LoaderLines),
   alert: svg(AlertCircle),
   checkCircle: svg(CheckCircle),
+  battery: svg(Battery),
+  pause: svg(Pause),
+  play: svg(Play),
   whats: svg(Whatsapp, 'brands'),
 };
 

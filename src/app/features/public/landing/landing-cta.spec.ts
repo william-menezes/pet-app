@@ -13,7 +13,8 @@ describe('LandingCta', () => {
     fixture.detectChanges();
     return fixture.nativeElement as HTMLElement;
   }
-  const cta = (el: HTMLElement) => el.querySelector<HTMLElement>('[data-testid="landing-hero-cta"]');
+  const cta = (el: HTMLElement) =>
+    el.querySelector<HTMLElement>('[data-testid="landing-hero-cta"]');
 
   it('sem destino é um botão sem ação: clicar não navega e não lança erro', () => {
     expect(LANDING_CTA.href).toBeNull();

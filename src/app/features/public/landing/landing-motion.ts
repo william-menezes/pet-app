@@ -50,7 +50,10 @@ export class LandingMotion {
     const win = this.doc.defaultView;
     if (!win) return;
 
-    const mq = typeof win.matchMedia === 'function' ? win.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const mq =
+      typeof win.matchMedia === 'function'
+        ? win.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
     if (mq) {
       this.reduced.set(mq.matches);
       const onChange = (e: MediaQueryListEvent) => this.reduced.set(e.matches);
@@ -58,7 +61,8 @@ export class LandingMotion {
       this.destroyRef.onDestroy(() => mq.removeEventListener('change', onChange));
     }
 
-    const connection = (win.navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const connection = (win.navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
     this.saveData.set(connection?.saveData === true);
 
     if (typeof win.IntersectionObserver === 'function') {

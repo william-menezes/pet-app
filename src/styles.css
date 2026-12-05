@@ -381,3 +381,56 @@
 .landing-root[data-motion='paused'] ::after {
   animation-play-state: paused !important;
 }
+
+/* Faixa rolante: o trilho tem seis grupos iguais e anda metade da largura. Para com o ponteiro ou o foco. */
+@keyframes landing-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.landing-marquee-track {
+  animation: landing-marquee 70s linear infinite;
+}
+.landing-marquee-track:hover,
+.landing-marquee-track:focus-within,
+.landing-marquee:hover .landing-marquee-track,
+.landing-marquee:focus-within .landing-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Rabiscos da primeira tela: desenhados uma vez, em menos de 2 s. */
+@keyframes landing-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.landing-doodle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: landing-draw 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 240ms);
+}
+
+/* Focinho e pedaços de QR de "Por que o Faro": flutuam devagar (6 a 10 s, até 8px). */
+@keyframes landing-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.landing-float {
+  animation: landing-float var(--float-t, 8s) ease-in-out infinite;
+  animation-delay: var(--float-d, 0s);
+}
+
+/* Com "reduzir movimento" nada se move e os rabiscos já aparecem desenhados. */
+@media (prefers-reduced-motion: reduce) {
+  .landing-marquee-track,
+  .landing-float,
+  .landing-doodle path {
+    animation: none !important;
+    transform: none;
+  }
+}

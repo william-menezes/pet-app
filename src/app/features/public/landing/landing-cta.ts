@@ -24,36 +24,44 @@ export const LANDING_CTA: { href: string | null } = { href: null };
     @if (href(); as destination) {
       <a
         z-button
-        zSize="lg"
-        class="group pr-2 pl-6"
+        [zSize]="compact() ? 'md' : 'lg'"
+        [class]="compact() ? 'group pr-1.5 pl-5' : 'group pr-2 pl-6'"
         [href]="destination"
         [attr.rel]="external() ? 'noopener' : null"
         [attr.data-cta]="'quero-a-tag'"
-        [attr.data-testid]="testId()">
+        [attr.data-testid]="testId()"
+      >
         {{ label() }}
         <ng-container *ngTemplateOutlet="disc" />
       </a>
     } @else {
       <button
         z-button
-        zSize="lg"
+        [zSize]="compact() ? 'md' : 'lg'"
         type="button"
-        class="group pr-2 pl-6"
+        [class]="compact() ? 'group pr-1.5 pl-5' : 'group pr-2 pl-6'"
         [attr.data-cta]="'quero-a-tag'"
-        [attr.data-testid]="testId()">
+        [attr.data-testid]="testId()"
+      >
         {{ label() }}
         <ng-container *ngTemplateOutlet="disc" />
       </button>
     }
 
     <ng-template #disc>
-      <span aria-hidden="true" class="grid size-10 place-items-center rounded-full bg-ink text-primary">
+      <span
+        aria-hidden="true"
+        class="grid place-items-center rounded-full bg-ink text-primary"
+        [class]="compact() ? 'size-8' : 'size-10'"
+      >
         <svg
           viewBox="0 0 20 20"
-          class="size-5 [stroke-linecap:round] [stroke-linejoin:round] transition-transform duration-150 group-hover:translate-x-[3px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+          [class]="compact() ? 'size-4' : 'size-5'"
+          class="[stroke-linecap:round] [stroke-linejoin:round] transition-transform duration-150 group-hover:translate-x-[3px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
           fill="none"
           stroke="currentColor"
-          stroke-width="2">
+          stroke-width="2"
+        >
           <path d="M4 10h11M11 5l5 5-5 5" />
         </svg>
       </span>
@@ -64,6 +72,8 @@ export class LandingCta {
   /** `data-testid` do botão (`landing-header-cta`, `landing-hero-cta`, `landing-demo-cta`, `landing-final-cta`). */
   readonly testId = input.required<string>();
   readonly label = input($localize`Quero a tag`);
+  /** Versão de 44px para o cabeçalho (o disco de seta cai de 40 para 32px). */
+  readonly compact = input(false);
 
   protected readonly href = computed(() => LANDING_CTA.href);
   protected readonly external = computed(() => /^https?:\/\//i.test(LANDING_CTA.href ?? ''));
