@@ -124,3 +124,23 @@ está acima da meta informativa de 100 kB (133,5 kB), antes desta feature.
   demonstração (T023) e o campo do código (T017), se forem brancos, precisam de `pb` para a faixa de cantos curvos
   de "Por que o Faro" não cobrir o conteúdo. `prettier --write` reformatou, por engano, `landing.ts`,
   `landing-motion.ts` e os specs `landing*.spec.ts` (só quebra de linha); sem mudança de comportamento.
+
+## T015 — e2e da US1 (QA, 2026-12-05)
+
+- `e2e/landing.spec.ts`: 37 testes no dev server, em 390x844, 768x1024 e 1440x900, verdes (`npx playwright test
+  e2e/landing.spec.ts`). Um `test.describe` por história; os blocos US2, US3 e US4 estão vazios, com TODO(T018),
+  TODO(T024) e TODO(T026).
+- Cobre: primeira tela sem rolar (390); âncoras do cabeçalho (so a partir de `md`; escondidas no celular); "Entrar" para
+  `/auth/login`; sombra do cabeçalho ao rolar e ao voltar ao topo; botões `data-cta` (sem navegação, sem mudança de URL,
+  sem erro de console, `<button type="button">`); vídeo toca no Chromium e pausa/retoma pelo botão; faixa pausa e retoma;
+  imagem da primeira tela termina antes da primeira requisição de vídeo; HTML servido sem `src` nem `autoplay` no
+  `<video>`; `reducedMotion` (por `page.emulateMedia`): zero requisição de vídeo, zero `<source>`, sem botão do vídeo,
+  `animation-name: none` na faixa; texto visível sem `R$`, mensalidade, assinatura, NFC, depoimento e GPS.
+- Limites declarados no teste: (1) só **três** botões "Quero a tag" existem hoje (o `landing-demo-cta` vem na T023);
+  o teste exige exatamente três e tem TODO(T024) para virar quatro. (2) `#demonstracao` e `#perguntas` ainda são
+  seções vazias (altura zero), então o teste de âncora só confere a URL; título e posição abaixo do cabeçalho só são
+  conferidos em `#por-que`. TODO(T024, T026). (3) `GPS` fica proibido na página inteira até a T026 (a pergunta "A
+  tag tem GPS?" exigirá relaxar a regra; linha comentada no teste).
+- Armadilha: o botão "Pausar animações" fica com foco depois do clique, e `:focus-within` pausa a faixa de propósito;
+  o teste tira o foco antes de conferir que voltou a andar. `test.use({ reducedMotion })` não existe no nível do teste:
+  usar `page.emulateMedia` antes do `goto`.

@@ -133,7 +133,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 - [x] T014 [P] [US1] [FE] Rodapé noturno: `logo-full-dark.svg`, "Como funciona" (`#demonstracao`), "Perguntas",
   "Entrar", Termos (`/legal/termos`) e Privacidade (`/legal/privacidade`); **sem** contato e sem redes.
   **Feito quando**: teste de componente cobre os links e a ausência de contato.
-- [ ] T015 [US1] [QA] `e2e/landing.spec.ts`, parte US1, nas três larguras:
+- [x] T015 [US1] [QA] `e2e/landing.spec.ts`, parte US1, nas três larguras:
   - primeira tela sem rolar;
   - âncoras com o título visível abaixo do cabeçalho;
   - os quatro "Quero a tag" com `data-cta` e nenhuma navegação ou erro de console ao clicar;
