@@ -345,7 +345,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
 
 ## Phase 8: Polish & verificação
 
-- [ ] T030 [QA] `e2e-real/a11y-screens.spec.ts`: axe em `/` nas três larguras, com um interruptor da
+- [x] T030 [QA] `e2e-real/a11y-screens.spec.ts`: axe em `/` nas três larguras, com um interruptor da
   demonstração mudado e uma pergunta aberta. **Feito quando**: zero violações A/AA.
 - [ ] T031 [QA] Lighthouse no CI (research R13):
   - `lighthouserc.json` e um job `lighthouse` em `.github/workflows/ci.yml`;
