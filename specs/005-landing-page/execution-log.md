@@ -171,3 +171,12 @@ está acima da meta informativa de 100 kB (133,5 kB), antes desta feature.
 - Sem timing frágil: endereço colado (chunk `qr-payload`) espera `waitForURL`/mensagem com 20 s de folga.
 - Armadilha: sem JavaScript, `click()` do Playwright no botão de envio nunca acha o botão "estável" no dev server (timeout). O teste envia com Enter no campo e confere `type="submit"` no botão. Causa não investigada (produto não foi alterado).
 - Verde 3 vezes seguidas (58 testes do arquivo), lint verde.
+
+## T020 (QA) — referências de pixels da página de resgate
+
+- `e2e/rescue-pixels.spec.ts`: 7 páginas x 3 larguras (390x844, 768x1024, 1440x900) = **21 referências** em `e2e/rescue-pixels.spec.ts-snapshots/*-chromium-win32.png` (seis estados de `/dev/ui/public/rescue/<estado>` e `/legal/termos`). Total **3.783 KB (~3,7 MB)**, abaixo do teto de ~15 MB: versionadas no git.
+- Gravadas ANTES da T021, com a árvore limpa (nenhum arquivo de `src/` tocado), no servidor de dev do projeto (`ng serve` do repo, porta 4200, PID conferido pela linha de comando) e `--workers=1`.
+- Comando para gravar (só com aprovação): `npx playwright test e2e/rescue-pixels.spec.ts --update-snapshots --workers=1`. Comando do guarda: `npx playwright test e2e/rescue-pixels.spec.ts --workers=1`.
+- Configuração da captura: `fullPage`, `animations: 'disabled'`, `caret: 'hide'`, `scale: 'css'`, `maxDiffPixels: 0`, `threshold: 0`; contexto com `reducedMotion: 'reduce'`, `colorScheme: 'light'`, locale `pt-BR`, fuso `America/Sao_Paulo`.
+- Neutralização de variação: espera da hidratação do Angular (a página é renderizada no servidor em dev), `document.fonts.ready`, `img.decode()` de todas as imagens (imagens preguiçosas forçadas a `eager`), rede ociosa e dois quadros de animação. O estado "lost" usa tempo decorrido fixo (3 horas) e perfis fixos da galeria, sem relógio real.
+- Três execuções seguidas sem atualizar: 21/21 com diferença zero nas três. Nenhuma variação observada entre as execuções, então nada além do acima precisou ser neutralizado.

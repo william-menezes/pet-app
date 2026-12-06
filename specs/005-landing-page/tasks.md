@@ -197,7 +197,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
   seis estados da página da tag com perfis fixos (resgate, modo perdido, sem foto, visão do dono, não ativada,
   não encontrada), foto `public/landing/pacoca-demo.webp`. **Não mexe** em nenhum arquivo da página de resgate.
   **Feito quando**: `e2e/dev-gallery.spec.ts` confere que os seis estados aparecem.
-- [ ] T020 [US3] [QA] `e2e/rescue-pixels.spec.ts` (`contracts/rescue-view-embedding.contract.md` §4): seis
+- [x] T020 [US3] [QA] `e2e/rescue-pixels.spec.ts` (`contracts/rescue-view-embedding.contract.md` §4): seis
   estados + `/legal/termos` em 390, 768 e 1440 px, página inteira, animações desligadas, `maxDiffPixels: 0`.
   Rodar com `--update-snapshots` **antes** da T021 e commitar as referências.
   **Feito quando**: referências versionadas; uma segunda execução sem mudança passa.
