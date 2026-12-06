@@ -77,6 +77,18 @@ Igual à `004`: a máquina não tem Docker nem a CLI do Supabase. Todo "Feito qu
 
 ---
 
+> **Auditoria de 2026-12-06** (leitura de código, testes, execution-log e git; nada foi executado). Das 12 abertas, **nenhuma
+> está feita por completo**, por isso nenhuma caixa foi marcada:
+> - **Código ou QA, sem depender de ninguém**: T093 (provar o job `e2e-real` verde e conferir telas), T097 (corrigir as divergências do
+>   `quickstart.md` e rodar do zero), T100 (escrever `docs/dominio-tagfaro.md`; a execução é do William), T107 (roteiro de rotação no
+>   `quickstart.md` e spec no caminho pedido, ou ajustar a tarefa para `e2e-real/gate-security.spec.ts`).
+> - **Depende do William ou de ambiente**: T024A e T037A (preview da Vercel atrás do SSO), T025 (código e testes prontos em `src/server.ts` e
+>   `scan-api.ts`; só marcar depois da T024A), T037 (o JS da rota da tag está em ~133 kB gzip, contra 100 kB; decidir o novo orçamento),
+>   T084 e T085 (fonte JetBrains Mono e máscaras do lote-001), T099 (a contingência real é `contingency-view`; decidir se ainda quer a
+>   página estática de pré-lançamento).
+> - **Defasada**: T098 pedia revisão antes do merge em `develop`, e o merge já aconteceu (PR nº 5); não há registro explícito de um
+>   `/security-review` separado.
+
 ## Phase 1: Setup
 
 - [x] T001 [BE] Criar a branch `003-tag-qr` a partir de `develop`. Adicionar ao `.gitignore`:
