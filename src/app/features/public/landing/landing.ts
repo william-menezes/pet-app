@@ -15,6 +15,7 @@ import { Hero } from './hero/hero';
 import { How } from './how/how';
 import { LandingHead } from './landing-head';
 import { LandingMotion } from './landing-motion';
+import { Plans } from './planos/planos';
 import { RescueBand } from './rescue-band/rescue-band';
 import { SiteFooter } from './site-footer/site-footer';
 import { SiteHeader } from './site-header/site-header';
@@ -26,7 +27,7 @@ import { Tag } from './tag/tag';
  */
 @Component({
   selector: 'app-landing',
-  imports: [SiteHeader, Hero, CodeEntry, How, Demo, Tag, RescueBand, Faq, FinalCta, SiteFooter],
+  imports: [SiteHeader, Hero, CodeEntry, How, Demo, Tag, Plans, RescueBand, Faq, FinalCta, SiteFooter],
   providers: [LandingMotion, LandingHead],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
@@ -60,6 +61,7 @@ import { Tag } from './tag/tag';
         <app-landing-how />
         <app-landing-demo />
         <app-landing-tag />
+        <app-landing-plans />
         <app-rescue-band />
         <app-landing-faq />
         <app-final-cta />

@@ -9,7 +9,7 @@ interface Question {
 /**
  * Perguntas frequentes (spec US4; research R11). `<details>`/`<summary>` nativos: abrem sem JavaScript, pelo
  * teclado (Enter e Espaço), expõem aberto/fechado ao leitor de tela e mantêm a resposta na página para a busca.
- * Vários podem ficar abertos. A pergunta sobre mensalidade fica de fora até `TODO(BILLING_MODEL)`.
+ * Vários podem ficar abertos; só a primeira abre já aberta. Os valores seguem "em definição" (prévia de planos, constituição v2.2.0).
  */
 @Component({
   selector: 'app-landing-faq',
@@ -33,9 +33,15 @@ interface Question {
           Perguntas
         </h2>
 
-        <div class="mt-6 max-w-[48rem] border-t border-border md:mt-10 xl:mt-0" data-reveal-item>
-          @for (item of questions; track item.question) {
-            <details class="group border-b border-border" data-testid="landing-faq-item">
+        <div class="mt-6 max-w-[48rem] border-t border-border md:mt-10 xl:mt-0">
+          @for (item of questions; track item.question; let i = $index) {
+            <details
+              class="group border-b border-border"
+              data-reveal-item
+              data-testid="landing-faq-item"
+              [attr.open]="i === 0 ? '' : null"
+              [style.--reveal-i]="i"
+            >
               <summary
                 class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 -mx-3 rounded-lg px-3 py-4 font-display text-lg leading-[1.25] font-semibold text-foreground marker:hidden md:text-xl [&::-webkit-details-marker]:hidden"
               >
@@ -83,6 +89,14 @@ export class Faq {
     {
       question: $localize`Posso passar a tag para outro pet ou outra pessoa?`,
       answer: $localize`Sim. Você libera a tag no app e recebe um PIN novo. Com ele, a tag é ativada de novo, para outro pet seu ou de outro tutor.`,
+    },
+    {
+      question: $localize`O que acontece se eu cancelar o plano?`,
+      answer: $localize`A tag e a página de resgate continuam funcionando. Você perde só os recursos do plano.`,
+    },
+    {
+      question: $localize`Quanto custa?`,
+      answer: $localize`Os valores estão em definição.`,
     },
   ];
 }

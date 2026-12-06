@@ -53,4 +53,20 @@ describe('LandingCta', () => {
     expect(disc).not.toBeNull();
     expect(disc?.querySelector('svg')).not.toBeNull();
   });
+
+  it('aceita data-cta próprio, contorno e largura total', () => {
+    const fixture = TestBed.createComponent(LandingCta);
+    fixture.componentRef.setInput('testId', 'landing-plan-cta-essencial');
+    fixture.componentRef.setInput('cta', 'comecar-essencial');
+    fixture.componentRef.setInput('variant', 'outline');
+    fixture.componentRef.setInput('fullWidth', true);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const button = el.querySelector('button') as HTMLButtonElement;
+    expect(button.getAttribute('data-cta')).toBe('comecar-essencial');
+    expect(button.className).toContain('border-foreground');
+    expect(button.className).not.toContain('bg-primary');
+    expect(button.className).toContain('w-full');
+    expect(el.className).toContain('w-full');
+  });
 });

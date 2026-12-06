@@ -4,7 +4,7 @@ import { Focinho } from '@/shared/components/faro/focinho/focinho';
 
 /**
  * Faixa de resgate: a promessa sobre cobrança (spec, "Texto da página"). Painel navy de marca que sobe sobre
- * "Por que o Faro"; o focinho gigante, em lima, sangra pela borda e só aparece onde não passa atrás do texto.
+ * os planos; o focinho gigante, em lima, sangra pela borda e só aparece onde não passa atrás do texto.
  */
 @Component({
   selector: 'app-rescue-band',

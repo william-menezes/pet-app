@@ -96,7 +96,7 @@ export class LandingCta {
     () =>
       (this.compact() ? 'group pr-1.5 pl-5' : 'group pr-2 pl-6') +
       (this.fullWidth()
-        ? ' w-full justify-between'
+        ? ' h-auto min-h-14 w-full justify-between py-2 text-left whitespace-normal'
         : this.fullOnMobile()
           ? ' max-md:w-full max-md:justify-between'
           : ''),

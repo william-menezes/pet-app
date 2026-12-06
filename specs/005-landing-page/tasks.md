@@ -322,7 +322,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
   acha.", imagem **placeholder** "[FOTO DA TAG FRENTE/VERSO]" (visível como placeholder só se o William aprovar
   assim; ver pergunta no relatório) e os quatro diferenciais da revisão item 7; celular em coluna única.
   **Feito quando**: teste de componente cobre os quatro textos e a ausência de "dados físicos".
-- [ ] T040 [FE] Planos e perguntas (revisão itens 8 e 9): seção "Planos" (`id="planos"`) com selo, dois cartões,
+- [x] T040 [FE] Planos e perguntas (revisão itens 8 e 9): seção "Planos" (`id="planos"`) com selo, dois cartões,
   recomendado primeiro no celular, sem os valores [N], botões "Começar com…" sem ação (mesmo componente do CTA),
   faixa navy "A página do seu pet não depende de pagamento" logo abaixo (mover a atual). Perguntas: todas
   fechadas menos a primeira, mais "O que acontece se eu cancelar o plano?" e "Quanto custa?"; **sem** "Funciona
