@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 
 /** Altura da faixa do topo por tipo, no celular e no tablet. Classes inteiras para o Tailwind achar. */
 const MEDIA_CLASSES = {
-  photo: 'h-[300px] md:h-[410px]',
-  'photo-short': 'h-[250px] md:h-[350px]',
-  band: 'h-[230px] md:h-[330px]',
+  photo: 'h-[300px] pub-md:h-[410px]',
+  'photo-short': 'h-[250px] pub-md:h-[350px]',
+  band: 'h-[230px] pub-md:h-[330px]',
 } as const;
 
 /**
@@ -21,28 +21,28 @@ const MEDIA_CLASSES = {
 @Component({
   selector: 'app-public-layout',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex min-h-dvh flex-col bg-background text-text xl:flex-row', 'data-testid': 'public-layout' },
+  host: { class: 'flex min-h-dvh in-preview:min-h-0 flex-col bg-background text-text pub-xl:flex-row', 'data-testid': 'public-layout' },
   template: `
     <div
-      class="relative shrink-0 overflow-hidden bg-photo xl:h-auto xl:w-1/2 [&>*]:size-full"
+      class="relative shrink-0 overflow-hidden bg-photo pub-xl:h-auto pub-xl:w-1/2 [&>*]:size-full"
       [class]="mediaClass()"
       data-testid="public-layout-media"
     >
       <ng-content select="[media]" />
     </div>
 
-    <div class="flex min-w-0 flex-1 flex-col xl:w-1/2">
+    <div class="flex min-w-0 flex-1 flex-col pub-xl:w-1/2">
       @if (lead()) {
-        <div class="relative z-10 -mt-7 md:-mt-8 xl:mt-0" data-testid="public-layout-lead">
+        <div class="relative z-10 -mt-7 pub-md:-mt-8 pub-xl:mt-0" data-testid="public-layout-lead">
           <ng-content select="[lead]" />
         </div>
       }
       <div
-        class="relative z-10 flex flex-1 flex-col bg-background px-5 pb-3.5 md:pb-5 xl:px-24 xl:py-8"
+        class="relative z-10 flex flex-1 flex-col bg-background px-5 pb-3.5 pub-md:pb-5 pub-xl:px-24 pub-xl:py-8"
         [class]="sheetClass()"
         data-testid="public-layout-sheet"
       >
-        <main class="mx-auto flex w-full flex-1 flex-col md:max-w-[560px] xl:flex-none">
+        <main class="mx-auto flex w-full flex-1 flex-col pub-md:max-w-[560px] pub-xl:flex-none">
           <ng-content />
         </main>
       </div>
@@ -61,7 +61,7 @@ export class PublicLayout {
 
   protected readonly sheetClass = computed(() =>
     this.lead()
-      ? 'pt-4 md:pt-6 xl:justify-start'
-      : '-mt-7 rounded-t-3xl pt-6 md:-mt-8 md:rounded-t-4xl md:pt-10 xl:mt-0 xl:justify-center xl:rounded-none',
+      ? 'pt-4 pub-md:pt-6 pub-xl:justify-start'
+      : '-mt-7 rounded-t-3xl pt-6 pub-md:-mt-8 pub-md:rounded-t-4xl pub-md:pt-10 pub-xl:mt-0 pub-xl:justify-center pub-xl:rounded-none',
   );
 }

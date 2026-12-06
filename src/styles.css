@@ -434,3 +434,22 @@
     transform: none;
   }
 }
+
+/* Variantes da página de resgate dentro da demonstração da landing (spec 005, R3).
+   pub-md e pub-xl são iguais a md: e xl: (mesmos valores de quebra do tema); ficam desligadas dentro de
+   [data-preview-frame]. in-preview vale só dentro da moldura. */
+@custom-variant pub-md {
+  @media (width >= 48rem) {
+    &:where(:not([data-preview-frame] *)) {
+      @slot;
+    }
+  }
+}
+@custom-variant pub-xl {
+  @media (width >= 80rem) {
+    &:where(:not([data-preview-frame] *)) {
+      @slot;
+    }
+  }
+}
+@custom-variant in-preview (&:where([data-preview-frame] *));

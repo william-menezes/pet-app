@@ -201,7 +201,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
   estados + `/legal/termos` em 390, 768 e 1440 px, página inteira, animações desligadas, `maxDiffPixels: 0`.
   Rodar com `--update-snapshots` **antes** da T021 e commitar as referências.
   **Feito quando**: referências versionadas; uma segunda execução sem mudança passa.
-- [ ] T021 [US3] [FE] Variantes `pub-md`, `pub-xl` e `in-preview` em `src/styles.css`, troca de classes nos três
+- [x] T021 [US3] [FE] Variantes `pub-md`, `pub-xl` e `in-preview` em `src/styles.css`, troca de classes nos três
   arquivos e a entrada `photoPriority` (contrato §1); teste unitário `rescue-view-variants.spec.ts` (sem `md:` ou
   `xl:` soltos). **Feito quando**:
   - `e2e/rescue-pixels.spec.ts` passa com diferença zero **sem** atualizar referências;
