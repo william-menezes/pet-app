@@ -43,7 +43,7 @@ const PREVIEW_TARGET: Record<DemoKey, string> = {
 
 /**
  * Demonstração ao vivo (spec US3; contrato da prévia §2). A prévia é a própria `RescueView`, dentro de uma
- * moldura de celular (`data-preview-frame`, que desliga as variantes `pub-md`/`pub-xl`) e de um `<div inert>`:
+ * moldura de celular (`data-preview-frame`, que desliga as variantes `pub-md`/`pub-xl`) e de um `<div inert class="bg-background">`:
  * nada nela recebe toque, clique, foco nem entra na árvore de acessibilidade, nem antes da hidratação.
  *
  * O estado vive só em signals: nada vai para o aparelho (storage, cookies) e nada sai pela rede. Recarregar
@@ -125,7 +125,7 @@ const PREVIEW_TARGET: Record<DemoKey, string> = {
               class="absolute top-0 left-0 h-[824px] w-[414px] origin-top-left rounded-[44px] bg-navy-900 p-3 shadow-[0_12px_34px_rgba(19,32,30,.14),0_3px_10px_rgba(19,32,30,.06)] [transform:scale(tan(atan2(var(--h),824px)))]"
               data-testid="landing-demo-frame"
             >
-              <div class="h-full overflow-hidden rounded-[32px] bg-background">
+              <div class="h-full overflow-hidden rounded-[32px] bg-brand">
                 <div
                   #scroller
                   class="h-full overflow-y-hidden [contain:layout_paint] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

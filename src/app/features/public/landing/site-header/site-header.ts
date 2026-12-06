@@ -80,7 +80,7 @@ const MENU_LINK =
           zType="outline"
           zSize="md"
           routerLink="/auth/login"
-          class="px-4 lg:hidden"
+          class="min-w-11 px-4 lg:hidden"
           data-testid="landing-header-login-compact"
           i18n
         >

@@ -20,7 +20,7 @@ const ctaSet = (ext: string) =>
       class="relative -mt-8 overflow-hidden rounded-t-[32px] bg-navy-800 px-4 pt-14 pb-8 text-white md:-mt-12 md:rounded-t-[48px] md:px-6 md:pt-16 md:pb-12"
       data-testid="landing-final"
     >
-      <div class="mx-auto grid max-w-[1200px] items-end gap-10 md:grid-cols-2 md:gap-12">
+      <div class="mx-auto grid max-w-[1200px] items-end gap-10 md:grid-cols-2 md:gap-12 xl:items-center">
         <div class="md:pb-24" data-reveal-item>
           <h2
             class="max-w-[16ch] font-display text-[1.75rem] leading-[1.04] font-bold tracking-[-0.02em] text-balance text-white md:text-4xl"

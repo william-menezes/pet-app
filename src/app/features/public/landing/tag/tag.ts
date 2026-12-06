@@ -52,7 +52,7 @@ interface Feature {
         </h2>
 
         <div
-          class="mx-auto w-full max-w-xl overflow-hidden rounded-3xl bg-background lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-start"
+          class="w-full overflow-hidden rounded-3xl bg-background lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start"
           data-reveal-item
         >
           <picture>
@@ -105,11 +105,11 @@ interface Feature {
 export class Tag {
   protected readonly image = TAG_IMAGE;
   /**
-   * Área real da imagem: coluna inteira no celular, 576 px no tablet (max-w-xl) e, ao lado da lista, 6/11 da
+   * Área real da imagem: coluna inteira no celular, a largura útil (100vw - 48 px) no tablet e, ao lado da lista, 6/11 da
    * largura útil descontado o vão (64 px em lg, 96 px em xl; contêiner de até 1200 px).
    */
   protected readonly sizes =
-    '(min-width: 1280px) 602px, (min-width: 1024px) min(620px, calc((100vw - 112px) * 6 / 11)), (min-width: 768px) 576px, calc(100vw - 32px)';
+    '(min-width: 1280px) 602px, (min-width: 1024px) min(620px, calc((100vw - 112px) * 6 / 11)), (min-width: 768px) calc(100vw - 48px), calc(100vw - 32px)';
   protected readonly srcset = { avif: tagSet('avif'), webp: tagSet('webp'), jpg: tagSet('jpg') };
 
   protected readonly features: readonly Feature[] = [

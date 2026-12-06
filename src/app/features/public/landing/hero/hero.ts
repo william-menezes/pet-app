@@ -50,7 +50,7 @@ const posterSet = (ext: string) =>
           class="relative z-10 flex flex-col px-5 pt-8 pb-6 md:px-12 md:pt-14 md:pb-8 xl:justify-center xl:py-16 xl:pr-0 xl:pl-16"
         >
           <h1
-            class="max-w-[16ch] font-display text-[clamp(2.5rem,2.15rem+1.8vw,2.875rem)] leading-none font-bold tracking-[-0.03em] text-balance text-white md:max-w-[14ch] md:text-[3.5rem] xl:max-w-[13ch] xl:text-[4.5rem]"
+            class="max-w-[16ch] font-display text-[clamp(2.5rem,2.15rem+1.8vw,2.875rem)] leading-none font-bold tracking-[-0.03em] text-balance text-white md:max-w-[12ch] md:text-[3.5rem] xl:max-w-[13ch] xl:text-[4.5rem]"
             data-testid="landing-hero-title"
             i18n
           >
@@ -142,7 +142,7 @@ const posterSet = (ext: string) =>
           @if (hasVideo()) {
             <button
               type="button"
-              class="absolute right-3 bottom-3 z-10 grid size-11 place-items-center rounded-full bg-navy-900/80 text-white hover:bg-navy-700 md:right-5 md:bottom-5"
+              class="absolute right-3 bottom-11 z-10 grid size-11 place-items-center rounded-full bg-navy-900/80 text-white hover:bg-navy-700 md:right-5 md:bottom-17"
               [attr.aria-pressed]="motion.videoPaused()"
               [attr.aria-label]="motion.videoPaused() ? labelResume : labelPause"
               data-testid="landing-hero-video-toggle"
