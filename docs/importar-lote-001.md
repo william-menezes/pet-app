@@ -140,3 +140,28 @@ Lotes depois do 001 **não** passam por este procedimento de leitura de máscara
 Function `admin-create-batch` gera códigos e PINs, grava só os hashes e devolve o pacote (hoje só `pins.csv`) uma única
 vez. A máscara calculada pelo servidor vale **apenas para lotes novos**; o lote-001 usa sempre a máscara lida das
 etiquetas impressas. Enquanto a etiqueta no servidor não existe (T084), veja `docs/producao-tags.md` para imprimir.
+
+## Passo final: anular o código queimado (obrigatório antes da landing ir ao ar)
+
+Em 2026-12-06 o William decidiu **queimar um código do lote-001**: o que aparece impresso na foto da tag
+usada na seção "A tag" da landing (`design/landing/tag-frente-verso.jpg`, fora do git; o código também está
+nessa imagem publicada em `public/landing/`). Como ele fica visível num site público, **a tag desse código não
+pode ser ativada nem entregue**, e a etiqueta física dele deve ser descartada.
+
+1. Leia o código na foto (ou procure em `codes.txt` a linha que coincide com ela) e anote só o valor
+   normalizado, numa variável da sessão: `set burned '...'` no `psql`. **Não o escreva em arquivo versionado.**
+2. Depois da importação do passo 2, na mesma sessão:
+
+```sql
+begin;
+update public.tag_codes set status = 'void' where code = :'burned' and status = 'available';
+-- esperado: UPDATE 1. Qualquer outro resultado: rollback e investigue.
+select status from public.tag_codes where code = :'burned';   -- esperado: void
+commit;
+```
+
+3. Confira que a página do código mostra "tag não encontrada" (a mesma mensagem de código inexistente).
+   O código **não é apagado**: `void` preserva o histórico (Princípio VIII).
+4. Anote no log da importação (sem o código): "código queimado anulado em <data>". **A landing com a foto só
+   vai a produção depois deste passo.** Se o lote já tiver sido importado antes desta decisão, faça só o
+   passo 2 desta seção (use o painel admin: "Anular código" também serve).

@@ -322,3 +322,16 @@ mais uma checagem avulsa de que visitante sem sessão em `/app` e `/admin` cai n
 - Compatibilidade do ZardUI com Angular 21: primeira tarefa da spec 002, com parada se falhar.
 - Documentos antigos em `docs/` receberam aviso de desatualizado; `docs/primeng.md` (2,4 MB) é
   candidato a remoção depois da spec 002.
+
+## Código queimado do lote-001 (2026-12-06)
+
+O William enviou, para a seção "A tag" da landing, uma foto de tag cujo código impresso é de uma tag **real**
+do lote-001. Decisão dele: **queimar esse código** e usar os outros. Consequências:
+
+- O código será importado e anulado (`void`), nunca apagado; a página dele mostra "tag não encontrada". O
+  procedimento está em `docs/importar-lote-001.md` ("Passo final"). **A landing com essa foto não pode ir a
+  produção antes de o código estar `void` no banco.**
+- A etiqueta física desse código é descartada. O lote-001 passa a ter 53 tags utilizáveis.
+- Exceção pontual ao FR-048A da spec 005, só para esse código e só enquanto ele estiver `void`. Os demais
+  códigos reais continuam proibidos em qualquer arquivo versionado, imagem ou exemplo.
+- O código não é citado por extenso em nenhum documento; fica só na imagem publicada.

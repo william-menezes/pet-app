@@ -78,10 +78,12 @@ afetados para a spec voltar a ser uma só fonte. Três pontos foram decididos co
   página real nem nas referências de pixels. A spec da 003 (que diz "Perdido há N") é que está defasada.
 - **Demonstração no celular**: aceito que a seção rola (prévia até ~70svh e controles acima); do tablet em diante
   ela cabe na altura da tela.
-- **Foto da tag (placeholder)**: o William enviou uma foto, **mas o código impresso nela é de uma tag real do
-  lote-001** (e o QR pode levar a ela). Por FR-048A ela **não é publicada nem versionada**, e o código **não é
-  citado** em nenhum arquivo do repositório. O placeholder rotulado continua até haver uma foto com código
-  sintético (o exemplo das telas) e QR que não leve a uma tag real; o encaixe é a constante `TAG_IMAGE`.
+- **Foto da tag**: o William enviou uma foto cujo código impresso é de uma tag real do lote-001 e decidiu
+  **queimar esse código** ("Vamos queimar este número da tag. Utilizamos os outros."). A foto **entra** na seção
+  "A tag" (no lugar do placeholder, via `TAG_IMAGE`), sob a **exceção pontual ao FR-048A** registrada em
+  `docs/decisoes-pivo.md`: vale só para esse código, **só enquanto ele estiver `void` no banco** (procedimento
+  em `docs/importar-lote-001.md`, "Passo final"), e **a landing não vai a produção antes disso**. O código não é
+  citado por extenso em nenhum arquivo; fica só na imagem. Todos os outros códigos reais seguem proibidos.
 
 **O que muda**
 
