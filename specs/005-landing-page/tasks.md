@@ -341,6 +341,24 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
   FR-016, FR-019, FR-021, FR-036, FR-037) para a spec ficar uma fonte só, e atualizar `contracts/landing-page.contract.md`
   (seções, ids, testids, textos). **Feito quando**: revisado pelo William.
 
+- [ ] T044 [FE] Foto da tag na seção "A tag" (decisão de 2026-12-06: código queimado, ver `docs/decisoes-pivo.md`):
+  - original em `design/landing/tag-frente-verso.jpg` (2400×1792, fora do git);
+  - acrescentar ao `scripts/landing-assets/build.mjs` as versões `tag-{640,1080,1600}.{avif,webp,jpg}` (tetos:
+    AVIF 640 ≤ 60 KB, AVIF 1080 ≤ 120 KB, AVIF 1600 ≤ 200 KB; WebP/JPG proporcionais), sem EXIF, determinístico;
+  - ligar em `TAG_IMAGE` (`tag/tag.ts`) com `<picture>`, `width`/`height` (sem layout shift), `loading="lazy"`,
+    `sizes` pela área real, e `alt` descritivo ("Tag do Faro de frente, com o logo, e de verso, com o QR Code e o
+    código impresso embaixo."). **Remover o placeholder visível** e o rótulo "[FOTO DA TAG FRENTE/VERSO]";
+  - **não ler, não citar e não copiar o código impresso na foto** para nenhum texto, teste ou commit;
+  - capturas `screens/r3-tag-{390,1440}.png`.
+
+  **Feito quando**: build e testes verdes, a rota `/` dentro de 170 kB gzip (imagens não contam no JS) e o
+  Lighthouse local não piora (LCP, CLS 0); imagens dentro dos tetos.
+- [ ] T045 [QA] Ajustar o gate FR-048A (T033) para a exceção pontual: o leitor de QR e a busca de códigos reais
+  passam a **ignorar apenas** a imagem `public/landing/tag-*` e o código queimado (sem imprimir nenhum código),
+  e continuam reprovando qualquer outro código ou QR legível. Registrar no log que a produção só sai com o código
+  `void` (`docs/importar-lote-001.md`, "Passo final"). **Feito quando**: gate verde com a exceção e vermelho se
+  um segundo código real aparecer (teste de controle com um QR sintético).
+
 ---
 
 ## Phase 8: Polish & verificação
