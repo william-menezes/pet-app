@@ -40,4 +40,28 @@ describe('Logo', () => {
     expect(img.getAttribute('alt')).toBe('Faro');
     expect(img.getAttribute('decoding')).toBe('async');
   });
+
+  describe('homeLink', () => {
+    function renderLink(homeLink: boolean): HTMLElement {
+      const fixture = TestBed.createComponent(Logo);
+      fixture.componentRef.setInput('homeLink', homeLink);
+      fixture.detectChanges();
+      return fixture.nativeElement as HTMLElement;
+    }
+
+    it('por padrão o logo não é link', () => {
+      const el = renderLink(false);
+      expect(el.querySelector('a')).toBeNull();
+      expect(el.querySelector('img')?.getAttribute('alt')).toBe('Faro');
+    });
+
+    it('com homeLink o logo é um link para / com nome acessível, e a imagem fica decorativa', () => {
+      const el = renderLink(true);
+      const link = el.querySelector('a[data-testid="logo-home-link"]') as HTMLAnchorElement;
+      expect(link).not.toBeNull();
+      expect(link.getAttribute('href')).toBe('/');
+      expect(link.getAttribute('aria-label')).toBe('Faro, ir para a página inicial');
+      expect(link.querySelector('img')?.getAttribute('alt')).toBe('');
+    });
+  });
 });

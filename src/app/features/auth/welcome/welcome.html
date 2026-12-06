@@ -22,7 +22,7 @@
     class="relative -mt-7 flex flex-1 flex-col rounded-t-[28px] bg-background px-5 pt-[26px] pb-[22px] md:-mt-8 md:items-center md:rounded-t-[32px] md:px-0 md:pt-11 md:pb-10 xl:mt-0 xl:justify-center xl:rounded-none xl:px-[120px] xl:py-12"
     aria-labelledby="welcome-heading">
     <div class="flex flex-1 flex-col md:w-[560px] md:flex-1 xl:w-full xl:flex-none">
-      <div class="mb-9 hidden xl:block"><app-logo tone="on-light" [height]="64" /></div>
+      <div class="mb-9 hidden xl:block"><app-logo tone="on-light" [height]="64" [homeLink]="true" /></div>
 
       @if (accountDeleted()) {
         <z-alert
