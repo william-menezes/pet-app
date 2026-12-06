@@ -320,8 +320,167 @@ for (const vp of VIEWPORTS) {
 
 // ---------------------------------------------------------------------------------------------------------
 // US2 (T018): campo do código.
-test.describe('landing US2 · campo do código', () => {
-  // TODO(T018)
+const MSG_CHECK =
+  'Esse código não confere. Veja se digitou os 9 caracteres que aparecem embaixo do QR.';
+const MSG_URL =
+  'Esse endereço não é de uma tag do Faro. Digite só o código que aparece embaixo do QR.';
+const MSG_EMPTY = 'Digite o código que aparece embaixo do QR.';
+/** Folga para o chunk `qr-payload` (carregado sob demanda) e para a navegação completa no dev server. */
+const NAV_TIMEOUT = 20_000;
+
+/** Caminhos pedidos ao servidor que casam com o código (sem diferenciar maiúsculas). */
+function trackCodeRequests(page: Page, code: string): string[] {
+  const hits: string[] = [];
+  page.on('request', (req) => {
+    if (new URL(req.url()).pathname.toLowerCase() === `/${code.toLowerCase()}`) hits.push(req.url());
+  });
+  return hits;
+}
+
+for (const vp of VIEWPORTS.filter((v) => v.width !== 768)) {
+  test.describe(`landing US2 · campo do código · ${vp.name}`, () => {
+    test.use({ viewport: { width: vp.width, height: vp.height } });
+
+    const input = (page: Page) => page.getByTestId('landing-code-input');
+    const error = (page: Page) => page.getByTestId('landing-code-error');
+
+    async function openLanding(page: Page): Promise<void> {
+      await page.goto('/');
+      await waitHydrated(page);
+    }
+
+    for (const raw of ['7k3m q9xa c', 'https://tagfaro.com.br/7K3M-Q9XA-C']) {
+      test(`"${raw}" sai da landing para /7K3MQ9XAC`, async ({ page }) => {
+        await openLanding(page);
+        await input(page).fill(raw);
+        await page.getByTestId('landing-code-submit').click();
+        await page.waitForURL(/\/7K3MQ9XAC$/, { timeout: NAV_TIMEOUT, waitUntil: 'commit' });
+        expect(new URL(page.url()).pathname).toBe('/7K3MQ9XAC');
+      });
+    }
+
+    test('endereço sem https:// também vale', async ({ page }) => {
+      await openLanding(page);
+      await input(page).fill('tagfaro.com.br/7K3M-Q9XA-C');
+      await input(page).press('Enter');
+      await page.waitForURL(/\/7K3MQ9XAC$/, { timeout: NAV_TIMEOUT, waitUntil: 'commit' });
+    });
+
+    test('dígito errado: erro, foco no campo, aria-invalid e nenhuma requisição ao código', async ({
+      page,
+    }) => {
+      const hits = trackCodeRequests(page, '7K3MQ9XAD');
+      await openLanding(page);
+      await expect(error(page)).toHaveText('');
+      await input(page).fill('7K3MQ9XAD');
+      await page.getByTestId('landing-code-submit').click();
+
+      await expect(error(page)).toHaveText(MSG_CHECK);
+      await expect(input(page)).toHaveAttribute('aria-invalid', 'true');
+      await expect(input(page)).toBeFocused();
+      await expect(error(page)).toHaveAttribute('role', 'status');
+      await expect(error(page)).toHaveAttribute('aria-live', 'polite');
+      expect(new URL(page.url()).pathname).toBe('/');
+      // Dá tempo de uma navegação indevida começar.
+      await page.waitForTimeout(1000);
+      expect(new URL(page.url()).pathname).toBe('/');
+      expect(hits).toEqual([]);
+
+      // Voltar a digitar limpa o erro.
+      await input(page).fill('7K3M');
+      await expect(input(page)).not.toHaveAttribute('aria-invalid', 'true');
+      await expect(error(page)).toHaveText('');
+    });
+
+    test('campo vazio mostra a mensagem de vazio', async ({ page }) => {
+      await openLanding(page);
+      await page.getByTestId('landing-code-submit').click();
+      await expect(error(page)).toHaveText(MSG_EMPTY);
+      await expect(input(page)).toHaveAttribute('aria-invalid', 'true');
+      await expect(input(page)).toBeFocused();
+      expect(new URL(page.url()).pathname).toBe('/');
+    });
+
+    test('endereço de outro domínio mostra a mensagem de endereço', async ({ page }) => {
+      await openLanding(page);
+      await input(page).fill('https://exemplo.com.br/7K3M-Q9XA-C');
+      await page.getByTestId('landing-code-submit').click();
+      // O analisador do endereço vem de um chunk carregado sob demanda: espera a mensagem.
+      await expect(error(page)).toHaveText(MSG_URL, { timeout: NAV_TIMEOUT });
+      await expect(input(page)).toHaveAttribute('aria-invalid', 'true');
+      await expect(input(page)).toBeFocused();
+      expect(new URL(page.url()).pathname).toBe('/');
+    });
+
+    test('/?codigo= válido navega para a página da tag depois de hidratar', async ({ page }) => {
+      await page.goto('/?codigo=7K3MQ9XAC');
+      await page.waitForURL(/\/7K3MQ9XAC$/, { timeout: NAV_TIMEOUT, waitUntil: 'commit' });
+      expect(new URL(page.url()).pathname).toBe('/7K3MQ9XAC');
+    });
+
+    test('/?codigo= com dígito errado mostra o erro, fica na landing e não pede o código', async ({
+      page,
+    }) => {
+      const hits = trackCodeRequests(page, '7K3MQ9XAD');
+      await page.goto('/?codigo=7K3MQ9XAD');
+      await expect(error(page)).toHaveText(MSG_CHECK, { timeout: NAV_TIMEOUT });
+      await expect(input(page)).toHaveAttribute('aria-invalid', 'true');
+      await expect(input(page)).toBeFocused();
+      await page.waitForTimeout(1000);
+      expect(new URL(page.url()).pathname).toBe('/');
+      expect(hits).toEqual([]);
+    });
+
+    test('o atalho da primeira tela leva ao campo', async ({ page }) => {
+      await openLanding(page);
+      const link = page.getByTestId('landing-hero-code-link');
+      await expect(link).toBeVisible();
+      await expect(link).toBeInViewport({ ratio: 1 });
+      await link.click();
+      await expect(page).toHaveURL(/#achou-um-pet$/);
+      await expect(page.locator('#achou-um-pet')).toBeInViewport();
+      await expect(input(page)).toBeInViewport({ ratio: 1 });
+    });
+
+    test('a landing continua sendo a landing e a página da tag não mostra a landing', async ({
+      page,
+    }) => {
+      await openLanding(page);
+      await expect(page.getByTestId('landing-hero')).toBeVisible();
+      expect(new URL(page.url()).pathname).toBe('/');
+
+      await page.goto('/7K3MQ9XAC');
+      await expect(page.getByTestId('landing-hero')).toHaveCount(0);
+      await expect(page.getByTestId('landing-code')).toHaveCount(0);
+    });
+  });
+}
+
+test.describe('landing US2 · sem JavaScript', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  test('enviar o formulário vai a /?codigo=… e a landing continua abrindo', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+    await page.goto('/', { waitUntil: 'load' });
+    await expect(page.getByTestId('landing-hero')).toBeVisible();
+    await page.waitForLoadState('networkidle');
+    await page.getByTestId('landing-code-input').fill('7k3m q9xa c');
+    // Enter no campo dispara o envio nativo; o botão tem de ser o de envio do formulário. (O clique do Playwright
+    // fica esperando o botão 'estável' sem JS, então o envio vai pelo teclado.)
+    await expect(page.getByTestId('landing-code-submit')).toHaveAttribute('type', 'submit');
+    await page.getByTestId('landing-code-input').press('Enter');
+
+    await page.waitForURL(/\/\?codigo=/, { timeout: NAV_TIMEOUT });
+    const url = new URL(page.url());
+    expect(url.pathname).toBe('/');
+    expect(url.searchParams.get('codigo')).toBe('7k3m q9xa c');
+    // Sem JS não há navegação nem erro: a landing abre normalmente, com a mensagem vazia.
+    await expect(page.getByTestId('landing-hero')).toBeVisible();
+    await expect(page.getByTestId('landing-code')).toBeVisible();
+    await expect(page.getByTestId('landing-code-error')).toHaveText('');
+    expect(errors).toEqual([]);
+  });
 });
 
 // US3 (T024): demonstração ao vivo.

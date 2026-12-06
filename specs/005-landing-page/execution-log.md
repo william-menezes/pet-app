@@ -164,3 +164,10 @@ está acima da meta informativa de 100 kB (133,5 kB), antes desta feature.
   `check:headers`, `check:templates` verdes. Chromium contra o servidor de produção: `7K3MQ9XAD` mostra o erro e não
   faz requisição; `7k3m q9xa c` navega para `/7K3MQ9XAC`; sem rolagem horizontal em 390, 768 e 1440.
 - `check:bundle` (gzip): pacote inicial 106,8 kB; **rota `/` 141,8 kB** (teto 170); **rota da tag 133,0 kB** (teto 134,5).
+
+## T018 (QA) — e2e da US2 (campo do código)
+
+- `e2e/landing.spec.ts`, bloco "landing US2", em 390 e 1440 (o tablet não foi pedido) mais um bloco sem JavaScript: `7k3m q9xa c`, o endereço com `https://` e sem ele saem para `/7K3MQ9XAC`; `7K3MQ9XAD` mostra o erro, foco no campo, `aria-invalid="true"`, `role="status"`/`aria-live="polite"`, e nenhuma requisição a `/7K3MQ9XAD`; vazio; outro domínio; `/?codigo=` válido (navega) e inválido (erro, fica na landing, sem requisição); atalho `landing-hero-code-link` visível sem rolar e leva ao campo; landing não vira a página da tag e `/7K3MQ9XAC` não mostra `landing-hero`; sem JS o envio vai a `/?codigo=7k3m+q9xa+c` e a landing abre sem erro.
+- Sem timing frágil: endereço colado (chunk `qr-payload`) espera `waitForURL`/mensagem com 20 s de folga.
+- Armadilha: sem JavaScript, `click()` do Playwright no botão de envio nunca acha o botão "estável" no dev server (timeout). O teste envia com Enter no campo e confere `type="submit"` no botão. Causa não investigada (produto não foi alterado).
+- Verde 3 vezes seguidas (58 testes do arquivo), lint verde.

@@ -176,7 +176,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 
   **Feito quando**: teste de componente cobre válido (navegação chamada uma vez), inválido (sem navegação,
   mensagem, foco) e `?codigo=`.
-- [ ] T018 [US2] [QA] `e2e/landing.spec.ts`, parte US2:
+- [x] T018 [US2] [QA] `e2e/landing.spec.ts`, parte US2:
   - `7k3m q9xa c` e `https://tagfaro.com.br/7K3M-Q9XA-C` saem da landing para `/7K3MQ9XAC`;
   - `7K3MQ9XAD` mostra erro e **não** faz requisição a `/7K3MQ9XAD`;
   - `/?codigo=7K3MQ9XAC` navega depois de hidratar;
