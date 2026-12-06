@@ -48,7 +48,11 @@ describe('Demo', () => {
     expect(inert).not.toBeNull();
     expect(inert?.querySelector('app-rescue-view')).not.toBeNull();
     // O elemento rolável fica fora da parte inerte.
-    expect(inert?.closest('.overflow-y-auto')).not.toBeNull();
+    // DEF-005-02: sem rolagem do usuário (a prévia só rola por código), logo sem região rolável sem teclado.
+    const scroller = inert?.closest('.overflow-y-hidden');
+    expect(scroller).not.toBeNull();
+    expect(scroller?.classList.contains('overflow-y-auto')).toBe(false);
+    expect(frame.querySelector('.overflow-y-auto, .overflow-auto, .overflow-scroll')).toBeNull();
     const photo = inert?.querySelector('[data-testid="public-rescue-photo"]');
     expect(photo?.getAttribute('fetchpriority')).toBe('low');
     expect(photo?.getAttribute('loading')).toBe('lazy');

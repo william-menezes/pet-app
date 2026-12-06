@@ -592,10 +592,7 @@ for (const vp of VIEWPORTS) {
     // DEF-005-01: a partir de `md` a seção "Como funciona" (`-mt-12`, `relative`, depois do hero no DOM) cobre os
     // 48 px de baixo do hero, onde fica o controle do vídeo (`bottom-5`, 44 px): o centro do botão cai na seção e o
     // clique não chega nele. No celular (`-mt-8`) só a metade de baixo fica coberta e o centro ainda recebe o clique.
-    // Nesses casos o teste vem com `test.fail`: passa enquanto o defeito existe e avisa quando for corrigido.
-    const defCovered = vp.width >= 768;
-    const DEF_NOTE =
-      'DEF-005-01: o controle do vídeo fica coberto por #como-funciona a partir de 768 px (clique não chega)';
+    // Corrigido: a seção "Como funciona" não captura cliques na faixa que sobe sobre o hero.
 
     test('o controle é um ícone de 44 px, sem texto, com aria-pressed e nome acessível', async ({
       page,
@@ -614,7 +611,6 @@ for (const vp of VIEWPORTS) {
     });
 
     test('o centro do controle recebe o clique (nenhuma seção por cima)', async ({ page }) => {
-      test.fail(defCovered, DEF_NOTE);
       await page.goto('/');
       await waitHydrated(page);
       await expect(videoToggle(page)).toBeVisible({ timeout: 15_000 });
@@ -630,7 +626,6 @@ for (const vp of VIEWPORTS) {
     });
 
     test('pausa e retoma o vídeo pelo controle', async ({ page }) => {
-      test.fail(defCovered, DEF_NOTE);
       await page.goto('/');
       await waitHydrated(page);
       await expect(videoToggle(page)).toBeVisible({ timeout: 15_000 });
@@ -696,7 +691,6 @@ for (const vp of VIEWPORTS) {
     });
 
     test('depois do fim, "Retomar vídeo" recomeça do início', async ({ page }) => {
-      test.fail(defCovered, DEF_NOTE);
       test.setTimeout(90_000);
       const tEnd = await playUntilEnd(page);
       await videoToggle(page).click({ timeout: 10_000 });
@@ -1049,14 +1043,8 @@ for (const vp of VIEWPORTS.filter((v) => v.width !== 1024)) {
     });
 
     // DEF-005-02: com o modo perdido ligado a prévia passa a transbordar e o contêiner rolável da moldura
-    // (`.overflow-y-auto`, fora do `[inert]`) não tem acesso por teclado (WCAG 2.1.1, A). Quando o frontend
-    // corrigir (por exemplo `overflow-y: hidden`, já que a rolagem é só programática), este teste passa e o
-    // `test.fail` avisa: aí é só remover a marca.
+    // (WCAG 2.1.1, A). Corrigido com `overflow-y: hidden` (a rolagem é só programática).
     test('a região rolável da moldura tem acesso por teclado (DEF-005-02)', async ({ page }) => {
-      test.fail(
-        true,
-        'DEF-005-02: .overflow-y-auto da moldura sem acesso por teclado (axe scrollable-region-focusable)',
-      );
       await prepareAxeWithLostMode(page, vp.width);
       const results = await axeRun(page);
       const violations = results.violations.filter((v) => v.id === 'scrollable-region-focusable');
@@ -1289,7 +1277,7 @@ const demoSwitch = (page: Page, key: DemoKey) =>
   page.getByTestId(`landing-demo-toggle-${key}`).locator('button[role=switch]');
 const demoItem = (page: Page, key: DemoKey) => demoFrame(page).getByTestId(DEMO_ITEM[key]);
 const demoTitle = (page: Page) => demoFrame(page).getByTestId('public-rescue-title');
-const demoScroller = (page: Page) => demoFrame(page).locator('.overflow-y-auto');
+const demoScroller = (page: Page) => demoFrame(page).locator('.overflow-y-hidden');
 
 /**
  * Abre a landing, leva a demonstração para a tela e espera a foto da prévia (carregamento preguiçoso) e a rede
@@ -1586,10 +1574,10 @@ for (const vp of VIEWPORTS.filter((v) => v.width !== 1024)) {
             // O elemento rolável da moldura (fora do `inert`) vira parada de Tab no Chromium quando a prévia
             // transborda e ele não tem filho focável. Não é um botão da prévia: é tolerado, mas registrado.
             isScroller:
-              !!el?.matches('div.overflow-y-auto') &&
+              !!el?.matches('div.overflow-y-hidden') &&
               !!el.closest('[data-testid="landing-demo-frame"]'),
             interactive: !!el?.matches(
-              'a, button, input, select, textarea, summary, [tabindex]:not(div.overflow-y-auto)',
+              'a, button, input, select, textarea, summary, [tabindex]:not(div.overflow-y-hidden)',
             ),
             id: el?.closest('[data-testid]')?.getAttribute('data-testid') ?? '',
           };

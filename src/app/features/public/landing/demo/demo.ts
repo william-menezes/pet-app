@@ -128,7 +128,7 @@ const PREVIEW_TARGET: Record<DemoKey, string> = {
               <div class="h-full overflow-hidden rounded-[32px] bg-background">
                 <div
                   #scroller
-                  class="h-full overflow-y-auto [contain:layout_paint] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  class="h-full overflow-y-hidden [contain:layout_paint] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                   <div inert>
                     <app-rescue-view
