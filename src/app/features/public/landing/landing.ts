@@ -12,6 +12,7 @@ import { Demo } from './demo/demo';
 import { Faq } from './faq/faq';
 import { FinalCta } from './final-cta/final-cta';
 import { Hero } from './hero/hero';
+import { LandingHead } from './landing-head';
 import { LandingMotion } from './landing-motion';
 import { Marquee } from './marquee/marquee';
 import { RescueBand } from './rescue-band/rescue-band';
@@ -26,7 +27,7 @@ import { Why } from './why/why';
 @Component({
   selector: 'app-landing',
   imports: [Marquee, SiteHeader, Hero, CodeEntry, Demo, Why, RescueBand, Faq, FinalCta, SiteFooter],
-  providers: [LandingMotion],
+  providers: [LandingMotion, LandingHead],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -75,6 +76,7 @@ export class Landing {
   private readonly sentinel = viewChild.required<ElementRef<HTMLElement>>('sentinel');
 
   constructor() {
+    inject(LandingHead).apply();
     afterNextRender(() =>
       this.motion.init(this.root().nativeElement, this.sentinel().nativeElement),
     );
