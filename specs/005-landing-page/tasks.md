@@ -193,7 +193,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 **Goal**: a própria página de resgate, em layout de celular, mudando com os controles.
 **Independent Test**: com a rede monitorada, mexer em cada controle e conferir a prévia.
 
-- [ ] T019 [US3] [FE] Página de desenvolvimento `/dev/ui/public/rescue` (só em dev, como o resto de `/dev/ui`):
+- [x] T019 [US3] [FE] Página de desenvolvimento `/dev/ui/public/rescue` (só em dev, como o resto de `/dev/ui`):
   seis estados da página da tag com perfis fixos (resgate, modo perdido, sem foto, visão do dono, não ativada,
   não encontrada), foto `public/landing/pacoca-demo.webp`. **Não mexe** em nenhum arquivo da página de resgate.
   **Feito quando**: `e2e/dev-gallery.spec.ts` confere que os seis estados aparecem.

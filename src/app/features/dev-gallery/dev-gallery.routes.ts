@@ -46,4 +46,14 @@ export const DEV_GALLERY_ROUTES: Routes = [
     loadComponent: () => import('./gallery-public/gallery-public-photo').then((m) => m.GalleryPublicPhoto),
     title: 'Página pública (foto) — Galeria — Faro',
   },
+  {
+    path: 'public/rescue',
+    loadComponent: () => import('./gallery-public/gallery-public-rescue').then((m) => m.GalleryPublicRescue),
+    title: 'Página da tag, estados — Galeria — Faro',
+  },
+  {
+    path: 'public/rescue/:state',
+    loadComponent: () => import('./gallery-public/gallery-public-rescue').then((m) => m.GalleryPublicRescue),
+    title: 'Página da tag, estados — Galeria — Faro',
+  },
 ];
