@@ -27,8 +27,8 @@ Um único `<h1>` (título da primeira tela); cada seção abre com `<h2>`.
 - Os quatro "Quero a tag" (`landing-header-cta`, `landing-hero-cta`, `landing-demo-cta`, `landing-final-cta`)
   são o mesmo componente e têm também `data-cta="quero-a-tag"`.
 - `landing-hero-code-link` ("Achou um pet? Digite o código") leva a `#achou-um-pet`. Ele existe para a regra
-  "visível sem rolar" no celular, onde o campo fica abaixo da dobra; some a partir da largura em que o campo
-  aparece na primeira tela.
+  "visível sem rolar": o campo fica logo abaixo da primeira tela, nunca dentro dela. O atalho aparece em todas
+  as larguras (ajuste de 2026-12-05, conforme construído).
 - "Entrar" é `routerLink="/auth/login"`.
 
 ## 2. Comportamento
