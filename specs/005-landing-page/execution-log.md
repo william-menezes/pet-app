@@ -309,3 +309,18 @@ Prova contra o build de produção feito no commit `98d48fa` (HTML pré-renderiz
   (`docs/importar-lote-001.md`, "Passo final").
 - **T031 (Lighthouse) segue sem `[x]`**: o job existe e as notas locais passam, mas o "Feito quando" pede o job
   verde no GitHub, e ele ainda não rodou lá. Risco conhecido: margem de ~70 ms no LCP e TBT instável.
+
+## T032 e T034 (2026-12-06)
+
+- **T032**: crítica da Impeccable em 320, 390, 768, 1024 e 1440 (sem achado P0). Aplicadas: controle de pausa do vídeo
+  subido acima da sobreposição da seção seguinte (5/5 pontos recebem clique nas cinco larguras), título do hero sem
+  "a" órfão em 768, foto da tag alinhada à coluna do texto em 768, faixa branca da moldura de celular trocada pelo navy
+  do rodapé (só na landing), título da chamada final centrado com a foto em 1440 e alvo de "Entrar" de 44px. Medido
+  sem mudança: botão do plano Essencial em 390 (artefato de captura). **Não aplicados, de propósito**: ordem dos
+  planos no desktop (Essencial à esquerda é o pedido; "recomendado primeiro" vale só no celular) e o texto do
+  `DESIGN.md` sobre o cabeçalho do celular, que foi atualizado em vez de a página mudar. Provas: 273 e2e da landing,
+  guarda de pixels 21/21, `check:landing-codes`, rota `/` 159,6 kB gzip (teto 170), rota da tag 133,3 kB (teto 134,5).
+  Capturas finais em `screens/r4-*.png`, com a foto da tag escondida (o gate reprova QR legível fora da exceção).
+- **T034**: linha da 005 em "Recent Changes" do `CLAUDE.md` atualizada com o resultado.
+- **Em aberto**: T031 (job do Lighthouse verde no GitHub: exige push); código queimado `void` antes de produção;
+  `/security-review` e `/code-review` (gate humano).

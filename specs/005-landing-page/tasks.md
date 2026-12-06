@@ -374,7 +374,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
 
   Conferir o orçamento do plano (JS de `/` ≤ 170 kB gzip; rota da tag ≤ +1 kB) e anotar tudo no log.
   **Feito quando**: job verde e números no log. Se um teto não fechar, **pare e relate**.
-- [ ] T032 [FE] Revisão visual com a skill `impeccable` nas três larguras, contra o `DESIGN.md` ("Landing").
+- [x] T032 [FE] Revisão visual com a skill `impeccable` nas três larguras, contra o `DESIGN.md` ("Landing").
   Corrigir o que estiver fora do sistema. Salvar capturas de 390, 768 e 1440 px em
   `specs/005-landing-page/screens/` para o William. **Feito quando**: capturas salvas e achados registrados no
   log.
@@ -386,7 +386,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
   - CSP e cabeçalhos iguais aos de antes (`git diff` vazio em `vercel.json` e `security-headers.ts`).
 
   **Feito quando**: relatório no log, sem pendência.
-- [ ] T034 [FE] Documentação: atualizar a linha da `005` em "Recent Changes" do `CLAUDE.md` com o resultado
+- [x] T034 [FE] Documentação: atualizar a linha da `005` em "Recent Changes" do `CLAUDE.md` com o resultado
   (a linha já existe desde o plano) e fechar o `execution-log.md`. **Feito quando**: revisado pela sessão
   principal.
 
