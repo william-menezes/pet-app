@@ -307,7 +307,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
   funciona sem JS). Âncoras com `scroll-margin-top` igual à altura do cabeçalho. "Achei um pet" e o atalho do
   hero apontam para `#achou-um-pet` (no bloco final). **Feito quando**: teste de componente cobre links,
   Esc e o fechamento ao tocar; sem rolagem horizontal em 320.
-- [ ] T037 [P] [FE] Seção "Como funciona" (`how/`, `id="como-funciona"`), textos da revisão item 5, lista vertical
+- [x] T037 [P] [FE] Seção "Como funciona" (`how/`, `id="como-funciona"`), textos da revisão item 5, lista vertical
   numerada no celular e três colunas no desktop, ícones Boxicons já usados no projeto (acrescente nomes em
   `faro-icons.ts` sem trocar os existentes). `#demonstracao` deixa de ser o destino de "Como funciona" e
   "Ver como funciona" (agora `#como-funciona`). **Feito quando**: teste de componente cobre os três passos.

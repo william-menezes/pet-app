@@ -16,6 +16,7 @@ import { Eye } from '@boxicons/js/icons/Eye';
 import { EyeSlash } from '@boxicons/js/icons/EyeSlash';
 import { Home } from '@boxicons/js/icons/Home';
 import { InfoCircle } from '@boxicons/js/icons/InfoCircle';
+import { Keyboard } from '@boxicons/js/icons/Keyboard';
 import { ListUl } from '@boxicons/js/icons/ListUl';
 import { LoaderLines } from '@boxicons/js/icons/LoaderLines';
 import { Location } from '@boxicons/js/icons/Location';
@@ -85,6 +86,7 @@ export const faroIcons = {
   alert: svg(AlertCircle),
   checkCircle: svg(CheckCircle),
   battery: svg(Battery),
+  keyboard: svg(Keyboard),
   pause: svg(Pause),
   play: svg(Play),
   whats: svg(Whatsapp, 'brands'),

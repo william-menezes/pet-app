@@ -57,7 +57,7 @@ const PREVIEW_TARGET: Record<DemoKey, string> = {
   template: `
     <section
       id="demonstracao"
-      class="relative -mt-8 scroll-mt-20 rounded-t-[32px] bg-card px-4 pt-14 pb-28 md:-mt-12 md:rounded-t-[48px] md:px-6 md:pt-20 md:pb-32 xl:pb-36"
+      class="relative -mt-8 scroll-mt-20 rounded-t-[32px] bg-background px-4 pt-14 pb-28 md:-mt-12 md:rounded-t-[48px] md:px-6 md:pt-20 md:pb-32 xl:pb-36"
       data-testid="landing-demo"
     >
       <div
@@ -114,7 +114,7 @@ const PREVIEW_TARGET: Record<DemoKey, string> = {
           data-reveal-item
         >
           <span
-            class="mb-3 inline-flex min-h-7 items-center rounded-full bg-background px-3 text-[13px] font-semibold text-text"
+            class="mb-3 inline-flex min-h-7 items-center rounded-full bg-card px-3 text-[13px] font-semibold text-text"
             i18n
           >
             Exemplo

@@ -19,16 +19,17 @@ export const LANDING_CTA: { href: string | null } = { href: null };
   selector: 'app-landing-cta',
   imports: [NgTemplateOutlet, ZardButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class]': 'fullOnMobile() ? "flex w-full md:inline-flex md:w-auto" : "inline-flex"' },
+  host: { '[class]': 'hostClass()' },
   template: `
     @if (href(); as destination) {
       <a
         z-button
         [zSize]="compact() ? 'md' : 'lg'"
+        [zType]="variant() === 'outline' ? 'outline' : 'default'"
         [class]="classes()"
         [href]="destination"
         [attr.rel]="external() ? 'noopener' : null"
-        [attr.data-cta]="'quero-a-tag'"
+        [attr.data-cta]="cta()"
         [attr.data-testid]="testId()"
       >
         {{ label() }}
@@ -39,8 +40,9 @@ export const LANDING_CTA: { href: string | null } = { href: null };
         z-button
         [zSize]="compact() ? 'md' : 'lg'"
         type="button"
+        [zType]="variant() === 'outline' ? 'outline' : 'default'"
         [class]="classes()"
-        [attr.data-cta]="'quero-a-tag'"
+        [attr.data-cta]="cta()"
         [attr.data-testid]="testId()"
       >
         {{ label() }}
@@ -76,11 +78,28 @@ export class LandingCta {
   readonly compact = input(false);
   /** Largura total abaixo de `md` (botões principais da primeira tela); a partir de `md`, largura do conteúdo. */
   readonly fullOnMobile = input(false);
+  /** Largura total em qualquer tela (botões dentro dos cartões de plano). */
+  readonly fullWidth = input(false);
+  /** `outline` é o botão de contorno (plano Essencial); o padrão é o lima. */
+  readonly variant = input<'primary' | 'outline'>('primary');
+  /** Valor de `data-cta`: cada botão sem destino tem o seu (`quero-a-tag`, `comecar-essencial`…). */
+  readonly cta = input('quero-a-tag');
 
+  protected readonly hostClass = computed(() =>
+    this.fullWidth()
+      ? 'flex w-full'
+      : this.fullOnMobile()
+        ? 'flex w-full md:inline-flex md:w-auto'
+        : 'inline-flex',
+  );
   protected readonly classes = computed(
     () =>
       (this.compact() ? 'group pr-1.5 pl-5' : 'group pr-2 pl-6') +
-      (this.fullOnMobile() ? ' max-md:w-full max-md:justify-between' : ''),
+      (this.fullWidth()
+        ? ' w-full justify-between'
+        : this.fullOnMobile()
+          ? ' max-md:w-full max-md:justify-between'
+          : ''),
   );
   protected readonly href = computed(() => LANDING_CTA.href);
   protected readonly external = computed(() => /^https?:\/\//i.test(LANDING_CTA.href ?? ''));

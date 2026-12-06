@@ -370,6 +370,8 @@
   transition:
     opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Itens de lista entram em sequência: --reveal-i (0, 1, 2…) x 70ms. */
+  transition-delay: calc(var(--reveal-i, 0) * 70ms);
 }
 .landing-root[data-reveal='on'] [data-reveal-item]:not([data-seen]) {
   opacity: 0;
