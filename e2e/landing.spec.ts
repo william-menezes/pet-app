@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /**
  * E2E da landing (`/`), spec 005, já na estrutura da Revisão 2. Um `test.describe` por tema:
- *   - US1 (T015, T042): estrutura, cabeçalho, menu do celular, vídeo, botões sem destino, textos.
+ *   - US1 (T015, T042): estrutura, cabeçalho, menu do celular, vídeo, botões para criar conta, textos.
  *   - US2 (T018): campo do código (agora na faixa clara "Achou um pet?", depois da chamada final).
  *   - US3 (T024): demonstração.
  *   - US4 (T026): perguntas.
@@ -243,15 +243,40 @@ for (const vp of VIEWPORTS) {
     test(
       desktop
         ? 'links completos e botões visíveis; sem botão de menu'
-        : 'só logo, "Quero a tag" e o botão de menu; links escondidos',
+        : 'só logo, "Entrar" e o botão de menu; links e "Quero a tag" escondidos',
       async ({ page }) => {
         await page.goto('/');
         await waitHydrated(page);
-        await expect(page.getByTestId('landing-header-cta')).toBeVisible();
-        await expect(page.getByTestId('landing-header-cta')).toHaveAttribute(
-          'data-cta',
-          'quero-a-tag',
-        );
+        if (desktop) {
+          await expect(page.getByTestId('landing-header-cta')).toBeVisible();
+          await expect(page.getByTestId('landing-header-cta')).toHaveAttribute(
+            'data-cta',
+            'quero-a-tag',
+          );
+          await expect(page.getByTestId('landing-header-login-compact')).toBeHidden();
+        } else {
+          await expect(page.getByTestId('landing-header-cta')).toBeHidden();
+          await expect(page.getByTestId('landing-header-login')).toBeHidden();
+          const entrar = page.getByTestId('landing-header-login-compact');
+          await expect(entrar).toBeVisible();
+          await expect(entrar).toHaveText('Entrar');
+          await expect(entrar).toHaveAttribute('href', '/auth/login');
+          const entrarBox = (await entrar.boundingBox())!;
+          expect(entrarBox.height).toBeGreaterThanOrEqual(44);
+          // Contorno, sem lima: o botão principal da página continua sendo o do hero.
+          const bg = await entrar.evaluate((el) => getComputedStyle(el).backgroundColor);
+          expect(bg).not.toBe('rgb(132, 195, 46)');
+          // Cabe na barra: logo, Entrar e menu, sem rolagem horizontal e sem sobrepor o botão de menu.
+          const toggleBox = (await menuToggle(page).boundingBox())!;
+          expect(entrarBox.x + entrarBox.width).toBeLessThanOrEqual(toggleBox.x + 1);
+          const logoBox = (await page.getByTestId('landing-header').locator('a').first().boundingBox())!;
+          expect(logoBox.x + logoBox.width).toBeLessThanOrEqual(entrarBox.x + 1);
+          expect(
+            await page.evaluate(
+              () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+            ),
+          ).toBe(true);
+        }
         const desktopIds = [
           'landing-nav-how',
           'landing-nav-plans',
@@ -318,8 +343,7 @@ for (const vp of VIEWPORTS) {
       if (desktop) {
         await page.getByTestId('landing-header-login').click();
       } else {
-        await menuToggle(page).click();
-        await page.getByTestId('landing-menu-login').click();
+        await page.getByTestId('landing-header-login-compact').click();
       }
       await expect(page).toHaveURL(/\/auth\/login$/);
     });
@@ -374,9 +398,12 @@ for (const vp of VIEWPORTS.filter((v) => v.width < DESKTOP_HEADER_MIN)) {
       await menuToggle(page).click();
       await expect(menuList(page)).toBeVisible();
       expect(await menuOpen(page)).toBe(true);
-      for (const key of ['how', 'plans', 'faq', 'found', 'login']) {
+      for (const key of ['how', 'plans', 'faq', 'found']) {
         await expect(page.getByTestId(`landing-menu-${key}`)).toBeVisible();
       }
+      // "Entrar" fica na barra, não na lista.
+      await expect(page.getByTestId('landing-menu-login')).toHaveCount(0);
+      await expect(menuList(page).locator('a')).toHaveCount(4);
 
       const listBox = (await menuList(page).boundingBox())!;
       const heroAfter = (await hero.boundingBox())!.y;
@@ -385,7 +412,7 @@ for (const vp of VIEWPORTS.filter((v) => v.width < DESKTOP_HEADER_MIN)) {
       expect(heroAfter - heroBefore).toBeGreaterThanOrEqual(listBox.height - 2);
       expect(listBox.y + listBox.height).toBeLessThanOrEqual(heroAfter + 1);
       // A lista está abaixo da barra do cabeçalho.
-      const bar = (await page.getByTestId('landing-header-cta').boundingBox())!;
+      const bar = (await page.getByTestId('landing-header-login-compact').boundingBox())!;
       expect(listBox.y).toBeGreaterThanOrEqual(bar.y + bar.height - 1);
 
       // A lista e o `<details>` fazem parte do fluxo: nem `fixed` nem `absolute`.
@@ -443,7 +470,7 @@ for (const vp of VIEWPORTS.filter((v) => v.width < DESKTOP_HEADER_MIN)) {
       await page.goto('/');
       await waitHydrated(page);
       await menuToggle(page).click();
-      await page.getByTestId('landing-menu-login').focus();
+      await page.getByTestId('landing-menu-found').focus();
       await page.keyboard.press('Tab');
       const insideMenu = await page.evaluate(
         () => !!document.activeElement?.closest('[data-testid="landing-header-menu"]'),
@@ -478,53 +505,53 @@ test.describe('landing menu · escondido no desktop', () => {
 });
 
 // ---------------------------------------------------------------------------------------------------------
-// Botões sem destino (Revisão 2: "Quero a tag" e "Começar com…").
+// Botões que levam a criar conta (Revisão 2: "Quero a tag" e "Começar com…").
 for (const vp of VIEWPORTS) {
-  test.describe(`landing botões sem destino · ${vp.name}`, () => {
+  test.describe(`landing botões para criar conta · ${vp.name}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height } });
 
-    test('"Quero a tag" (4) e "Começar com…" (2): clicar não navega, não muda a URL e não gera erro', async ({
+    const desktop = vp.width >= DESKTOP_HEADER_MIN;
+    // "Quero a tag" do cabeçalho só existe de lg em diante; abaixo, o cabeçalho tem "Entrar".
+    const buttons: [string, string][] = [
+      ...(desktop ? ([['landing-header-cta', 'quero-a-tag']] as [string, string][]) : []),
+      ['landing-hero-cta', 'quero-a-tag'],
+      ['landing-demo-cta', 'quero-a-tag'],
+      ['landing-final-cta', 'quero-a-tag'],
+      ['landing-plan-cta-essencial', 'comecar-essencial'],
+      ['landing-plan-cta-familia', 'comecar-familia'],
+    ];
+
+    test('cada "Quero a tag" e "Começar com…" é um link comum para /auth/criar-conta, no HTML servido', async ({
       page,
     }) => {
       const errors = collectErrors(page);
       await page.goto('/');
       await waitHydrated(page);
-      const urlBefore = page.url();
-      let navigations = 0;
-      page.on('framenavigated', (frame) => {
-        if (frame === page.mainFrame()) navigations++;
-      });
-      const popups: string[] = [];
-      page.on('popup', (p) => popups.push(p.url()));
-
-      const buttons: [string, string][] = [
-        ['landing-header-cta', 'quero-a-tag'],
-        ['landing-hero-cta', 'quero-a-tag'],
-        ['landing-demo-cta', 'quero-a-tag'],
-        ['landing-final-cta', 'quero-a-tag'],
-        ['landing-plan-cta-essencial', 'comecar-essencial'],
-        ['landing-plan-cta-familia', 'comecar-familia'],
-      ];
-      // Todo botão com `data-cta` está na lista: nenhum fica sem teste.
+      // O cabeçalho tem sempre um "Quero a tag" no HTML (escondido abaixo de lg): 6 no total, visíveis 5 ou 6.
       await expect(page.locator('[data-cta="quero-a-tag"]')).toHaveCount(4);
       await expect(page.locator('[data-cta="comecar-essencial"]')).toHaveCount(1);
       await expect(page.locator('[data-cta="comecar-familia"]')).toHaveCount(1);
-      await expect(page.locator('[data-cta]')).toHaveCount(buttons.length);
-
+      await expect(page.locator('[data-cta]')).toHaveCount(6);
       for (const [id, cta] of buttons) {
         const el = page.getByTestId(id);
         await expect(el).toHaveAttribute('data-cta', cta);
-        await expect(el).toHaveJSProperty('tagName', 'BUTTON');
-        await expect(el).toHaveAttribute('type', 'button');
-        await el.scrollIntoViewIfNeeded();
-        await el.click();
-        expect(page.url(), id).toBe(urlBefore);
+        await expect(el).toHaveJSProperty('tagName', 'A');
+        await expect(el).toHaveAttribute('href', '/auth/criar-conta');
+        await expect(el).not.toHaveAttribute('target', /.*/);
       }
-      await page.waitForTimeout(300);
-      expect(navigations).toBe(0);
-      expect(popups).toEqual([]);
       expect(errors).toEqual([]);
     });
+
+    for (const [id, cta] of buttons) {
+      test(`clicar em ${id} (${cta}) leva a /auth/criar-conta`, async ({ page }) => {
+        await page.goto('/');
+        await waitHydrated(page);
+        const el = page.getByTestId(id);
+        await el.scrollIntoViewIfNeeded();
+        await el.click();
+        await page.waitForURL(/\/auth\/criar-conta$/, { timeout: NAV_TIMEOUT });
+      });
+    }
   });
 }
 
@@ -1968,7 +1995,7 @@ for (const vp of SIDES) {
       // Links: âncoras e "Entrar".
       const desktop = vp.width >= DESKTOP_HEADER_MIN;
       await expect(
-        page.getByTestId(desktop ? 'landing-header-login' : 'landing-menu-login'),
+        page.getByTestId(desktop ? 'landing-header-login' : 'landing-header-login-compact'),
       ).toHaveAttribute('href', '/auth/login');
       const anchors: [string, string][] = [
         ['landing-hero-how', '#como-funciona'],
@@ -1994,12 +2021,9 @@ for (const vp of SIDES) {
         await expect(page.locator(hash)).toBeInViewport();
       }
       await page.goto('/', { waitUntil: 'load' });
-      if (!desktop) {
-        await menuToggle(page).focus();
-        await page.keyboard.press('Enter');
-        await expect(menuList(page)).toBeVisible();
-      }
-      await page.getByTestId(desktop ? 'landing-header-login' : 'landing-menu-login').focus();
+      await page
+        .getByTestId(desktop ? 'landing-header-login' : 'landing-header-login-compact')
+        .focus();
       await page.keyboard.press('Enter');
       await page.waitForURL(/\/auth\/login$/, { timeout: NAV_TIMEOUT });
     });

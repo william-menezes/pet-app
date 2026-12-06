@@ -18,8 +18,8 @@ const MENU_LINK =
  * Flutuante (pelo sentinela, sem ouvir a rolagem).
  *
  * - A partir de `lg` (1024): logo, Como funciona, Planos, Perguntas, espaço, Achei um pet, Entrar, Quero a tag.
- * - Abaixo de `lg`: logo, "Quero a tag" compacto e o botão de menu de 44 px. A linha completa não cabe em 768
- *   (cerca de 790 px de conteúdo), então o tablet usa o menu também.
+ * - Abaixo de `lg`: logo, "Entrar" compacto (contorno, sem lima: o botão principal fica no hero) e o botão de
+ *   menu de 44 px. A linha completa não cabe em 768 (cerca de 790 px de conteúdo), então o tablet usa o menu também.
  *
  * Menu: `<details>`, **sem overlay**. A lista abre logo abaixo da barra e empurra o conteúdo; nada prende o foco.
  * Funciona antes do JavaScript; com JS, Esc e o toque num link fecham. O botão (`summary`) fica em posição
@@ -75,7 +75,21 @@ const MENU_LINK =
           </a>
         </div>
 
-        <app-landing-cta [testId]="'landing-header-cta'" [compact]="true" />
+        <a
+          z-button
+          zType="outline"
+          zSize="md"
+          routerLink="/auth/login"
+          class="px-4 lg:hidden"
+          data-testid="landing-header-login-compact"
+          i18n
+        >
+          Entrar
+        </a>
+
+        <div class="hidden lg:flex">
+          <app-landing-cta [testId]="'landing-header-cta'" [compact]="true" />
+        </div>
 
         <div class="size-11 shrink-0 lg:hidden" aria-hidden="true"></div>
       </div>
@@ -109,9 +123,6 @@ const MENU_LINK =
           <a href="#perguntas" [class]="menuLink" data-testid="landing-menu-faq" i18n>Perguntas</a>
           <a href="#achou-um-pet" [class]="menuLink" data-testid="landing-menu-found" i18n>
             Achei um pet
-          </a>
-          <a routerLink="/auth/login" [class]="menuLink" data-testid="landing-menu-login" i18n>
-            Entrar
           </a>
         </nav>
       </details>

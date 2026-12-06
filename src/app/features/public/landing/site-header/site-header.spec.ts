@@ -55,6 +55,23 @@ describe('SiteHeader', () => {
     const { el } = render();
     expect(q(el, 'landing-header-login')?.getAttribute('href')).toBe('/auth/login');
     expect(q(el, 'landing-header-cta')?.getAttribute('data-cta')).toBe('quero-a-tag');
+    expect(q(el, 'landing-header-cta')?.getAttribute('href')).toBe('/auth/criar-conta');
+  });
+
+  it('abaixo de lg a barra tem "Entrar" de contorno (sem lima) e "Quero a tag" fica só de lg em diante', () => {
+    const { el } = render();
+    const compact = q(el, 'landing-header-login-compact') as HTMLElement;
+    expect(compact.tagName).toBe('A');
+    expect(compact.getAttribute('href')).toBe('/auth/login');
+    expect(compact.textContent?.trim()).toBe('Entrar');
+    expect(compact.classList.contains('lg:hidden')).toBe(true);
+    expect(compact.className).not.toContain('bg-primary');
+    expect(q(el, 'landing-menu-login')).toBeNull();
+    const cta = q(el, 'landing-header-cta') as HTMLElement;
+    const wrapper = cta.closest('div.hidden');
+    expect(wrapper?.classList.contains('lg:flex')).toBe(true);
+    const login = q(el, 'landing-header-login') as HTMLElement;
+    expect(login.closest('div.hidden')?.classList.contains('lg:flex')).toBe(true);
   });
 
   it('celular: o menu é um <details> fechado, com botão de 44 px e rótulo, e a mesma lista de links', () => {
@@ -73,7 +90,6 @@ describe('SiteHeader', () => {
       '#planos',
       '#perguntas',
       '#achou-um-pet',
-      '/auth/login',
     ]);
   });
 
