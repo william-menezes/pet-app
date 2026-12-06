@@ -23,10 +23,10 @@ interface Step {
   template: `
     <section
       id="como-funciona"
-      class="relative -mt-8 rounded-t-[32px] bg-card px-4 pt-14 pb-28 md:-mt-12 md:rounded-t-[48px] md:px-6 md:pt-20 md:pb-32 xl:pb-36"
+      class="pointer-events-none relative -mt-8 rounded-t-[32px] bg-card px-4 pt-14 pb-28 md:-mt-12 md:rounded-t-[48px] md:px-6 md:pt-20 md:pb-32 xl:pb-36"
       data-testid="landing-how"
     >
-      <div class="mx-auto max-w-[1200px]">
+      <div class="pointer-events-auto mx-auto max-w-[1200px]">
         <h2
           class="max-w-[22ch] font-display text-[1.75rem] leading-[1.04] font-bold tracking-[-0.02em] text-balance text-foreground md:text-4xl"
           data-reveal-item

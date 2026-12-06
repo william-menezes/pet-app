@@ -21,6 +21,17 @@ describe('How', () => {
     expect(el.querySelector('h2')?.textContent).toContain('Três passos até a coleira falar.');
   });
 
+  it('a faixa que sobe sobre o hero não captura cliques; só o conteúdo captura (DEF-005-01)', () => {
+    const el = render();
+    const section = el.querySelector('section')!;
+    expect(section.classList.contains('pointer-events-none')).toBe(true);
+    const inner = section.firstElementChild as HTMLElement;
+    expect(inner.classList.contains('pointer-events-auto')).toBe(true);
+    // A sobreposição (-mt) tem de caber no preenchimento de cima, sem conteúdo por baixo dela.
+    expect(section.className).toContain('md:-mt-12');
+    expect(section.className).toContain('pt-14');
+  });
+
   it('tem os três passos, numerados, com o texto da spec', () => {
     const el = render();
     const steps = Array.from(el.querySelectorAll('[data-testid="landing-how-step"]'));
