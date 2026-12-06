@@ -254,14 +254,14 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 
 ## Phase 7: User Story 5 — Busca e compartilhamento (P3)
 
-- [ ] T027 [US5] [FE] Cabeça do HTML (contrato §3):
+- [x] T027 [US5] [FE] Cabeça do HTML (contrato §3):
   - `Title`, `Meta`, canônico, Open Graph e Twitter;
   - JSON-LD `Organization` por `Renderer2`;
   - remoção no `ngOnDestroy`;
   - título da rota `''` atualizado.
 
   **Feito quando**: o HTML pré-renderizado em `dist/` contém todas as tags e o JSON-LD; `check:templates` verde.
-- [ ] T028 [P] [US5] [FE] `public/robots.txt` e `public/sitemap.xml` (contrato de rotas §2). **Feito quando**: o
+- [x] T028 [P] [US5] [FE] `public/robots.txt` e `public/sitemap.xml` (contrato de rotas §2). **Feito quando**: o
   teste da T006 continua verde com as duas entradas novas.
 - [ ] T029 [US5] [QA] `e2e-real/landing-prod.spec.ts` (servidor de produção, CI):
   - tabela de pedidos do contrato de rotas §1;
