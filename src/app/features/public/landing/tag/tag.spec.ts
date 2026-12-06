@@ -6,10 +6,6 @@ import { faroIcons } from '@/shared/icons/faro-icons';
 import { TAG_IMAGE, Tag } from './tag';
 
 describe('Tag', () => {
-  afterEach(() => {
-    TAG_IMAGE.src = null;
-  });
-
   function render() {
     TestBed.configureTestingModule({ providers: [provideIcons(faroIcons)] });
     const fixture = TestBed.createComponent(Tag);
@@ -48,20 +44,27 @@ describe('Tag', () => {
     expect(el.querySelector('#por-que')).toBeNull();
   });
 
-  it('sem imagem, mostra o placeholder rotulado com role=img e proporção fixa', () => {
+  it('mostra a foto da tag em picture (AVIF, WebP, JPEG), preguiçosa e com dimensões', () => {
     const el = render();
-    const placeholder = el.querySelector('[data-testid="landing-tag-placeholder"]');
-    expect(placeholder?.getAttribute('role')).toBe('img');
-    expect(placeholder?.getAttribute('aria-label')).toBeTruthy();
-    expect(placeholder?.textContent).toContain('[FOTO DA TAG FRENTE/VERSO]');
-    expect(el.querySelector('[data-testid="landing-tag-image"]')?.className).toContain('aspect-');
-    expect(el.querySelector('img')).toBeNull();
+    const img = el.querySelector('img[data-testid="landing-tag-image"]');
+    expect(img?.getAttribute('src')).toBe(TAG_IMAGE.src);
+    expect(img?.getAttribute('alt')).toBe(
+      'Tag do Faro de frente, com o logo, e de verso, com o QR Code e o código impresso embaixo.',
+    );
+    expect(img?.getAttribute('width')).toBe('1600');
+    expect(img?.getAttribute('height')).toBe('1194');
+    expect(img?.getAttribute('loading')).toBe('lazy');
+    expect(img?.getAttribute('decoding')).toBe('async');
+    expect(img?.getAttribute('srcset')).toContain('/landing/tag-640.jpg 640w');
+    expect(img?.getAttribute('srcset')).toContain('/landing/tag-1600.jpg 1600w');
+    const sources = Array.from(el.querySelectorAll('picture source'));
+    expect(sources.map((s) => s.getAttribute('type'))).toEqual(['image/avif', 'image/webp']);
+    expect(sources[0].getAttribute('srcset')).toContain('/landing/tag-1080.avif 1080w');
   });
 
-  it('com TAG_IMAGE.src definido, troca o placeholder pela imagem', () => {
-    TAG_IMAGE.src = '/landing/tag.png';
+  it('não sobra placeholder nem texto entre colchetes', () => {
     const el = render();
-    expect(el.querySelector('img')?.getAttribute('src')).toBe('/landing/tag.png');
     expect(el.querySelector('[data-testid="landing-tag-placeholder"]')).toBeNull();
+    expect(el.textContent).not.toMatch(/\[[^\]]*\]/);
   });
 });

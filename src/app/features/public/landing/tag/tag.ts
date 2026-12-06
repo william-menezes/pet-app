@@ -3,15 +3,18 @@ import { NgIcon } from '@ng-icons/core';
 
 import type { FaroIconName } from '@/shared/icons/faro-icons';
 
+const TAG_WIDTHS = [640, 1080, 1600] as const;
+const tagSet = (ext: string) => TAG_WIDTHS.map((w) => `/landing/tag-${w}.${ext} ${w}w`).join(', ');
+
 /**
- * Imagem da tag (frente com o logo, verso com QR e código). Enquanto `src` for `null` a seção mostra um
- * placeholder rotulado de proporção fixa. Ligar a imagem é trocar só `src` (e o `alt`), sem mexer no texto.
- * A imagem tem de usar um código SINTÉTICO: o mockup com código real em `design/landing/` nunca é publicado
- * (FR-048A).
+ * Foto da tag (frente com o logo, verso com QR e código), gerada por `scripts/landing-assets/build.mjs`.
+ * Proporção do original: 2400:1792 (a maior versão tem 1600x1194).
  */
-export const TAG_IMAGE: { src: string | null; alt: string } = {
-  src: null,
-  alt: $localize`Frente e verso da tag do Faro: de um lado o logo, do outro o QR e o código impresso.`,
+export const TAG_IMAGE = {
+  src: '/landing/tag-1080.jpg',
+  width: 1600,
+  height: 1194,
+  alt: $localize`Tag do Faro de frente, com o logo, e de verso, com o QR Code e o código impresso embaixo.`,
 };
 
 interface Feature {
@@ -49,32 +52,25 @@ interface Feature {
         </h2>
 
         <div
-          class="aspect-[5/4] w-full overflow-hidden rounded-3xl bg-background md:aspect-[16/9] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:aspect-[5/4] lg:self-start"
+          class="mx-auto w-full max-w-xl overflow-hidden rounded-3xl bg-background lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-start"
           data-reveal-item
-          data-testid="landing-tag-image"
         >
-          @if (image.src; as src) {
+          <picture>
+            <source type="image/avif" [attr.srcset]="srcset.avif" [attr.sizes]="sizes" />
+            <source type="image/webp" [attr.srcset]="srcset.webp" [attr.sizes]="sizes" />
             <img
-              [src]="src"
+              [src]="image.src"
+              [attr.srcset]="srcset.jpg"
+              [attr.sizes]="sizes"
               [alt]="image.alt"
-              width="1000"
-              height="800"
+              [attr.width]="image.width"
+              [attr.height]="image.height"
               loading="lazy"
               decoding="async"
-              class="size-full object-cover"
+              class="block h-auto w-full"
+              data-testid="landing-tag-image"
             />
-          } @else {
-            <div
-              role="img"
-              [attr.aria-label]="image.alt"
-              class="grid size-full place-items-center p-6 text-center"
-              data-testid="landing-tag-placeholder"
-            >
-              <span class="font-display text-lg font-semibold text-text md:text-xl" i18n>
-                [FOTO DA TAG FRENTE/VERSO]
-              </span>
-            </div>
-          }
+          </picture>
         </div>
 
         <ul class="lg:col-start-2 lg:row-start-2">
@@ -108,6 +104,13 @@ interface Feature {
 })
 export class Tag {
   protected readonly image = TAG_IMAGE;
+  /**
+   * Área real da imagem: coluna inteira no celular, 576 px no tablet (max-w-xl) e, ao lado da lista, 6/11 da
+   * largura útil descontado o vão (64 px em lg, 96 px em xl; contêiner de até 1200 px).
+   */
+  protected readonly sizes =
+    '(min-width: 1280px) 602px, (min-width: 1024px) min(620px, calc((100vw - 112px) * 6 / 11)), (min-width: 768px) 576px, calc(100vw - 32px)';
+  protected readonly srcset = { avif: tagSet('avif'), webp: tagSet('webp'), jpg: tagSet('jpg') };
 
   protected readonly features: readonly Feature[] = [
     {

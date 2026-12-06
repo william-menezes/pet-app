@@ -792,8 +792,8 @@ for (const vp of VIEWPORTS) {
 // Textos: placeholders, preço, palavras proibidas.
 const FORBIDDEN_TOKENS =
   /\[N\]|\[A CONFIRMAR\]|\[E-MAIL\]|\[INSTAGRAM\]|\[RESPOSTA A CONFIRMAR\]|TODO\(/;
-/** Únicos textos entre colchetes permitidos: o preço (sempre com o selo "Prévia") e o placeholder da foto da tag. */
-const ALLOWED_BRACKETS = new Set(['[PREÇO]', '[FOTO DA TAG FRENTE/VERSO]']);
+/** Único texto entre colchetes permitido: o preço (sempre com o selo "Prévia"). A foto da tag já está ligada. */
+const ALLOWED_BRACKETS = new Set(['[PREÇO]']);
 
 for (const vp of SIDES) {
   test.describe(`landing textos · ${vp.name}`, () => {
@@ -819,6 +819,9 @@ for (const vp of SIDES) {
       }
       expect(visible).not.toMatch(/Também serve para ativar a sua tag/);
       expect(dom).not.toMatch(/Também serve para ativar a sua tag/);
+      expect(visible).not.toMatch(/FOTO DA TAG/);
+      await expect(page.getByTestId('landing-tag-image')).toHaveCount(1);
+      await expect(page.getByTestId('landing-tag-placeholder')).toHaveCount(0);
     });
 
     test('texto visível não promete mensalidade, assinatura, NFC, depoimento nem número de preço', async ({
