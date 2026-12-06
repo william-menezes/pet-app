@@ -211,7 +211,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
   (data-model). Teste FR-048A: os códigos de exemplo do código-fonte da landing não estão em nenhum
   `tools/tag-generator/lote*/codes.txt` presente (o teste é pulado se não houver lote local). **Feito quando**:
   testes unitários cobrem cada chave, o nome vazio, o limite de 40 e o resumo.
-- [ ] T023 [US3] [FE] Componente da demonstração:
+- [x] T023 [US3] [FE] Componente da demonstração:
   - campo de nome e cinco interruptores;
   - moldura com `data-preview-frame`, área rolável e `inert` (contrato da prévia §2);
   - `photoPriority="low"`;
@@ -240,7 +240,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 
 ## Phase 6: User Story 4 — Perguntas frequentes (P2)
 
-- [ ] T025 [US4] [FE] Perguntas em `<details>`/`<summary>` (research R11; `DESIGN.md` "Landing"), seis perguntas
+- [x] T025 [US4] [FE] Perguntas em `<details>`/`<summary>` (research R11; `DESIGN.md` "Landing"), seis perguntas
   da spec, sem a de mensalidade. **Feito quando**: teste de componente cobre as seis e a ausência da de
   mensalidade.
 - [ ] T026 [US4] [QA] `e2e/landing.spec.ts`, parte US4:
