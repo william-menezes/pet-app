@@ -30,13 +30,14 @@ describe('Landing', () => {
     const order = [
       'landing-header',
       'landing-hero',
-      'landing-code',
+      'landing-how',
       'landing-demo',
       'landing-tag',
       'landing-plans',
       'landing-rescue-band',
       'landing-faq',
       'landing-final',
+      'landing-code',
       'landing-footer',
     ];
     const nodes = order.map((id) => byId(el, id) as Element);

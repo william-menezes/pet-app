@@ -57,7 +57,6 @@ import { Tag } from './tag/tag';
 
       <main id="conteudo" tabindex="-1" class="outline-none">
         <app-landing-hero />
-        <app-code-entry />
         <app-landing-how />
         <app-landing-demo />
         <app-landing-tag />
@@ -65,6 +64,7 @@ import { Tag } from './tag/tag';
         <app-rescue-band />
         <app-landing-faq />
         <app-final-cta />
+        <app-code-entry />
       </main>
 
       <app-site-footer />

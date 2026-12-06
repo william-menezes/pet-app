@@ -13,6 +13,7 @@ import { ZardButtonComponent } from '@/shared/components/button';
 import { ZardInputComponent } from '@/shared/components/input';
 
 import { CodeEntryNavigator } from './code-entry.navigator';
+import { maskCode } from './code-entry.mask';
 import { type CodeEntryResult, looksLikeAddress, parseCodeEntry } from './code-entry.parse';
 
 type CodeEntryError = 'empty' | 'format' | 'check' | 'url';
@@ -31,78 +32,67 @@ type CodeEntryError = 'empty' | 'format' | 'check' | 'url';
   template: `
     <section
       id="achou-um-pet"
-      class="scroll-mt-20 px-4 pt-14 pb-28 md:px-6 md:pt-20 md:pb-32 xl:pb-36"
+      class="relative -mt-8 rounded-t-[32px] bg-background px-4 pt-14 pb-24 md:-mt-12 md:rounded-t-[48px] md:px-6 md:pt-16 md:pb-28"
       data-testid="landing-code"
     >
-      <div class="mx-auto max-w-[1200px]">
-        <div class="max-w-[40rem]" data-reveal-item>
+      <div
+        class="mx-auto grid max-w-[1200px] gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-center md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16"
+      >
+        <div data-reveal-item>
           <h2
-            class="font-display text-[1.75rem] leading-[1.04] font-bold tracking-[-0.02em] text-balance text-foreground md:text-4xl"
+            class="max-w-[20ch] font-display text-[1.75rem] leading-[1.04] font-bold tracking-[-0.02em] text-balance text-foreground md:text-4xl"
             i18n
           >
             Achou um pet com a tag do Faro?
           </h2>
-          <p class="mt-3 text-base leading-[1.45] text-muted-foreground md:text-lg" i18n>
-            Digite o código de 9 caracteres impresso embaixo do QR.
+          <p class="mt-3 max-w-[34rem] text-base leading-[1.45] text-muted-foreground md:text-lg" i18n>
+            Obrigado por parar para ajudar. Digite o código de 9 caracteres impresso embaixo do QR.
           </p>
-
-          <form
-            [attr.method]="'get'"
-            action="/"
-            class="mt-6 md:mt-8"
-            novalidate
-            (submit)="onSubmit($event)"
-          >
-            <label for="landing-code-input" class="block text-sm font-medium text-foreground" i18n>
-              Código da tag
-            </label>
-            <div class="mt-2 flex flex-col gap-3 md:flex-row md:items-start">
-              <div class="md:flex-1">
-                <input
-                  #field
-                  z-input
-                  id="landing-code-input"
-                  name="codigo"
-                  type="text"
-                  inputmode="text"
-                  [attr.autocapitalize]="'characters'"
-                  [attr.autocorrect]="'off'"
-                  autocomplete="off"
-                  spellcheck="false"
-                  maxlength="80"
-                  placeholder="7K3M-Q9XA-C"
-                  class="uppercase placeholder:normal-case"
-                  [attr.aria-invalid]="error() ? 'true' : null"
-                  [attr.aria-describedby]="'landing-code-help landing-code-error'"
-                  data-testid="landing-code-input"
-                  (input)="onInput()"
-                />
-              </div>
-              <button
-                z-button
-                zSize="lg"
-                type="submit"
-                class="md:shrink-0"
-                data-testid="landing-code-submit"
-                i18n
-              >
-                Abrir a página do pet
-              </button>
-            </div>
-            <p
-              id="landing-code-error"
-              role="status"
-              aria-live="polite"
-              class="mt-3 min-h-0 text-[15px] font-medium text-danger-foreground"
-              data-testid="landing-code-error"
-            >
-              {{ message() }}
-            </p>
-            <p id="landing-code-help" class="mt-3 text-sm text-muted-foreground" i18n>
-              Também serve para ativar a sua tag.
-            </p>
-          </form>
         </div>
+
+        <form [attr.method]="'get'" action="/" novalidate data-reveal-item (submit)="onSubmit($event)">
+          <label for="landing-code-input" class="block text-sm font-medium text-foreground" i18n>
+            Código da tag
+          </label>
+          <input
+            #field
+            z-input
+            id="landing-code-input"
+            name="codigo"
+            type="text"
+            inputmode="text"
+            [attr.autocapitalize]="'characters'"
+            [attr.autocorrect]="'off'"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="80"
+            placeholder="7K3M-Q9XA-C"
+            class="mt-2 text-[1.0625rem] font-medium tracking-[0.06em] uppercase placeholder:font-normal placeholder:tracking-[0.06em] placeholder:normal-case"
+            [attr.aria-invalid]="error() ? 'true' : null"
+            aria-describedby="landing-code-error"
+            data-testid="landing-code-input"
+            (input)="onInput($event)"
+          />
+          <button
+            z-button
+            zSize="lg"
+            type="submit"
+            class="mt-3 w-full"
+            data-testid="landing-code-submit"
+            i18n
+          >
+            Abrir a página do pet
+          </button>
+          <p
+            id="landing-code-error"
+            role="status"
+            aria-live="polite"
+            class="mt-3 min-h-0 text-[15px] font-medium text-danger-foreground"
+            data-testid="landing-code-error"
+          >
+            {{ message() }}
+          </p>
+        </form>
       </div>
     </section>
   `,
@@ -112,6 +102,10 @@ export class CodeEntry {
   private readonly field = viewChild.required('field', {
     read: ElementRef<HTMLInputElement>,
   });
+
+  /** O campo do ZardUI devolve ao DOM o valor do próprio modelo: o texto mascarado também vai para ele. */
+  private readonly zInput = viewChild.required('field', { read: ZardInputComponent });
+  private lastValue = '';
 
   protected readonly error = signal<CodeEntryError | null>(null);
 
@@ -134,12 +128,31 @@ export class CodeEntry {
       const param = this.navigator.initialParam();
       if (param === null) return;
       this.field().nativeElement.value = param;
+      this.lastValue = param;
       this.submit(param);
     });
   }
 
-  protected onInput(): void {
+  protected onInput(event: Event): void {
     if (this.error()) this.error.set(null);
+    const input = this.field().nativeElement;
+    const inputType = (event as InputEvent).inputType ?? '';
+    const deleting = inputType.startsWith('delete');
+    let raw = input.value;
+    let caret = input.selectionStart ?? raw.length;
+    // Apagar só o hífen da máscara: leva junto o caractere que vem antes dele.
+    if (inputType === 'deleteContentBackward' && caret > 0 && raw.length < this.lastValue.length) {
+      const removed = this.lastValue.slice(caret, caret + (this.lastValue.length - raw.length));
+      if (removed === '-') {
+        raw = raw.slice(0, caret - 1) + raw.slice(caret);
+        caret -= 1;
+      }
+    }
+    const masked = maskCode(raw, caret, !deleting);
+    if (masked.value !== input.value) input.value = masked.value;
+    this.zInput().value.set(masked.value);
+    input.setSelectionRange(masked.caret, masked.caret);
+    this.lastValue = masked.value;
   }
 
   protected onSubmit(event: Event): void {

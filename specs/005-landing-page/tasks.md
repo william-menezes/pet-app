@@ -328,7 +328,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
   fechadas menos a primeira, mais "O que acontece se eu cancelar o plano?" e "Quanto custa?"; **sem** "Funciona
   para gatos?". **Feito quando**: testes de componente; nenhuma string com `[PREÇO]` sem o selo de prévia ao
   lado e nenhum "[N]" ou "[A CONFIRMAR]" visível.
-- [ ] T041 [FE] Bloco final (revisão itens 10 e 11): chamada final sem a foto cortada, faixa clara "Achou um pet?"
+- [x] T041 [FE] Bloco final (revisão itens 10 e 11): chamada final sem a foto cortada, faixa clara "Achou um pet?"
   com o campo movido de `code-entry/` (`id="achou-um-pet"`, máscara `XXXX-XXXX-X`, a frase "Também serve para
   ativar a sua tag" removida, mesmos testids e mesma lógica) e o rodapé refeito (sem coluna de contato nem CNPJ).
   **Feito quando**: testes de componente; `e2e` do campo continua passando com o campo na nova posição.

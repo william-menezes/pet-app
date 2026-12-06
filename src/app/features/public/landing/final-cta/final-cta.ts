@@ -7,7 +7,8 @@ const ctaSet = (ext: string) =>
 
 /**
  * Chamada final: texto e "Quero a tag" ao lado da foto em retrato do caramelo, recortada com a borda de cima
- * em arco. A foto encosta no fim da seção e o rodapé sobe sobre ela.
+ * em arco. A foto fica de pé sobre a faixa clara que sobe logo abaixo: o fim da seção deixa exatamente a sobreposição da faixa
+ * (32 px no celular, 48 px a partir de md), então nada cobre a foto e não sobra vazio.
  */
 @Component({
   selector: 'app-final-cta',
@@ -16,11 +17,11 @@ const ctaSet = (ext: string) =>
   host: { class: 'block' },
   template: `
     <section
-      class="relative -mt-8 overflow-hidden rounded-t-[32px] bg-navy-800 px-4 pt-14 text-white md:-mt-12 md:rounded-t-[48px] md:px-6 md:pt-16"
+      class="relative -mt-8 overflow-hidden rounded-t-[32px] bg-navy-800 px-4 pt-14 pb-8 text-white md:-mt-12 md:rounded-t-[48px] md:px-6 md:pt-16 md:pb-12"
       data-testid="landing-final"
     >
       <div class="mx-auto grid max-w-[1200px] items-end gap-10 md:grid-cols-2 md:gap-12">
-        <div class="pb-2 md:pb-24" data-reveal-item>
+        <div class="md:pb-24" data-reveal-item>
           <h2
             class="max-w-[16ch] font-display text-[1.75rem] leading-[1.04] font-bold tracking-[-0.02em] text-balance text-white md:text-4xl"
             i18n

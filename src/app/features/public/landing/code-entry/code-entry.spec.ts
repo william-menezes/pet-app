@@ -53,6 +53,42 @@ describe('CodeEntry', () => {
     expect(input.getAttribute('aria-invalid')).toBeNull();
   });
 
+  it('tem o título, o apoio e o botão da faixa, sem a frase da ativação', async () => {
+    const { el } = await setup();
+    expect(el.querySelector('h2')?.textContent).toContain('Achou um pet com a tag do Faro?');
+    expect(el.textContent).toContain(
+      'Obrigado por parar para ajudar. Digite o código de 9 caracteres impresso embaixo do QR.',
+    );
+    expect(el.querySelector('label')?.textContent?.trim()).toBe('Código da tag');
+    expect(el.querySelector('[data-testid="landing-code-submit"]')?.textContent?.trim()).toBe(
+      'Abrir a página do pet',
+    );
+    expect(el.textContent).not.toContain('ativar a sua tag');
+    expect(el.querySelector('#achou-um-pet')).not.toBeNull();
+    expect(el.querySelector('section')?.className).toContain('bg-background');
+  });
+
+  it('a máscara XXXX-XXXX-X aparece enquanto digita e o envio ainda valida', async () => {
+    const { input, fixture, form } = await setup();
+    input.value = '7k3mq9xac';
+    input.setSelectionRange(9, 9);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(input.value).toBe('7K3M-Q9XA-C');
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    expect(nav.opened).toEqual(['7K3MQ9XAC']);
+  });
+
+  it('colar um endereço não mexe no texto', async () => {
+    const { input, fixture } = await setup();
+    const url = 'https://tagfaro.com.br/7K3M-Q9XA-C';
+    input.value = url;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await fixture.whenStable();
+    expect(input.value).toBe(url);
+  });
+
   it('código válido: navega uma vez, com o código normalizado', async () => {
     const { submit, error } = await setup();
     await submit('7k3m q9xa c');
