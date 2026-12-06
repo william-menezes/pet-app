@@ -207,7 +207,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
   - `e2e/rescue-pixels.spec.ts` passa com diferença zero **sem** atualizar referências;
   - os testes atuais da página de resgate e da prévia do app passam sem edição;
   - o `check:bundle` da rota da tag fica dentro de +1 kB da linha de base.
-- [ ] T022 [US3] [FE] `demo/demo-profile.ts`: `toDemoProfile`, `DEMO_BASE`, resumo acessível e rótulo da ação
+- [x] T022 [US3] [FE] `demo/demo-profile.ts`: `toDemoProfile`, `DEMO_BASE`, resumo acessível e rótulo da ação
   (data-model). Teste FR-048A: os códigos de exemplo do código-fonte da landing não estão em nenhum
   `tools/tag-generator/lote*/codes.txt` presente (o teste é pulado se não houver lote local). **Feito quando**:
   testes unitários cobrem cada chave, o nome vazio, o limite de 40 e o resumo.
