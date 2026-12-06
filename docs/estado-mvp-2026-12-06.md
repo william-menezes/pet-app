@@ -33,7 +33,7 @@ tarefa, não que passa hoje (o último CI verde conhecido é o do PR nº 14, a c
 |---|---|
 | 003 T024A, T037A, T025 | preview da Vercel atrás do SSO (precisa token de bypass ou login); a T025 já tem código e testes e só falta marcar |
 | 003 T037 | decidir o orçamento de JS da rota da tag: 100 kB não é alcançável (~133 kB hoje, ~122 kB com todos os cortes) |
-| 003 T084, T085 | fonte `JetBrainsMono-Bold.ttf` e máscaras de QR do lote-001 (etiquetas geradas pelo sistema) |
+| 003 T084, T085 | ~~fonte `JetBrainsMono-Bold.ttf`~~ (entregue em 2026-12-06) e **máscaras de QR do lote-001** (ainda faltam) para as etiquetas geradas pelo sistema |
 | 003 T099 | decidir se ainda quer a página estática de pré-lançamento ou fechar como obsoleta (a contingência real é `contingency-view`) |
 | 004 T065, 001 T034, T039 | Google real: ligar o provedor no painel, cadastrar `/auth/callback`, testar |
 | 004 T108 (captcha) | chaves do Cloudflare Turnstile e ligar o desafio (T104) |
@@ -42,12 +42,12 @@ tarefa, não que passa hoje (o último CI verde conhecido é o do PR nº 14, a c
 
 ## 3. Bloqueiam produção (fora das tarefas)
 
-1. **Código queimado do lote-001** precisa estar `void` no banco (`docs/importar-lote-001.md`, "Passo final").
-2. **E-mail e SMS**: `TODO(EMAIL_PROVIDER)` e `TODO(SMS_PROVIDER)`; sem celular confirmado ninguém ativa uma tag.
+1. **Código queimado do lote-001**: o lote ainda não foi importado (0 linhas em `tag_codes`), então o código já responde "não encontrada"; na importação ele entra como `void` na mesma transação (`docs/importar-lote-001.md`). Aplicar as migrations 0036 e 0037 no projeto remoto antes.
+2. **E-mail e SMS**: `TODO(EMAIL_PROVIDER)` (a conta do Google do projeto já existe) e `TODO(SMS_PROVIDER)`; sem celular confirmado ninguém ativa uma tag.
 3. **Contingência no domínio**: página no ar em `tagfaro.com.br` antes de qualquer tag sair (constituição, Princípio I).
 4. **Domínio**: renovar com anos de antecedência (Princípio VIII).
 5. **Textos legais** (`TODO(LEGAL_TEXTS)`) e **retenção** (`TODO(RETENCAO)`).
-6. **Repositório público**: decidir se vira privado antes de abrir.
+6. ~~**Repositório público**~~: decidido em 2026-12-06: **continua público** (a Vercel só publica sem plano pago assim). Conferir os termos do plano gratuito da Vercel (uso não comercial).
 7. **Gate humano**: `/security-review` e `/code-review` (a 003 teve rodada de correções depois do merge, mas sem registro de um `/security-review` separado).
 
 ## 4. Pode esperar
