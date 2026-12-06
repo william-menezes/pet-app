@@ -49,6 +49,11 @@ jobs:
           kill %1 || true
       - run: npm run check:secrets
       - run: npm run check:templates
+      # Spec 005, T045: gate FR-048A (QR legivel e codigo real da tag). O leitor de QR decodifica imagens e video com
+      # ffmpeg; sem o lote (que nao esta no CI) so o QR e o padrao em public/ reprovam. Excecao: public/landing/tag-*.
+      - name: ffmpeg para o leitor de QR
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npm run check:landing-codes
       - run: npm run test:scripts
       - run: npm run check:audit
 
