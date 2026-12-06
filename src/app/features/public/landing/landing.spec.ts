@@ -20,7 +20,8 @@ describe('Landing', () => {
     expect(el.querySelector('main#conteudo')).not.toBeNull();
     expect(el.querySelector('header')).not.toBeNull();
     expect(el.querySelector('footer')).not.toBeNull();
-    expect(el.querySelectorAll('h1').length).toBe(1);
+    // A prévia da demonstração (RescueView, dentro de um <div inert>) traz o h1 dela; fora da árvore de acessibilidade.
+    expect(el.querySelectorAll('h1:not([inert] h1)').length).toBe(1);
     expect(byId(el, 'landing-skip')?.getAttribute('href')).toBe('#conteudo');
   });
 

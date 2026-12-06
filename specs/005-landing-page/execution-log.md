@@ -180,3 +180,12 @@ está acima da meta informativa de 100 kB (133,5 kB), antes desta feature.
 - Configuração da captura: `fullPage`, `animations: 'disabled'`, `caret: 'hide'`, `scale: 'css'`, `maxDiffPixels: 0`, `threshold: 0`; contexto com `reducedMotion: 'reduce'`, `colorScheme: 'light'`, locale `pt-BR`, fuso `America/Sao_Paulo`.
 - Neutralização de variação: espera da hidratação do Angular (a página é renderizada no servidor em dev), `document.fonts.ready`, `img.decode()` de todas as imagens (imagens preguiçosas forçadas a `eager`), rede ociosa e dois quadros de animação. O estado "lost" usa tempo decorrido fixo (3 horas) e perfis fixos da galeria, sem relógio real.
 - Três execuções seguidas sem atualizar: 21/21 com diferença zero nas três. Nenhuma variação observada entre as execuções, então nada além do acima precisou ser neutralizado.
+
+## T023 e T025 (demonstracao e perguntas)
+
+- Bundle (check:bundle): rota `/` 156,0 kB gzip (meta 170); rota da tag 133,1 kB gzip (meta 134,5); inicial 106,8 kB.
+- Guarda de pixels da pagina de resgate: 21/21, diferenca zero.
+- A `RescueView` dentro da moldura traz o `h1` dela (dentro de `<div inert>`, fora da arvore de acessibilidade):
+  `landing.spec.ts` agora conta `h1:not([inert] h1)`. A `Why` ganhou `-mt-8 md:-mt-12` para subir sobre a demonstracao.
+- Dev server: com HMR ligado, apos editar um componente o servidor reenvia a atualizacao ao abrir a pagina e recria
+  o componente; os itens de revelacao novos ficam invisiveis. Artefato do `ng serve`; use `--no-hmr` para capturas.

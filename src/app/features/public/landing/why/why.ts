@@ -25,7 +25,7 @@ interface Benefit {
   template: `
     <section
       id="por-que"
-      class="relative rounded-t-[32px] bg-background px-4 pt-16 pb-24 md:rounded-t-[48px] md:px-6 md:pt-24 md:pb-32"
+      class="relative -mt-8 rounded-t-[32px] bg-background px-4 pt-16 pb-24 md:-mt-12 md:rounded-t-[48px] md:px-6 md:pt-24 md:pb-32"
       data-testid="landing-why"
     >
       <div class="mx-auto max-w-[1200px]">
