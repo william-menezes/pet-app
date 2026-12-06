@@ -16,7 +16,7 @@ const ctaSet = (ext: string) =>
   host: { class: 'block' },
   template: `
     <section
-      class="relative -mt-8 overflow-hidden rounded-t-[32px] bg-navy-700 px-4 pt-20 text-white md:-mt-12 md:rounded-t-[48px] md:px-6 md:pt-24"
+      class="relative -mt-8 overflow-hidden rounded-t-[32px] bg-navy-800 px-4 pt-14 text-white md:-mt-12 md:rounded-t-[48px] md:px-6 md:pt-16"
       data-testid="landing-final"
     >
       <div class="mx-auto grid max-w-[1200px] items-end gap-10 md:grid-cols-2 md:gap-12">
