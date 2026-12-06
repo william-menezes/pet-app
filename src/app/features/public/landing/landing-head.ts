@@ -39,6 +39,9 @@ export class LandingHead {
     this.setMeta('name', 'twitter:card', 'summary_large_image');
 
     const head = this.doc.head;
+    // DEF-005-03: o HTML do servidor já traz estes dois nós; no navegador a hidratação os deixa no lugar.
+    // Remove os que já existem antes de criar, para sobrar exatamente um canonical e um JSON-LD.
+    head.querySelectorAll('[data-landing-head]').forEach((n) => this.renderer.removeChild(head, n));
     const link: HTMLElement = this.renderer.createElement('link');
     this.renderer.setAttribute(link, 'rel', 'canonical');
     this.renderer.setAttribute(link, 'href', SITE);

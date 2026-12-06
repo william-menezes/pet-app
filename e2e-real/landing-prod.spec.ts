@@ -230,9 +230,8 @@ test.describe('landing no servidor de producao: pedidos, cabeca do HTML e cabeca
 test.describe('landing no servidor de producao: cabeca do DOM depois de hidratar', () => {
   test.use({ baseURL: PROD });
 
-  // DEF-005-03: LandingHead.apply() no navegador acrescenta outro canonical e outro JSON-LD sem reaproveitar os do HTML
-  // pre-renderizado (data-landing-head), e o clear() so remove os que ele mesmo criou. Resultado: 2 de cada depois de hidratar.
-  test.fail('DEF-005-03: depois de hidratar ha exatamente um canonical e um JSON-LD', async ({ page }) => {
+  // DEF-005-03 (corrigido): o apply() remove os [data-landing-head] do HTML do servidor antes de criar os seus.
+  test('DEF-005-03:depois de hidratar ha exatamente um canonical e um JSON-LD', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator(tid('landing-hero'))).toBeVisible();
     await page.waitForLoadState('networkidle');

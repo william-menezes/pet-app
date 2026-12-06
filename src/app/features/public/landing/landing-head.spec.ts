@@ -50,6 +50,33 @@ describe('Landing · cabeça do HTML', () => {
     });
   });
 
+  it('com canonical e JSON-LD já no head (HTML do servidor), sobra um de cada (DEF-005-03)', async () => {
+    await TestBed.configureTestingModule({
+      imports: [Landing],
+      providers: [provideRouter([])],
+    }).compileComponents();
+    const doc = TestBed.inject(DOCUMENT);
+    const link = doc.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    link.setAttribute('href', 'https://tagfaro.com.br/');
+    link.setAttribute('data-landing-head', '');
+    const ld = doc.createElement('script');
+    ld.setAttribute('type', 'application/ld+json');
+    ld.setAttribute('data-landing-head', '');
+    ld.textContent = '{}';
+    doc.head.append(link, ld);
+
+    const fixture = TestBed.createComponent(Landing);
+    await fixture.whenStable();
+    expect(doc.head.querySelectorAll('link[rel="canonical"]').length).toBe(1);
+    expect(doc.head.querySelectorAll('script[type="application/ld+json"]').length).toBe(1);
+    expect(doc.head.querySelector('link[rel="canonical"]')).not.toBe(link);
+
+    fixture.destroy();
+    expect(doc.head.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(doc.head.querySelector('script[type="application/ld+json"]')).toBeNull();
+  });
+
   it('remove tudo ao sair da rota', async () => {
     const { fixture, doc } = await render();
     fixture.destroy();
