@@ -301,7 +301,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
   **Feito quando**: testes de componente cobrem o fim após 3 voltas e o controle; nenhum resquício de
   faixa/`landing-marquee`/`landing-motion-toggle` no código; os tamanhos da mídia dentro dos tetos; capturas
   em 390, 768 e 1440.
-- [ ] T036 [FE] Cabeçalho (spec, revisão item 4): desktop com logo, Como funciona, Planos, Perguntas, espaço,
+- [x] T036 [FE] Cabeçalho (spec, revisão item 4): desktop com logo, Como funciona, Planos, Perguntas, espaço,
   Achei um pet, Entrar e Quero a tag; celular com logo, Quero a tag compacto e botão de menu que **expande uma
   lista abaixo do cabeçalho** (`<details>`, sem overlay, sem prender foco, fecha com Esc e ao tocar num link,
   funciona sem JS). Âncoras com `scroll-margin-top` igual à altura do cabeçalho. "Achei um pet" e o atalho do

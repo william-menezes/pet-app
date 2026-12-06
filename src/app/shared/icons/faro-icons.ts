@@ -20,6 +20,7 @@ import { ListUl } from '@boxicons/js/icons/ListUl';
 import { LoaderLines } from '@boxicons/js/icons/LoaderLines';
 import { Location } from '@boxicons/js/icons/Location';
 import { Lock } from '@boxicons/js/icons/Lock';
+import { Menu } from '@boxicons/js/icons/Menu';
 import { Minus } from '@boxicons/js/icons/Minus';
 import { PawPrint } from '@boxicons/js/icons/PawPrint';
 import { Pause } from '@boxicons/js/icons/Pause';
@@ -57,6 +58,7 @@ export const faroIcons = {
   chev: svg(ChevronRight),
   down: svg(ChevronDown),
   close: svg(X),
+  menu: svg(Menu),
   check: svg(Check),
   plus: svg(Plus),
   clock: svg(Clock),
