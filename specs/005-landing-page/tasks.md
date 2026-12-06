@@ -275,6 +275,74 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 
 ---
 
+## Phase 7B: Revisão 2 (pedido do William em 2026-12-05)
+
+**Leia antes**: a seção "Revisão 2" da spec (vale sobre os FR), o `DESIGN.md` (seção "Landing", já atualizada),
+a exceção da constituição v2.2.0 e o pedido de origem, resumido na spec. Decisões já tomadas: planos como
+prévia; vídeo para sozinho após 3 voltas + controle pequeno; menu do celular **sem overlay**.
+**Continuam valendo**: guarda de pixels da página de resgate (21 referências, nada em `rescue-view.*`,
+`public-layout.ts`, `public-footer.ts`), teto de 170 kB gzip na rota `/` (hoje 156,5) e de 134,5 kB na rota da
+tag, sem terceiros, sem storage, sem placeholder visível em página pública. Antes de cada tela: carregar a
+skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
+
+- [ ] T035 [FE] Mídia e primeira tela:
+  - atualizar `scripts/landing-assets/build.mjs` para a origem nova `design/landing/caramelo-loop-v2.mp4`
+    (cópia de `C:\Users\willi\Downloads\gemini_generated_video_363d9fe0.mp4`, que fica fora do git);
+  - medir o último e o primeiro quadro (ex.: PSNR/SSIM via ffmpeg) e registrar no log; se houver salto,
+    fundir o fim com o início (~300 ms) **dentro do arquivo gerado**;
+  - regenerar `hero-poster-*`, `hero-loop-*` e `og-caramelo.jpg` a partir do vídeo novo (tetos de R7;
+    áudio fora; rodar duas vezes não muda nada);
+  - remover a faixa rolante (`marquee/`, estilos, testes, o botão "Pausar animações" e o estado `paused`
+    que só ela usava) e o botão de pausa grande do hero;
+  - vídeo: **para no último quadro depois de 3 voltas**; controle pequeno (ícone 44 px, sem texto,
+    `aria-pressed`, nome acessível) para pausar e retomar; com "reduzir movimento" só a imagem;
+  - título do hero com `clamp()` (40–46 px no celular), botões principais em largura total no celular.
+
+  **Feito quando**: testes de componente cobrem o fim após 3 voltas e o controle; nenhum resquício de
+  faixa/`landing-marquee`/`landing-motion-toggle` no código; os tamanhos da mídia dentro dos tetos; capturas
+  em 390, 768 e 1440.
+- [ ] T036 [FE] Cabeçalho (spec, revisão item 4): desktop com logo, Como funciona, Planos, Perguntas, espaço,
+  Achei um pet, Entrar e Quero a tag; celular com logo, Quero a tag compacto e botão de menu que **expande uma
+  lista abaixo do cabeçalho** (`<details>`, sem overlay, sem prender foco, fecha com Esc e ao tocar num link,
+  funciona sem JS). Âncoras com `scroll-margin-top` igual à altura do cabeçalho. "Achei um pet" e o atalho do
+  hero apontam para `#achou-um-pet` (no bloco final). **Feito quando**: teste de componente cobre links,
+  Esc e o fechamento ao tocar; sem rolagem horizontal em 320.
+- [ ] T037 [P] [FE] Seção "Como funciona" (`how/`, `id="como-funciona"`), textos da revisão item 5, lista vertical
+  numerada no celular e três colunas no desktop, ícones Boxicons já usados no projeto (acrescente nomes em
+  `faro-icons.ts` sem trocar os existentes). `#demonstracao` deixa de ser o destino de "Como funciona" e
+  "Ver como funciona" (agora `#como-funciona`). **Feito quando**: teste de componente cobre os três passos.
+- [ ] T038 [FE] Demonstração (revisão item 6): celular com a prévia **primeiro**, escalada a no máximo ~70svh e os
+  controles abaixo (chips rolantes na horizontal se ficar longo); desktop em duas colunas com o celular de
+  exemplo `sticky` e escalado para `max-height: calc(100svh - header - 48px)` mantendo a proporção, sem
+  cortar; a seção nunca passa da altura da tela. Nada muda na `RescueView`. **Feito quando**: captura em 390×844,
+  768×1024, 1024×768 e 1440×900 prova que a seção cabe na tela (teste e2e mede a altura); o guarda de pixels
+  continua 21/21.
+- [ ] T039 [P] [FE] Seção "A tag" (`tag/`, `id="a-tag"`), no lugar de "Por que o Faro" (remover `why/`, os
+  pedaços de QR flutuando e o `id="por-que"` e `landing-why-*`): título "Pequena na coleira. Fácil para quem
+  acha.", imagem **placeholder** "[FOTO DA TAG FRENTE/VERSO]" (visível como placeholder só se o William aprovar
+  assim; ver pergunta no relatório) e os quatro diferenciais da revisão item 7; celular em coluna única.
+  **Feito quando**: teste de componente cobre os quatro textos e a ausência de "dados físicos".
+- [ ] T040 [FE] Planos e perguntas (revisão itens 8 e 9): seção "Planos" (`id="planos"`) com selo, dois cartões,
+  recomendado primeiro no celular, sem os valores [N], botões "Começar com…" sem ação (mesmo componente do CTA),
+  faixa navy "A página do seu pet não depende de pagamento" logo abaixo (mover a atual). Perguntas: todas
+  fechadas menos a primeira, mais "O que acontece se eu cancelar o plano?" e "Quanto custa?"; **sem** "Funciona
+  para gatos?". **Feito quando**: testes de componente; nenhuma string com `[PREÇO]` sem o selo de prévia ao
+  lado e nenhum "[N]" ou "[A CONFIRMAR]" visível.
+- [ ] T041 [FE] Bloco final (revisão itens 10 e 11): chamada final sem a foto cortada, faixa clara "Achou um pet?"
+  com o campo movido de `code-entry/` (`id="achou-um-pet"`, máscara `XXXX-XXXX-X`, a frase "Também serve para
+  ativar a sua tag" removida, mesmos testids e mesma lógica) e o rodapé refeito (sem coluna de contato nem CNPJ).
+  **Feito quando**: testes de componente; `e2e` do campo continua passando com o campo na nova posição.
+- [ ] T042 [QA] Atualizar `e2e/landing.spec.ts` (inclui o trabalho parcial sem commit do QA anterior) à nova estrutura
+  e fechar T024 e T026: ordem das seções, cabeçalho nas três larguras, menu do celular, vídeo (3 voltas e
+  controle), seção da demonstração cabendo na tela em 390×844/768×1024/1024×768/1440×900, `h1` e axe ignorando
+  `[inert]`, cinco "Quero a tag"/"Começar com" sem ação e sem erro, primeira pergunta aberta e as demais
+  fechadas, sem JS. **Feito quando**: três rodadas verdes.
+- [ ] T043 [sessão principal] Reescrever na spec os FR afetados pela revisão (FR-006, FR-008, FR-009, FR-010,
+  FR-016, FR-019, FR-021, FR-036, FR-037) para a spec ficar uma fonte só, e atualizar `contracts/landing-page.contract.md`
+  (seções, ids, testids, textos). **Feito quando**: revisado pelo William.
+
+---
+
 ## Phase 8: Polish & verificação
 
 - [ ] T030 [QA] `e2e-real/a11y-screens.spec.ts`: axe em `/` nas três larguras, com um interruptor da

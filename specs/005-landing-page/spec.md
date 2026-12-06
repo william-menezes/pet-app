@@ -53,6 +53,87 @@ ou parceiros que não existem; sem prometer NFC, GPS, bateria ou rastreamento em
 - Q: A seção "Como funciona" (três passos e imagem da tag) entra nesta versão? → A: **Não.** Sai agora e volta
   depois (ver "Out of Scope"). **Spec aprovada pelo William** com essa mudança.
 
+### Revisão 2 (2026-12-05) — pedido do William, vale sobre os requisitos abaixo
+
+**Onde esta revisão e os requisitos FR-xxx divergirem, vale a revisão.** A tarefa T041 reescreve os FR
+afetados para a spec voltar a ser uma só fonte. Três pontos foram decididos com o William em 2026-12-05:
+
+- **Planos entram como prévia de marketing**, sob a exceção registrada na constituição v2.2.0 (Princípio VI):
+  nomes e benefícios, preço sempre "R$ [PREÇO]/mês" com o selo "Prévia · valores em definição", funções do
+  backlog sempre "Em breve" e sem data. Nenhum plano, tabela, tela ou regra é criado no app, e
+  `TODO(BILLING_MODEL)` segue aberto. Isso substitui o "sem preço, plano ou mensalidade" de FR-008, de
+  "Out of Scope" e da decisão sobre a pergunta de mensalidade.
+- **Vídeo**: o botão de pausa grande sai do hero; o vídeo **para sozinho no último quadro depois de 3 voltas**
+  e há um **controle pequeno** (ícone de 44 px, sem texto) para pausar ou retomar (WCAG 2.2.2).
+- **Menu do celular não é overlay**: lista que expande abaixo do cabeçalho (mantém FR-042).
+
+**O que muda**
+
+1. **Sai**: a faixa rolante acima do cabeçalho e o botão "Pausar animações". Os elementos flutuantes de "Por
+   que o Faro" também saem junto com a seção (ver 5), e o único movimento contínuo que sobra é o vídeo.
+2. **Vídeo novo**: `gemini_generated_video_363d9fe0.mp4` (H.264, 1280×720, 10 s, 24 fps, com áudio, que sai).
+   A imagem da primeira tela e a prévia de link passam a ser quadros do vídeo novo. Medir se o último e o
+   primeiro quadro casam; se houver salto, fundir o fim com o início (cerca de 300 ms) **no próprio arquivo**,
+   na geração da mídia. Com "reduzir movimento", só a imagem. O vídeo continua sem atrasar a imagem principal
+   (as fontes só entram depois da hidratação e da imagem carregada, como já é).
+3. **Nova ordem**: cabeçalho · primeira tela · **Como funciona** · demonstração · **A tag** · **Planos** ·
+   faixa "A página do seu pet não depende de pagamento" · perguntas · chamada final · faixa clara **"Achou um
+   pet?"** · rodapé. O campo do código sai da 2ª posição e vai para depois da chamada final. O atalho "Achou
+   um pet? Digite o código" da primeira tela rola até lá. Sai a frase "Também serve para ativar a sua tag"
+   (ativação é fluxo do tutor logado).
+4. **Cabeçalho**: desktop — logo · Como funciona · Planos · Perguntas · espaço · Achei um pet · Entrar ·
+   Quero a tag. Celular — logo · Quero a tag compacto · botão de menu (lista com os mesmos links).
+5. **"Como funciona"** (volta): título "Três passos até a coleira falar." 1) **Ative a tag**: Escaneie o QR,
+   digite o PIN que vem na caixa e escolha o pet. 2) **Escolha o que aparece**: Nome, foto, WhatsApp e
+   cuidados. O resto fica privado. 3) **Quem achar, escaneia**: A página abre na câmera do celular e a pessoa
+   te chama no WhatsApp. Celular: lista vertical numerada. Desktop: três colunas. Ícones do conjunto do
+   projeto, sem ilustração genérica.
+6. **Demonstração**: celular — a **prévia vem primeiro**, escalada para no máximo cerca de 70svh, e os controles
+   logo abaixo (se ficar longo, os interruptores viram uma linha de chips rolável na horizontal acima da
+   prévia). Desktop — duas colunas, o celular de exemplo **fixo (`sticky`)** e escalado para caber em
+   `calc(100svh - altura do cabeçalho - 48px)` sem cortar. **A seção nunca passa da altura da tela.** O nome
+   já vem preenchido com "Paçoca". O texto da prévia é **o da página real**, incluindo o chip do modo
+   perdido, hoje "Longe de casa há 2 dias" (o pedido citava "Perdido há 2 dias"; a spec 003 diz "Perdido há",
+   mas o código e os testes da página real dizem "Longe de casa há": **decisão do William pendente**, e a
+   landing não altera o texto da página real).
+7. **"A tag"** (substitui "Por que o Faro"): título "Pequena na coleira. Fácil para quem acha." Imagem da tag
+   (frente com o logo completo, verso com QR e código): **placeholder rotulado** "[FOTO DA TAG FRENTE/VERSO]"
+   até haver imagem **com código sintético** (a recebida mostra um código real e continua proibida,
+   FR-048A). Quatro diferenciais: **Sem app para quem encontra.** Qualquer celular com câmera abre a página.
+   · **Sem bateria, sem recarga.** Não tem o que carregar nem o que desligar. · **Código de reserva.** Se o
+   QR arranhar, o código impresso embaixo abre a mesma página. · **Aviso a cada leitura.** Você recebe um
+   e-mail quando alguém abre a página, com a região aproximada, ou o ponto exato, se a pessoa permitir.
+   "Você escolhe o que aparece" sai (a demonstração já mostra). Dados físicos (material, tamanho,
+   resistência à água) **não aparecem** até serem confirmados. Celular: imagem em cima e diferenciais em uma
+   coluna.
+8. **Planos** (nova, prévia): título "Escolha o plano. O resgate vem nos dois." Selo "Prévia · valores em
+   definição". **Essencial** (um pet): 1 pet e 1 tag · página de resgate e modo perdido · aviso a cada leitura ·
+   carteira de saúde com até [N] lançamentos por mês, selo "Em breve" · botão "Começar com o Essencial"
+   (contorno). **Família** (selo "Mais completo"): até [N] pets, uma tag para cada · tudo do Essencial · até
+   [N] lançamentos por mês, "Em breve" · compartilhar pets com a família ou um cuidador, "Em breve" · botão
+   "Começar com o Família" (lima). Dois cartões lado a lado no desktop e empilhados no celular, com o
+   recomendado primeiro. **Os [N] não são publicados**: onde o pedido deixa [N], o texto sai sem o número
+   ("com limite mensal de lançamentos") até o William decidir. **"Começar com…" não leva a lugar nenhum por
+   ora** (mesmo estado do "Quero a tag", `TODO(CTA_DESTINATION)`). Logo abaixo, a faixa navy com o focinho:
+   "A página do seu pet não depende de pagamento." / "Nenhuma cobrança desliga uma tag ativa: a página de
+   resgate e o aviso de cada leitura continuam valendo."
+9. **Perguntas**: todas fechadas, **exceto a primeira**. Mantém as seis atuais e acrescenta "O que acontece se
+   eu cancelar o plano?" (A tag e a página de resgate continuam funcionando. Você perde só os recursos do
+   plano.) e "Quanto custa?" (Os valores estão em definição.). **"Funciona para gatos?" não entra** até a
+   resposta ser confirmada (nada de "[RESPOSTA A CONFIRMAR]" em página pública, FR-009).
+10. **Chamada final** sem a foto cortada pelo rodapé (espaço embaixo ou foto alinhada à base de propósito).
+    **Faixa clara** (`#F7F8F8`) "Achou um pet com a tag do Faro?" / "Obrigado por parar para ajudar. Digite o
+    código de 9 caracteres impresso embaixo do QR." com campo (máscara `XXXX-XXXX-X`) e "Abrir a página do pet".
+11. **Rodapé** refeito: logo e "O caminho de volta para casa." · colunas Produto (Como funciona, Planos,
+    Perguntas), Conta (Entrar, Achei um pet) e Legal (Termos de uso, Política de privacidade), que empilham no
+    celular · linha final "© 2026 Faro · tagfaro.com.br" · links sem sublinhado permanente · focinho gigante
+    navy 600 decorativo. **A coluna "Contato" (e-mail, Instagram) e o CNPJ não aparecem** até
+    `TODO(CONTATO)`/`TODO(REDES)` (FR-009).
+12. **Animação ao rolar**: atraso de 60–80 ms entre itens de lista; o hero não anima na entrada.
+13. **Mobile first de verdade**: testar em 320, 360, 390, 768, 1024 e 1440 px; título do primeira tela com
+    `clamp()` (40–46 px no celular); botões principais com largura total no celular; `svh`/`dvh` em tudo que
+    depende da altura da tela.
+
 ### Pendências do pedido que o projeto já tinha resolvido
 
 - `TODO(BRAND_TYPE)` **fechado em 2026-11-21** (`docs/decisoes-pivo.md`): títulos e botões em **Outfit**,

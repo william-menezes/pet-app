@@ -14,6 +14,10 @@ Histórico:
   docs/decisoes-pivo.md, specs/003-tag-qr (spec, contratos, tarefas), specs/004-conta-tutor (contrato
   cruzado).
 
+- 2.2.0 (2026-12-05): Princípio VI — exceção para a landing apresentar planos como prévia de
+  marketing (sem preço, funções do backlog "Em breve" sem data, nada criado no app). MINOR.
+  Documentos atualizados: CLAUDE.md, DESIGN.md, specs/005-landing-page.
+
 Por que MAJOR: redefinição incompatível de princípios existentes, não só expansão.
 - Princípio I perde o piso Freemium (Grátis/Pro/Família SUSPENSO) e passa a falar em
   entitlement abstrato + TODO(BILLING_MODEL); vira o centro do produto.
@@ -222,6 +226,15 @@ O produto é usado majoritariamente no celular, inclusive por estranhos que acha
 - **Backlog (fora do MVP)**: registros de saúde, anexos, lembretes, co-tutoria, tracker GPS,
   marketplace de prestadores, gateway de pagamento e planos. Nada do backlog entra em
   código do MVP "por antecipação".
+- **Exceção registrada (v2.2.0, decisão do William em 2026-12-05)**: a landing pública (`/`) pode
+  apresentar **planos como prévia de marketing**: nomes e benefícios, valores sempre como
+  "R$ [PREÇO]" e o selo "Prévia · valores em definição", e as funções do backlog (saúde,
+  compartilhar com a família) sempre marcadas "Em breve", **sem prometer data**. É só texto e
+  apresentação: **nenhuma tabela, tela, regra, gateway ou entitlement de plano é criado**, e
+  `TODO(BILLING_MODEL)` continua aberto. A exceção não vale para o app, para a página de
+  resgate nem para qualquer outro lugar. **Ressalva**: anunciar funções que não existem exige
+  rigor (nada de data, preço ou garantia); a revisão do texto pelo Código de Defesa do
+  Consumidor entra em `TODO(LEGAL_TEXTS)`.
 
 ### VII. Observabilidade, Auditoria & Confiabilidade
 
@@ -302,4 +315,4 @@ mudarem, códigos já colados em coleiras deixam de resolver.
 - Regras de versionamento: **MAJOR** = remoção/redefinição incompatível de princípio;
   **MINOR** = novo princípio/seção ou expansão material; **PATCH** = esclarecimentos e ajustes.
 
-**Version**: 2.1.0 | **Ratified**: 2026-06-05 | **Last Amended**: 2026-11-21
+**Version**: 2.2.0 | **Ratified**: 2026-06-05 | **Last Amended**: 2026-12-05

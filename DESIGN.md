@@ -344,9 +344,8 @@ em 2026-12-01 (spec `005-landing-page`).
   escuro: a landing é clara em qualquer preferência do aparelho.
 - **Lima como texto**: só sobre noturno (8,4:1) ou navy 700 (5,3:1), em Outfit 600 ou mais. Sobre
   branco continua proibido.
-- **Faixa rolante**: faixa noturno de 36–40px no topo, texto lima em Outfit 600 de 15px, itens
-  separados por "·", rolando devagar. Para com o ponteiro ou o foco em cima e com o controle de
-  pausa; fica parada com `prefers-reduced-motion`.
+- **Faixa rolante**: **removida em 2026-12-05** (decisão do William). A landing não tem faixa acima
+  do cabeçalho.
 - **Rabiscos de traço**: traços à mão em lima, de 3–4px, com pontas redondas, desenhados uma vez ao
   abrir a página (até 2 s). Só sobre noturno ou navy, nunca sobre branco. No máximo um grupo por
   seção, nunca sobre texto. São decorativos.
@@ -366,12 +365,29 @@ em 2026-12-01 (spec `005-landing-page`).
   18–20px em tinta, com um ícone de mais e menos em tinta à direita; resposta em Inter 16px. A linha
   inteira é o alvo, com 56px ou mais.
 - **Cabeçalho fixo**: sem fundo sobre o topo da página; ao rolar, fundo branco com a sombra
-  Flutuante.
+  Flutuante. Desktop: logo, links de âncora, espaço, "Achei um pet", "Entrar" e "Quero a tag". Celular:
+  logo, "Quero a tag" compacto e um botão de menu de 44px.
+- **Menu do celular**: **não é overlay**. O botão de menu expande uma lista logo abaixo do cabeçalho e
+  empurra o conteúdo (`<details>`, funciona antes do JavaScript). Sem camada por cima, sem prender o foco.
+  Fecha com Esc e ao tocar num link.
+- **Cartões de plano** (só como prévia, constituição v2.2.0): dois cartões do sistema (brancos, raio 24, sem
+  borda e sem sombra) lado a lado no desktop e empilhados no celular, com o recomendado primeiro. Selo
+  neutro "Prévia · valores em definição" no topo da seção. Preço sempre "R$ [PREÇO]/mês". O cartão em
+  destaque troca o selo ("Mais completo") e leva o botão lima; o outro leva o botão de contorno. Itens do
+  backlog levam o selo neutro "Em breve", sem data. Os ícones de item são em tinta, nunca lima.
+- **Faixa clara "Achou um pet?"**: faixa em `#F7F8F8` entre a chamada final e o rodapé, para separar os dois
+  navys. Campo de 54px e botão lima. O código é digitado com máscara `XXXX-XXXX-X`.
+- **Rodapé da landing**: noturno, com o logo, a tagline e colunas (Produto, Conta, Legal, Contato) que
+  empilham no celular. Links sem sublinhado permanente (sublinham no hover e no foco), texto
+  `#DADFF0` sobre noturno (≥ 4,5:1). Focinho gigante em navy 600, só decorativo (`aria-hidden`), uma vez.
+- **Vídeo da primeira tela**: sem botão de pausa do tamanho de um botão. Um controle pequeno (ícone de
+  44px, sem texto) no canto da mídia. O vídeo para sozinho no último quadro depois de 3 voltas.
 - **Uma frase grande**: o display da landing é só o título da primeira tela. Os títulos de seção são
   headline.
-- **Movimento**: entrada das seções ao rolar (opacidade e 16px de deslocamento, 400ms, uma vez só),
-  rabiscos, flutuação e faixa rolante. Tudo o que se move sozinho por mais de 5 s tem um controle
-  visível de pausa. Com `prefers-reduced-motion`, nada se move. Nenhum conteúdo fica invisível à
+- **Movimento**: entrada das seções ao rolar (opacidade e 16px de deslocamento, 300–400ms, ease-out, uma
+  vez só, com 60–80ms de atraso entre itens de uma lista), rabiscos e flutuação. O hero não anima na
+  entrada. Tudo o que se move sozinho por mais de 5 s tem controle de pausa (o vídeo, que também para
+  sozinho). Com `prefers-reduced-motion`, nada se move. Nenhum conteúdo fica invisível à
   espera da animação.
 
 ## Do's and Don'ts
