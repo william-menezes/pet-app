@@ -15,7 +15,7 @@ interface Benefit {
 /**
  * "Por que o Faro" (DESIGN.md "Landing"): quatro cartões de benefício (brancos, sem borda e sem sombra) e,
  * ao lado do título, o focinho e pedaços de QR flutuando em navy 200. Nunca atrás de texto. Os pedaços param
- * com "Pausar animações" e com "reduzir movimento".
+ * com "reduzir movimento". A seção sai na T039 (Revisão 2), junto com a flutuação.
  */
 @Component({
   selector: 'app-landing-why',

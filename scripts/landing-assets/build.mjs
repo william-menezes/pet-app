@@ -20,10 +20,13 @@ const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 const FFPROBE = process.env.FFPROBE || 'ffprobe';
 const force = process.argv.includes('--force');
 
-const VIDEO_SRC = join(root, 'design', 'landing', 'caramelo-loop.mp4');
+const VIDEO_SRC = join(root, 'design', 'landing', 'caramelo-loop-v2.mp4');
 const PHOTO_SRC = join(root, 'design', 'landing', 'caramelo-retrato.jpg');
+/** Origem dos vídeos: o original com o fim fundido no primeiro quadro (ver makeLoopSource). */
+const LOOP_SRC = join(root, 'design', 'landing', '.caramelo-loop-v2-seam.mkv');
 const OUT = join(root, 'public', 'landing');
 const SELF = fileURLToPath(import.meta.url);
+const selfTime0 = statSync(SELF).mtimeMs;
 
 const KB = 1000;
 const MB = 1000 * 1000;
@@ -105,14 +108,14 @@ for (const w of [720, 1080]) {
   const scale = `scale=${w}:-2:flags=lanczos`;
   jobs.push({
     file: `hero-loop-${w}.mp4`,
-    src: VIDEO_SRC,
+    src: LOOP_SRC,
     ceiling,
     video: true,
     args: ['-an', '-vf', scale, '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', ...THREADS],
   });
   jobs.push({
     file: `hero-loop-${w}.webm`,
-    src: VIDEO_SRC,
+    src: LOOP_SRC,
     ceiling,
     video: true,
     args: ['-an', '-vf', scale, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '30', '-deadline', 'good', '-cpu-used', '2', '-row-mt', '0', '-pix_fmt', 'yuv420p', ...THREADS],
@@ -134,6 +137,31 @@ function fmt(bytes) {
   return bytes >= MB ? `${(bytes / MB).toFixed(2)} MB` : `${(bytes / KB).toFixed(1)} KB`;
 }
 
+/**
+ * Fim do vídeo fundido no primeiro quadro. O último quadro do original difere do primeiro (SSIM 0,89 contra 0,987
+ * entre quadros vizinhos), então a emenda do laço dava salto. Aqui os últimos 7 quadros (~290 ms) se misturam
+ * linearmente com o quadro 0 parado: o clipe termina exatamente no quadro 0 e o laço fecha sem salto. Intermediário
+ * sem perdas (FFV1), sem áudio, 24 fps: determinístico.
+ */
+const SEAM_FRAMES = 7;
+function makeLoopSource() {
+  if (!force && existsSync(LOOP_SRC) && statSync(LOOP_SRC).mtimeMs > Math.max(statSync(VIDEO_SRC).mtimeMs, selfTime0)) return;
+  const total = Number(
+    run(FFPROBE, ['-v', 'error', '-count_frames', '-select_streams', 'v', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', VIDEO_SRC]).trim(),
+  );
+  const cut = total - SEAM_FRAMES;
+  const n = SEAM_FRAMES - 1;
+  const graph =
+    '[0:v]fps=24,split=3[m][t][s];' +
+    `[m]trim=end_frame=${cut},setpts=PTS-STARTPTS[m2];` +
+    `[t]trim=start_frame=${cut},setpts=PTS-STARTPTS[t2];` +
+    `[s]trim=end_frame=1,loop=loop=${n}:size=1,setpts=PTS-STARTPTS[s2];` +
+    `[t2][s2]blend=all_expr='A*(1-N/${n})+B*(N/${n})'[t3];` +
+    '[m2][t3]concat=n=2:v=1:a=0[v]';
+  run(FFMPEG, [...BASE, '-i', VIDEO_SRC, '-filter_complex', graph, '-map', '[v]', '-an', '-map_metadata', '-1', '-fflags', '+bitexact', '-c:v', 'ffv1', '-level', '3', ...THREADS, LOOP_SRC]);
+  console.log(`Fim do vídeo fundido no primeiro quadro (${SEAM_FRAMES} quadros).`);
+}
+
 for (const src of [VIDEO_SRC, PHOTO_SRC]) {
   if (!existsSync(src)) {
     console.error(`Original ausente: ${src}`);
@@ -142,7 +170,8 @@ for (const src of [VIDEO_SRC, PHOTO_SRC]) {
 }
 mkdirSync(OUT, { recursive: true });
 
-const selfTime = statSync(SELF).mtimeMs;
+const selfTime = selfTime0;
+makeLoopSource();
 let failed = false;
 let skipped = 0;
 let built = 0;

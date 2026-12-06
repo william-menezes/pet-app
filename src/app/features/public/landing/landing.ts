@@ -14,7 +14,6 @@ import { FinalCta } from './final-cta/final-cta';
 import { Hero } from './hero/hero';
 import { LandingHead } from './landing-head';
 import { LandingMotion } from './landing-motion';
-import { Marquee } from './marquee/marquee';
 import { RescueBand } from './rescue-band/rescue-band';
 import { SiteFooter } from './site-footer/site-footer';
 import { SiteHeader } from './site-header/site-header';
@@ -26,7 +25,7 @@ import { Why } from './why/why';
  */
 @Component({
   selector: 'app-landing',
-  imports: [Marquee, SiteHeader, Hero, CodeEntry, Demo, Why, RescueBand, Faq, FinalCta, SiteFooter],
+  imports: [SiteHeader, Hero, CodeEntry, Demo, Why, RescueBand, Faq, FinalCta, SiteFooter],
   providers: [LandingMotion, LandingHead],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
@@ -52,7 +51,6 @@ import { Why } from './why/why';
         Pular para o conteúdo
       </a>
 
-      <app-landing-marquee />
       <app-site-header />
 
       <main id="conteudo" tabindex="-1" class="outline-none">

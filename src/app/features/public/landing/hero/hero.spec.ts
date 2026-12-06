@@ -83,7 +83,7 @@ describe('Hero', () => {
     );
     expect(el.textContent).toContain('sem precisar de app');
     expect(q(el, 'landing-hero-cta')?.getAttribute('data-cta')).toBe('quero-a-tag');
-    expect(q(el, 'landing-hero-how')?.getAttribute('href')).toBe('#demonstracao');
+    expect(q(el, 'landing-hero-how')?.getAttribute('href')).toBe('#como-funciona');
     expect(q(el, 'landing-hero-code-link')?.getAttribute('href')).toBe('#achou-um-pet');
   });
 
@@ -143,18 +143,89 @@ describe('Hero', () => {
     expect(video.classList.contains('opacity-0')).toBe(false);
     const button = q(el, 'landing-hero-video-toggle') as HTMLButtonElement;
     expect(button.getAttribute('aria-pressed')).toBe('false');
-    expect(button.textContent).toContain('Pausar vídeo');
+    expect(button.getAttribute('aria-label')).toBe('Pausar vídeo');
+    expect(button.textContent?.trim()).toBe('');
 
     button.click();
     fixture.detectChanges();
     expect(motion.videoPaused()).toBe(true);
     expect(button.getAttribute('aria-pressed')).toBe('true');
-    expect(button.textContent).toContain('Retomar vídeo');
+    expect(button.getAttribute('aria-label')).toBe('Retomar vídeo');
 
     button.click();
     fixture.detectChanges();
     expect(button.getAttribute('aria-pressed')).toBe('false');
-    expect(button.textContent).toContain('Pausar vídeo');
+    expect(button.getAttribute('aria-label')).toBe('Pausar vídeo');
+  });
+
+  it('o vídeo não tem loop e dá 3 voltas: o play() recomeça duas vezes e para no fim', async () => {
+    let plays = 0;
+    media['play'] = () => {
+      plays++;
+      return Promise.resolve();
+    };
+    const { fixture, el, video, motion } = await render();
+    video.dispatchEvent(new Event('playing'));
+    fixture.detectChanges();
+    expect(video.loop).toBe(false);
+    expect(plays).toBe(1);
+
+    video.dispatchEvent(new Event('ended'));
+    video.dispatchEvent(new Event('ended'));
+    expect(plays).toBe(3);
+    expect(motion.videoPaused()).toBe(false);
+
+    video.dispatchEvent(new Event('ended'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(plays).toBe(3);
+    expect(motion.videoPaused()).toBe(true);
+    const button = q(el, 'landing-hero-video-toggle') as HTMLButtonElement;
+    expect(button.getAttribute('aria-label')).toBe('Retomar vídeo');
+    // O vídeo continua à vista, parado no último quadro.
+    expect(video.classList.contains('opacity-0')).toBe(false);
+  });
+
+  it('depois de parado no fim, o controle recomeça do início por mais 3 voltas', async () => {
+    let plays = 0;
+    media['play'] = () => {
+      plays++;
+      return Promise.resolve();
+    };
+    const { fixture, el, video, motion } = await render();
+    video.dispatchEvent(new Event('playing'));
+    fixture.detectChanges();
+    for (let i = 0; i < 3; i++) video.dispatchEvent(new Event('ended'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const before = plays;
+
+    (q(el, 'landing-hero-video-toggle') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(motion.videoPaused()).toBe(false);
+    expect(plays).toBe(before + 1);
+    video.dispatchEvent(new Event('ended'));
+    video.dispatchEvent(new Event('ended'));
+    expect(plays).toBe(before + 3);
+    expect(motion.videoPaused()).toBe(false);
+    video.dispatchEvent(new Event('ended'));
+    expect(motion.videoPaused()).toBe(true);
+  });
+
+  it('o controle é um ícone de 44px, sem texto visível', async () => {
+    const { fixture, el, video } = await render();
+    video.dispatchEvent(new Event('playing'));
+    fixture.detectChanges();
+    const button = q(el, 'landing-hero-video-toggle') as HTMLButtonElement;
+    expect(button.classList.contains('size-11')).toBe(true);
+    expect(button.textContent?.trim()).toBe('');
+  });
+
+  it('o título usa clamp() e os botões principais ocupam a largura no celular', async () => {
+    const { el } = await render();
+    expect(q(el, 'landing-hero-title')?.className).toContain('clamp(2.5rem');
+    expect(q(el, 'landing-hero-cta')?.className).toContain('max-md:w-full');
   });
 
   it('se a preferência mudar com a página aberta, o vídeo para e some', async () => {

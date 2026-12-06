@@ -97,25 +97,14 @@ describe('LandingMotion', () => {
     expect(motion.revealOn()).toBe(true);
   });
 
-  it('a pausa aparece em data-motion e perde para "reduzir movimento"', () => {
-    const motion = setup(false);
-    motion.init(root, sentinel);
-    motion.togglePaused();
-    expect(motion.paused()).toBe(true);
-    expect(motion.mode()).toBe('paused');
-    motion.togglePaused();
-    expect(motion.mode()).toBe('on');
-    motion.togglePaused();
-    mq.change(true);
-    expect(motion.mode()).toBe('reduced');
-  });
-
   it('o botão do vídeo pausa só o vídeo', () => {
     const motion = setup(false);
     motion.init(root, sentinel);
     motion.toggleVideo();
     expect(motion.videoPaused()).toBe(true);
     expect(motion.mode()).toBe('on');
+    mq.change(true);
+    expect(motion.mode()).toBe('reduced');
   });
 
   it('economia de dados desliga só o vídeo', () => {
@@ -154,7 +143,7 @@ describe('LandingMotion', () => {
     ];
     const before = snapshot();
     motion.init(root, sentinel);
-    motion.togglePaused();
+    motion.toggleVideo();
     expect(snapshot()).toEqual(before);
   });
 });

@@ -19,13 +19,13 @@ export const LANDING_CTA: { href: string | null } = { href: null };
   selector: 'app-landing-cta',
   imports: [NgTemplateOutlet, ZardButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'inline-flex' },
+  host: { '[class]': 'fullOnMobile() ? "flex w-full md:inline-flex md:w-auto" : "inline-flex"' },
   template: `
     @if (href(); as destination) {
       <a
         z-button
         [zSize]="compact() ? 'md' : 'lg'"
-        [class]="compact() ? 'group pr-1.5 pl-5' : 'group pr-2 pl-6'"
+        [class]="classes()"
         [href]="destination"
         [attr.rel]="external() ? 'noopener' : null"
         [attr.data-cta]="'quero-a-tag'"
@@ -39,7 +39,7 @@ export const LANDING_CTA: { href: string | null } = { href: null };
         z-button
         [zSize]="compact() ? 'md' : 'lg'"
         type="button"
-        [class]="compact() ? 'group pr-1.5 pl-5' : 'group pr-2 pl-6'"
+        [class]="classes()"
         [attr.data-cta]="'quero-a-tag'"
         [attr.data-testid]="testId()"
       >
@@ -74,7 +74,14 @@ export class LandingCta {
   readonly label = input($localize`Quero a tag`);
   /** Versão de 44px para o cabeçalho (o disco de seta cai de 40 para 32px). */
   readonly compact = input(false);
+  /** Largura total abaixo de `md` (botões principais da primeira tela); a partir de `md`, largura do conteúdo. */
+  readonly fullOnMobile = input(false);
 
+  protected readonly classes = computed(
+    () =>
+      (this.compact() ? 'group pr-1.5 pl-5' : 'group pr-2 pl-6') +
+      (this.fullOnMobile() ? ' max-md:w-full max-md:justify-between' : ''),
+  );
   protected readonly href = computed(() => LANDING_CTA.href);
   protected readonly external = computed(() => /^https?:\/\//i.test(LANDING_CTA.href ?? ''));
 }

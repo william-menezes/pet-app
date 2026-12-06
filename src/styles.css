@@ -375,29 +375,6 @@
   opacity: 0;
   transform: translateY(16px);
 }
-/* "Pausar animações": para a faixa rolante e os elementos flutuantes. */
-.landing-root[data-motion='paused'] *,
-.landing-root[data-motion='paused'] ::before,
-.landing-root[data-motion='paused'] ::after {
-  animation-play-state: paused !important;
-}
-
-/* Faixa rolante: o trilho tem seis grupos iguais e anda metade da largura. Para com o ponteiro ou o foco. */
-@keyframes landing-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.landing-marquee-track {
-  animation: landing-marquee 70s linear infinite;
-}
-.landing-marquee-track:hover,
-.landing-marquee-track:focus-within,
-.landing-marquee:hover .landing-marquee-track,
-.landing-marquee:focus-within .landing-marquee-track {
-  animation-play-state: paused;
-}
-
 /* Rabiscos da primeira tela: desenhados uma vez, em menos de 2 s. */
 @keyframes landing-draw {
   from {
@@ -427,7 +404,6 @@
 
 /* Com "reduzir movimento" nada se move e os rabiscos já aparecem desenhados. */
 @media (prefers-reduced-motion: reduce) {
-  .landing-marquee-track,
   .landing-float,
   .landing-doodle path {
     animation: none !important;

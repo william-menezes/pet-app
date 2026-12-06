@@ -15,6 +15,9 @@ import { NgIcon } from '@ng-icons/core';
 import { LandingCta } from '../landing-cta';
 import { LandingMotion } from '../landing-motion';
 
+/** Voltas do vídeo antes de parar no último quadro. */
+export const LOOPS = 3;
+
 const posterSet = (ext: string) =>
   [720, 1080, 1280].map((w) => `/landing/hero-poster-${w}.${ext} ${w}w`).join(', ');
 
@@ -26,6 +29,12 @@ const posterSet = (ext: string) =>
  * `src` e sem `autoplay`: as fontes entram depois da hidratação, depois que a imagem chegou, e só sem "reduzir
  * movimento" nem economia de dados. O vídeo aparece por cima da imagem no evento `playing`. Se falhar, a imagem
  * fica e nada aparece.
+ *
+ * Voltas: `loop` fica desligado e o `ended` religa o `play()` do início até `LOOPS` voltas (Revisão 2; WCAG 2.2.2).
+ * Escolhido no lugar de `loop` + `timeupdate` porque o `ended` é exato (nenhum quadro de uma 4a volta chega a
+ * aparecer) e o vídeo já para sozinho no último quadro, que é o quadro 0 (o fim é fundido no início na geração da
+ * mídia). Depois da última volta o controle vira "Retomar vídeo" e, ao tocar, recomeça do início por mais `LOOPS`
+ * voltas.
  */
 @Component({
   selector: 'app-landing-hero',
@@ -41,7 +50,7 @@ const posterSet = (ext: string) =>
           class="relative z-10 flex flex-col px-5 pt-8 pb-6 md:px-12 md:pt-14 md:pb-8 xl:justify-center xl:py-16 xl:pr-0 xl:pl-16"
         >
           <h1
-            class="max-w-[16ch] font-display text-[2.5rem] leading-none font-bold tracking-[-0.03em] text-balance text-white md:max-w-[14ch] md:text-[3.5rem] xl:max-w-[13ch] xl:text-[4.5rem]"
+            class="max-w-[16ch] font-display text-[clamp(2.5rem,2.15rem+1.8vw,2.875rem)] leading-none font-bold tracking-[-0.03em] text-balance text-white md:max-w-[14ch] md:text-[3.5rem] xl:max-w-[13ch] xl:text-[4.5rem]"
             data-testid="landing-hero-title"
             i18n
           >
@@ -56,11 +65,11 @@ const posterSet = (ext: string) =>
           </p>
 
           <div
-            class="mt-6 flex flex-col items-start gap-1 md:mt-8 md:flex-row md:items-center md:gap-6"
+            class="mt-6 flex flex-col items-stretch gap-1 md:mt-8 md:flex-row md:items-center md:gap-6"
           >
-            <app-landing-cta [testId]="'landing-hero-cta'" />
+            <app-landing-cta [testId]="'landing-hero-cta'" [fullOnMobile]="true" />
             <a
-              href="#demonstracao"
+              href="#como-funciona"
               class="inline-flex min-h-11 items-center font-sans text-base font-medium text-white underline underline-offset-[5px]"
               data-testid="landing-hero-how"
               i18n
@@ -106,7 +115,6 @@ const posterSet = (ext: string) =>
             #video
             muted
             playsinline
-            loop
             [attr.preload]="'none'"
             tabindex="-1"
             aria-hidden="true"
@@ -114,6 +122,7 @@ const posterSet = (ext: string) =>
             [class.opacity-0]="!hasVideo()"
             data-testid="landing-hero-video"
             (playing)="onPlaying()"
+            (ended)="onEnded()"
           ></video>
 
           <svg
@@ -133,8 +142,9 @@ const posterSet = (ext: string) =>
           @if (hasVideo()) {
             <button
               type="button"
-              class="absolute right-3 bottom-3 z-10 grid size-11 place-items-center rounded-full bg-navy-800 text-white hover:bg-navy-700 md:right-5 md:bottom-5"
+              class="absolute right-3 bottom-3 z-10 grid size-11 place-items-center rounded-full bg-navy-900/80 text-white hover:bg-navy-700 md:right-5 md:bottom-5"
               [attr.aria-pressed]="motion.videoPaused()"
+              [attr.aria-label]="motion.videoPaused() ? labelResume : labelPause"
               data-testid="landing-hero-video-toggle"
               (click)="motion.toggleVideo()"
             >
@@ -143,7 +153,6 @@ const posterSet = (ext: string) =>
                 size="20"
                 aria-hidden="true"
               />
-              <span class="sr-only">{{ motion.videoPaused() ? labelResume : labelPause }}</span>
             </button>
           }
         </div>
@@ -175,6 +184,8 @@ export class Hero {
   };
 
   private sourcesSet = false;
+  private loops = 0;
+  private finished = false;
 
   constructor() {
     afterNextRender(() => {
@@ -201,6 +212,20 @@ export class Hero {
 
   protected onPlaying(): void {
     this.hasVideo.set(true);
+  }
+
+  protected onEnded(): void {
+    const video = this.video()?.nativeElement;
+    if (!video || !this.sourcesSet) return;
+    this.loops++;
+    if (this.loops < LOOPS) {
+      video.currentTime = 0;
+      this.play(video);
+      return;
+    }
+    // Parado no último quadro; o controle passa a oferecer "Retomar vídeo".
+    this.finished = true;
+    this.motion.videoPaused.set(true);
   }
 
   private start(): void {
@@ -232,6 +257,8 @@ export class Hero {
     this.motion.videoPaused.set(false);
     if (!video || !this.sourcesSet) return;
     this.sourcesSet = false;
+    this.loops = 0;
+    this.finished = false;
     video.pause();
     video.querySelectorAll('source').forEach((s) => s.remove());
     video.removeAttribute('src');
@@ -241,8 +268,16 @@ export class Hero {
   private applyPause(paused: boolean): void {
     const video = this.video()?.nativeElement;
     if (!video || !this.sourcesSet || !this.hasVideo()) return;
-    if (paused) video.pause();
-    else this.play(video);
+    if (paused) {
+      video.pause();
+      return;
+    }
+    if (this.finished) {
+      this.finished = false;
+      this.loops = 0;
+      video.currentTime = 0;
+    }
+    this.play(video);
   }
 
   private play(video: HTMLVideoElement): void {

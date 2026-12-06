@@ -28,7 +28,6 @@ describe('Landing', () => {
   it('segue a ordem do contrato e as âncoras', async () => {
     const el = await render();
     const order = [
-      'landing-marquee',
       'landing-header',
       'landing-hero',
       'landing-code',

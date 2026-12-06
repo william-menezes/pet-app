@@ -15,9 +15,7 @@ export class LandingMotion {
 
   /** `prefers-reduced-motion: reduce`, acompanhado ao vivo. */
   readonly reduced = signal(false);
-  /** Botão "Pausar animações" (faixa rolante e elementos flutuantes). */
-  readonly paused = signal(false);
-  /** Botão do vídeo da primeira tela (só o vídeo). */
+  /** Controle do vídeo da primeira tela (pausar e retomar; o vídeo é o único movimento contínuo). */
   readonly videoPaused = signal(false);
   /** `navigator.connection.saveData`: só decide se o vídeo baixa. */
   readonly saveData = signal(false);
@@ -28,17 +26,11 @@ export class LandingMotion {
   private readonly revealSupported = signal(false);
 
   /** Valor de `data-motion` na raiz da landing. */
-  readonly mode = computed<'reduced' | 'paused' | 'on'>(() =>
-    this.reduced() ? 'reduced' : this.paused() ? 'paused' : 'on',
-  );
+  readonly mode = computed<'reduced' | 'on'>(() => (this.reduced() ? 'reduced' : 'on'));
   /** Liga a revelação ao rolar (`data-reveal="on"`): só depois do `init`, com movimento permitido. */
   readonly revealOn = computed(() => this.started() && this.revealSupported() && !this.reduced());
   /** O vídeo pode baixar e tocar: depois do `init`, sem "reduzir movimento" nem economia de dados. */
   readonly videoAllowed = computed(() => this.started() && !this.reduced() && !this.saveData());
-
-  togglePaused(): void {
-    this.paused.update((v) => !v);
-  }
 
   toggleVideo(): void {
     this.videoPaused.update((v) => !v);

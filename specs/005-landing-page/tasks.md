@@ -285,7 +285,7 @@ prévia; vídeo para sozinho após 3 voltas + controle pequeno; menu do celular 
 tag, sem terceiros, sem storage, sem placeholder visível em página pública. Antes de cada tela: carregar a
 skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
 
-- [ ] T035 [FE] Mídia e primeira tela:
+- [x] T035 [FE] Mídia e primeira tela:
   - atualizar `scripts/landing-assets/build.mjs` para a origem nova `design/landing/caramelo-loop-v2.mp4`
     (cópia de `C:\Users\willi\Downloads\gemini_generated_video_363d9fe0.mp4`, que fica fora do git);
   - medir o último e o primeiro quadro (ex.: PSNR/SSIM via ffmpeg) e registrar no log; se houver salto,
