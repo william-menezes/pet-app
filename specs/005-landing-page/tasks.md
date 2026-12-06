@@ -337,11 +337,11 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
   controle), seção da demonstração cabendo na tela em 390×844/768×1024/1024×768/1440×900, `h1` e axe ignorando
   `[inert]`, cinco "Quero a tag"/"Começar com" sem ação e sem erro, primeira pergunta aberta e as demais
   fechadas, sem JS. **Feito quando**: três rodadas verdes.
-- [ ] T043 [sessão principal] Reescrever na spec os FR afetados pela revisão (FR-006, FR-008, FR-009, FR-010,
+- [x] T043 [sessão principal] Reescrever na spec os FR afetados pela revisão (FR-006, FR-008, FR-009, FR-010,
   FR-016, FR-019, FR-021, FR-036, FR-037) para a spec ficar uma fonte só, e atualizar `contracts/landing-page.contract.md`
   (seções, ids, testids, textos). **Feito quando**: revisado pelo William.
 
-- [ ] T044 [FE] Foto da tag na seção "A tag" (decisão de 2026-12-06: código queimado, ver `docs/decisoes-pivo.md`):
+- [x] T044 [FE] Foto da tag na seção "A tag" (decisão de 2026-12-06: código queimado, ver `docs/decisoes-pivo.md`):
   - original em `design/landing/tag-frente-verso.jpg` (2400×1792, fora do git);
   - acrescentar ao `scripts/landing-assets/build.mjs` as versões `tag-{640,1080,1600}.{avif,webp,jpg}` (tetos:
     AVIF 640 ≤ 60 KB, AVIF 1080 ≤ 120 KB, AVIF 1600 ≤ 200 KB; WebP/JPG proporcionais), sem EXIF, determinístico;
@@ -353,7 +353,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
 
   **Feito quando**: build e testes verdes, a rota `/` dentro de 170 kB gzip (imagens não contam no JS) e o
   Lighthouse local não piora (LCP, CLS 0); imagens dentro dos tetos.
-- [ ] T045 [QA] Ajustar o gate FR-048A (T033) para a exceção pontual: o leitor de QR e a busca de códigos reais
+- [x] T045 [QA] Ajustar o gate FR-048A (T033) para a exceção pontual: o leitor de QR e a busca de códigos reais
   passam a **ignorar apenas** a imagem `public/landing/tag-*` e o código queimado (sem imprimir nenhum código),
   e continuam reprovando qualquer outro código ou QR legível. Registrar no log que a produção só sai com o código
   `void` (`docs/importar-lote-001.md`, "Passo final"). **Feito quando**: gate verde com a exceção e vermelho se
@@ -378,7 +378,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
   Corrigir o que estiver fora do sistema. Salvar capturas de 390, 768 e 1440 px em
   `specs/005-landing-page/screens/` para o William. **Feito quando**: capturas salvas e achados registrados no
   log.
-- [ ] T033 [QA] Gate de segurança e privacidade:
+- [x] T033 [QA] Gate de segurança e privacidade:
   - FR-048 (sem terceiros, cookies ou armazenamento) e FR-048A (nenhum código real em `public/landing/`,
     `src/` e testes; conferido com os lotes locais);
   - CTA sem ação;

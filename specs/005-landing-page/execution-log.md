@@ -292,3 +292,20 @@ Sem prova local: o job `e2e` real (Supabase) não rodou aqui (sem Docker); este 
 - **Resultado: VERMELHO, e o gate está certo.** `specs/005-landing-page/screens/r3-tag-390.png` e `r3-tag-1440.png` (commit `884f90c`, T044) são capturas da seção "A tag" e têm o QR da foto **legível**. A exceção é só para `public/landing/tag-*`, então não foi ampliada. Correção (frontend, não QA): recapturar as duas telas sem a foto legível (por exemplo, borrando a região do QR) ou removê-las do git, e só então rodar o gate de novo. Por isso **T045 fica sem `[x]`**.
 - **T030 refeita** (build novo com CTAs `<a href="/auth/criar-conta">`, "Entrar" na barra e a foto da tag; servidor de produção local, 3 rodadas): axe A/AA em 390/768/1440 com interruptor mudado, modo perdido, pergunta aberta e, abaixo de 1024 px, menu aberto: **9 de 9, zero violações**. `e2e-real/a11y-screens.spec.ts` não referenciava `landing-menu-login` nem contava itens do menu: **não precisou de edição**. `e2e-real/landing-prod.spec.ts`: **15 de 15** (duas rodadas completas; na primeira rodada 1 teste de navegação `/?codigo=` falhou por timeout e passou 3 de 3 isolado e na rodada seguinte: tratado como lentidão de partida a frio, não reproduzido), nada nele assume "sem ação".
 - **Condição de produção**: a landing com a foto só vai ao ar depois que o código da foto estiver `void` (`docs/importar-lote-001.md`, "Passo final"). O gate não verifica isso (não conhece o código); é passo manual do William.
+
+## Fechamento da T033, T043, T044 e T045 (2026-12-06, sessão principal)
+
+Prova contra o build de produção feito no commit `98d48fa` (HTML pré-renderizado de `/`):
+
+- Seis CTAs (`quero-a-tag` ×4, `comecar-essencial`, `comecar-familia`) como `<a href="/auth/criar-conta">`; nenhum
+  `<button data-cta>`; único `href` absoluto: o canonical.
+- `landing-tag-image` ×1, nenhum placeholder; `landing-header-login-compact` ×1; `landing-menu-login` ×0; nada de
+  `/dev/ui` no pacote. Colchetes visíveis: só `[PREÇO]` ×2, cada um ao lado do selo "Prévia".
+- `npm run check:landing-codes`: 86 imagens e 4 vídeos varridos, 9 da exceção da foto da tag ignoradas, 0 códigos
+  do lote em 1671 arquivos de texto. Para chegar ao verde foram retiradas do git as duas capturas
+  `r3-tag-{390,1440}.png`, que mostravam o QR da foto legível fora da exceção.
+- **Condição de produção (não verificável pelo gate)**: o código da foto é de uma tag real do lote-001, queimada por
+  decisão do William. **A landing só vai a produção depois de ele estar `void` no banco**
+  (`docs/importar-lote-001.md`, "Passo final").
+- **T031 (Lighthouse) segue sem `[x]`**: o job existe e as notas locais passam, mas o "Feito quando" pede o job
+  verde no GitHub, e ele ainda não rodou lá. Risco conhecido: margem de ~70 ms no LCP e TBT instável.
