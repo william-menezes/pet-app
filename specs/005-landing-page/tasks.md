@@ -222,7 +222,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 
   **Feito quando**: teste de componente cobre que cada controle muda o DOM da prévia, o `inert` e o rótulo da
   ação.
-- [ ] T024 [US3] [QA] `e2e/landing.spec.ts`, parte US3:
+- [x] T024 [US3] [QA] `e2e/landing.spec.ts`, parte US3:
   - interruptores e nome mudam a prévia;
   - modo perdido mostra "Me perdi de casa.";
   - clicar no WhatsApp da prévia não abre nada;
@@ -243,7 +243,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 - [x] T025 [US4] [FE] Perguntas em `<details>`/`<summary>` (research R11; `DESIGN.md` "Landing"), seis perguntas
   da spec, sem a de mensalidade. **Feito quando**: teste de componente cobre as seis e a ausência da de
   mensalidade.
-- [ ] T026 [US4] [QA] `e2e/landing.spec.ts`, parte US4:
+- [x] T026 [US4] [QA] `e2e/landing.spec.ts`, parte US4:
   - abrir e fechar por Enter e Espaço;
   - estado exposto (`open`);
   - com JavaScript desligado (`javaScriptEnabled: false`), as perguntas abrem e os links funcionam.
@@ -332,7 +332,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
   com o campo movido de `code-entry/` (`id="achou-um-pet"`, máscara `XXXX-XXXX-X`, a frase "Também serve para
   ativar a sua tag" removida, mesmos testids e mesma lógica) e o rodapé refeito (sem coluna de contato nem CNPJ).
   **Feito quando**: testes de componente; `e2e` do campo continua passando com o campo na nova posição.
-- [ ] T042 [QA] Atualizar `e2e/landing.spec.ts` (inclui o trabalho parcial sem commit do QA anterior) à nova estrutura
+- [x] T042 [QA] Atualizar `e2e/landing.spec.ts` (inclui o trabalho parcial sem commit do QA anterior) à nova estrutura
   e fechar T024 e T026: ordem das seções, cabeçalho nas três larguras, menu do celular, vídeo (3 voltas e
   controle), seção da demonstração cabendo na tela em 390×844/768×1024/1024×768/1440×900, `h1` e axe ignorando
   `[inert]`, cinco "Quero a tag"/"Começar com" sem ação e sem erro, primeira pergunta aberta e as demais
