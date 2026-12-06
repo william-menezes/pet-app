@@ -67,6 +67,22 @@ afetados para a spec voltar a ser uma só fonte. Três pontos foram decididos co
   e há um **controle pequeno** (ícone de 44 px, sem texto) para pausar ou retomar (WCAG 2.2.2).
 - **Menu do celular não é overlay**: lista que expande abaixo do cabeçalho (mantém FR-042).
 
+**Decisões do William em 2026-12-06 (sobre a Revisão 2)**
+
+- **"Quero a tag" e "Começar com…" enviam para criar conta** (`/auth/criar-conta`). Fecha `TODO(CTA_DESTINATION)`
+  para esta versão e substitui "sem ação" de FR-012, da história 1 (cenário 3) e das suposições. Todos são link
+  comum (navegação completa), sem domínio externo.
+- **Menu do celular (abaixo de 1024 px)**: o botão ao lado do logo passa a ser "Entrar" (contorno, sem lima) no
+  lugar de "Quero a tag" compacto, e "Entrar" sai da lista do menu. A partir de 1024 px o cabeçalho não muda.
+- **Chip do modo perdido**: fica **"Longe de casa há N dias"** (texto real da página de resgate). Nada a mudar na
+  página real nem nas referências de pixels. A spec da 003 (que diz "Perdido há N") é que está defasada.
+- **Demonstração no celular**: aceito que a seção rola (prévia até ~70svh e controles acima); do tablet em diante
+  ela cabe na altura da tela.
+- **Foto da tag (placeholder)**: o William enviou uma foto, **mas o código impresso nela é de uma tag real do
+  lote-001** (e o QR pode levar a ela). Por FR-048A ela **não é publicada nem versionada**, e o código **não é
+  citado** em nenhum arquivo do repositório. O placeholder rotulado continua até haver uma foto com código
+  sintético (o exemplo das telas) e QR que não leve a uma tag real; o encaixe é a constante `TAG_IMAGE`.
+
 **O que muda**
 
 1. **Sai**: a faixa rolante acima do cabeçalho e o botão "Pausar animações". Os elementos flutuantes de "Por
