@@ -317,7 +317,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
   cortar; a seção nunca passa da altura da tela. Nada muda na `RescueView`. **Feito quando**: captura em 390×844,
   768×1024, 1024×768 e 1440×900 prova que a seção cabe na tela (teste e2e mede a altura); o guarda de pixels
   continua 21/21.
-- [ ] T039 [P] [FE] Seção "A tag" (`tag/`, `id="a-tag"`), no lugar de "Por que o Faro" (remover `why/`, os
+- [x] T039 [P] [FE] Seção "A tag" (`tag/`, `id="a-tag"`), no lugar de "Por que o Faro" (remover `why/`, os
   pedaços de QR flutuando e o `id="por-que"` e `landing-why-*`): título "Pequena na coleira. Fácil para quem
   acha.", imagem **placeholder** "[FOTO DA TAG FRENTE/VERSO]" (visível como placeholder só se o William aprovar
   assim; ver pergunta no relatório) e os quatro diferenciais da revisão item 7; celular em coluna única.

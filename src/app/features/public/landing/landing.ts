@@ -18,7 +18,7 @@ import { LandingMotion } from './landing-motion';
 import { RescueBand } from './rescue-band/rescue-band';
 import { SiteFooter } from './site-footer/site-footer';
 import { SiteHeader } from './site-header/site-header';
-import { Why } from './why/why';
+import { Tag } from './tag/tag';
 
 /**
  * Landing pública (rota `/`, prerender). Estrutura e ordem fixas de `contracts/landing-page.contract.md` §1.
@@ -26,7 +26,7 @@ import { Why } from './why/why';
  */
 @Component({
   selector: 'app-landing',
-  imports: [SiteHeader, Hero, CodeEntry, How, Demo, Why, RescueBand, Faq, FinalCta, SiteFooter],
+  imports: [SiteHeader, Hero, CodeEntry, How, Demo, Tag, RescueBand, Faq, FinalCta, SiteFooter],
   providers: [LandingMotion, LandingHead],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
@@ -59,7 +59,7 @@ import { Why } from './why/why';
         <app-code-entry />
         <app-landing-how />
         <app-landing-demo />
-        <app-landing-why />
+        <app-landing-tag />
         <app-rescue-band />
         <app-landing-faq />
         <app-final-cta />

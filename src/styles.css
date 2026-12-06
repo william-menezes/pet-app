@@ -393,20 +393,8 @@
   animation-delay: calc(var(--i, 0) * 240ms);
 }
 
-/* Focinho e pedaços de QR de "Por que o Faro": flutuam devagar (6 a 10 s, até 8px). */
-@keyframes landing-float {
-  50% {
-    transform: translateY(-8px);
-  }
-}
-.landing-float {
-  animation: landing-float var(--float-t, 8s) ease-in-out infinite;
-  animation-delay: var(--float-d, 0s);
-}
-
 /* Com "reduzir movimento" nada se move e os rabiscos já aparecem desenhados. */
 @media (prefers-reduced-motion: reduce) {
-  .landing-float,
   .landing-doodle path {
     animation: none !important;
     transform: none;

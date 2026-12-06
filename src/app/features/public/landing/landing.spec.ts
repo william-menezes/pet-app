@@ -32,7 +32,7 @@ describe('Landing', () => {
       'landing-hero',
       'landing-code',
       'landing-demo',
-      'landing-why',
+      'landing-tag',
       'landing-rescue-band',
       'landing-faq',
       'landing-final',
@@ -49,7 +49,7 @@ describe('Landing', () => {
     expect(byId(el, 'landing-code')?.id).toBe('achou-um-pet');
     expect(byId(el, 'landing-how')?.id).toBe('como-funciona');
     expect(byId(el, 'landing-demo')?.id).toBe('demonstracao');
-    expect(byId(el, 'landing-why')?.id).toBe('por-que');
+    expect(byId(el, 'landing-tag')?.id).toBe('a-tag');
     expect(byId(el, 'landing-faq')?.id).toBe('perguntas');
   });
 
