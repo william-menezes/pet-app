@@ -365,8 +365,9 @@ em 2026-12-01 (spec `005-landing-page`).
   18–20px em tinta, com um ícone de mais e menos em tinta à direita; resposta em Inter 16px. A linha
   inteira é o alvo, com 56px ou mais.
 - **Cabeçalho fixo**: sem fundo sobre o topo da página; ao rolar, fundo branco com a sombra
-  Flutuante. Desktop: logo, links de âncora, espaço, "Achei um pet", "Entrar" e "Quero a tag". Celular:
-  logo, "Quero a tag" compacto e um botão de menu de 44px.
+  Flutuante. Desktop (a partir de 1024px): logo, links de âncora, espaço, "Achei um pet", "Entrar" e "Quero a tag".
+  Celular e tablet (abaixo de 1024px): logo, "Entrar" (botão de contorno compacto de 44px, sem lima: o
+  "Quero a tag" fica no hero e nas seções) e um botão de menu de 44px. Decisão do William em 2026-12-06.
 - **Menu do celular**: **não é overlay**. O botão de menu expande uma lista logo abaixo do cabeçalho e
   empurra o conteúdo (`<details>`, funciona antes do JavaScript). Sem camada por cima, sem prender o foco.
   Fecha com Esc e ao tocar num link.
