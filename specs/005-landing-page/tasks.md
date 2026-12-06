@@ -263,7 +263,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
   **Feito quando**: o HTML pré-renderizado em `dist/` contém todas as tags e o JSON-LD; `check:templates` verde.
 - [x] T028 [P] [US5] [FE] `public/robots.txt` e `public/sitemap.xml` (contrato de rotas §2). **Feito quando**: o
   teste da T006 continua verde com as duas entradas novas.
-- [ ] T029 [US5] [QA] `e2e-real/landing-prod.spec.ts` (servidor de produção, CI):
+- [x] T029 [US5] [QA] `e2e-real/landing-prod.spec.ts` (servidor de produção, CI):
   - tabela de pedidos do contrato de rotas §1;
   - HTML cru de `/` com as meta tags e o JSON-LD;
   - cabeçalhos de `/` na política `app`;
