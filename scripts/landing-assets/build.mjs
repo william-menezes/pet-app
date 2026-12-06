@@ -8,7 +8,7 @@
  *
  * Repetível: cada saída que já existe e é mais nova que a origem e que este script é pulada (use --force para
  * refazer). Além disso, os comandos são determinísticos (sem metadados, threads fixas), então refazer com os
- * mesmos originais dá os mesmos bytes. Nunca lê o mockup de tag com código real em design/landing/.
+ * mesmos originais dá os mesmos bytes. Só lê a foto da tag aprovada (tag-frente-verso.jpg); nunca o mockup antigo.
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, statSync } from 'node:fs';
@@ -22,6 +22,7 @@ const force = process.argv.includes('--force');
 
 const VIDEO_SRC = join(root, 'design', 'landing', 'caramelo-loop-v2.mp4');
 const PHOTO_SRC = join(root, 'design', 'landing', 'caramelo-retrato.jpg');
+const TAG_SRC = join(root, 'design', 'landing', 'tag-frente-verso.jpg');
 /** Origem dos vídeos: o original com o fim fundido no primeiro quadro (ver makeLoopSource). */
 const LOOP_SRC = join(root, 'design', 'landing', '.caramelo-loop-v2-seam.mkv');
 const OUT = join(root, 'public', 'landing');
@@ -102,6 +103,35 @@ for (const w of [640, 1080]) {
   });
 }
 
+// Foto da tag (frente e verso), 2400x1792 na origem. Razão preservada, sem recorte; alturas pares (yuv420).
+// Tetos AVIF fixados pela spec (T044); WebP e JPG ~1,5x e ~2x o AVIF.
+const TAG_SIZES = [
+  { w: 640, h: 478, avif: 60 * KB, webp: 90 * KB, jpg: 120 * KB },
+  { w: 1080, h: 806, avif: 120 * KB, webp: 180 * KB, jpg: 240 * KB },
+  { w: 1600, h: 1194, avif: 200 * KB, webp: 300 * KB, jpg: 400 * KB },
+];
+for (const { w, h, avif, webp, jpg } of TAG_SIZES) {
+  const scale = `scale=${w}:${h}:flags=lanczos`;
+  jobs.push({
+    file: `tag-${w}.avif`,
+    src: TAG_SRC,
+    ceiling: avif,
+    args: ['-frames:v', '1', '-vf', scale, '-c:v', 'libaom-av1', '-crf', '20', '-cpu-used', '4', '-still-picture', '1', '-pix_fmt', 'yuv420p', ...THREADS],
+  });
+  jobs.push({
+    file: `tag-${w}.webp`,
+    src: TAG_SRC,
+    ceiling: webp,
+    args: ['-frames:v', '1', '-vf', scale, '-c:v', 'libwebp', '-quality', '90', '-compression_level', '6', ...THREADS],
+  });
+  jobs.push({
+    file: `tag-${w}.jpg`,
+    src: TAG_SRC,
+    ceiling: jpg,
+    args: ['-frames:v', '1', '-vf', scale, '-c:v', 'mjpeg', '-q:v', '2', '-pix_fmt', 'yuvj420p', ...THREADS],
+  });
+}
+
 // Vídeos sem áudio, com +faststart. Quadros em H.264/VP9; 720 e 1080 de largura.
 for (const w of [720, 1080]) {
   const ceiling = w === 720 ? 1.5 * MB : 3 * MB;
@@ -162,7 +192,7 @@ function makeLoopSource() {
   console.log(`Fim do vídeo fundido no primeiro quadro (${SEAM_FRAMES} quadros).`);
 }
 
-for (const src of [VIDEO_SRC, PHOTO_SRC]) {
+for (const src of [VIDEO_SRC, PHOTO_SRC, TAG_SRC]) {
   if (!existsSync(src)) {
     console.error(`Original ausente: ${src}`);
     process.exit(1);
