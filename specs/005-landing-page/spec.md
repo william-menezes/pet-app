@@ -115,9 +115,8 @@ afetados para a spec voltar a ser uma só fonte. Três pontos foram decididos co
    mas o código e os testes da página real dizem "Longe de casa há": **decisão do William pendente**, e a
    landing não altera o texto da página real).
 7. **"A tag"** (substitui "Por que o Faro"): título "Pequena na coleira. Fácil para quem acha." Imagem da tag
-   (frente com o logo completo, verso com QR e código): **placeholder rotulado** "[FOTO DA TAG FRENTE/VERSO]"
-   até haver imagem **com código sintético** (a recebida mostra um código real e continua proibida,
-   FR-048A). Quatro diferenciais: **Sem app para quem encontra.** Qualquer celular com câmera abre a página.
+   (frente com o logo completo, verso com QR e código): **foto da tag** (frente e verso, enviada
+   pelo William, `public/landing/tag-*`), sob a exceção do código queimado (ver "Decisões do William em 2026-12-06"). Quatro diferenciais: **Sem app para quem encontra.** Qualquer celular com câmera abre a página.
    · **Sem bateria, sem recarga.** Não tem o que carregar nem o que desligar. · **Código de reserva.** Se o
    QR arranhar, o código impresso embaixo abre a mesma página. · **Aviso a cada leitura.** Você recebe um
    e-mail quando alguém abre a página, com a região aproximada, ou o ponto exato, se a pessoa permitir.
@@ -628,9 +627,8 @@ Os trechos marcados com **ajuste** mudaram em relação ao pedido. O motivo est�
 - Números de pets e de lançamentos mensais nos planos (`[N]`), até o William decidir.
 - Enviar a foto do próprio pet na demonstração.
 - Escolha entre cão e gato na demonstração (volta quando houver foto de gato).
-- Imagem da tag de frente e verso: hoje há um placeholder rotulado (`TAG_IMAGE.src = null`). A imagem precisa de
-  um código sintético e de um QR que não leve a nenhuma tag real (FR-048A; sugestão `7K3M-Q9XA-C`); "FRENTE" e
-  "VERSO" viram texto da página, não ficam dentro da imagem.
+- Uma imagem de tag com **outro** código real: só vale a foto atual (código queimado, `void` antes da produção).
+  Qualquer outra imagem de tag precisa de código sintético e de um QR que não leve a uma tag real (FR-048A).
 - Traduções para EN e ES (a arquitetura fica pronta).
 - Qualquer mudança no que a página de resgate mostra a quem achou um pet (inclui o texto do chip do modo
   perdido, hoje "Longe de casa há N", que a spec da 003 chama de "Perdido há N": decisão do William pendente).
