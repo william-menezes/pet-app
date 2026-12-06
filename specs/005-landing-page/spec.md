@@ -371,17 +371,22 @@ que um endereço de tag continua fora das buscas e com prévia genérica.
 
 **Estrutura e conteúdo**
 
-- **FR-006**: A página DEVE ter, nesta ordem: faixa rolante, cabeçalho, primeira tela, campo do código,
-  demonstração, por que o Faro, faixa de resgate, perguntas frequentes, chamada final e rodapé.
+- **FR-006**: A página DEVE ter, nesta ordem: cabeçalho, primeira tela, "Como funciona", demonstração, "A tag",
+  "Planos" (prévia), faixa "A página do seu pet não depende de pagamento", perguntas frequentes, chamada final,
+  faixa clara "Achou um pet?" e rodapé. (Revisão 2: a faixa rolante saiu e o campo do código foi para depois da
+  chamada final.)
 - **FR-007**: Os textos DEVEM seguir a seção "Texto da página". Mudanças de texto passam pelo William.
-- **FR-008**: A página NÃO PODE ter depoimentos, números de usuários, notas, selos, parceiros, preço, plano ou
-  mensalidade, nem prometer NFC, GPS, bateria ou localização em tempo real.
+- **FR-008**: A página NÃO PODE ter depoimentos, números de usuários, notas, selos, parceiros nem prometer NFC,
+  GPS, bateria ou localização em tempo real. **Planos** só aparecem como prévia (constituição v2.2.0, Princípio
+  VI): preço sempre "R$ [PREÇO]" ao lado do selo "Prévia · valores em definição", funções do backlog sempre
+  "Em breve" e sem data, e nenhum valor numérico de preço, limite de pets ou de lançamentos. Nada de plano é
+  criado no app.
 - **FR-009**: Enquanto os `TODO` correspondentes estiverem abertos, a pergunta sobre mensalidade, o contato e as
   redes do rodapé e a lista de espera NÃO aparecem. Nenhum texto provisório ou link vazio vai a público.
-- **FR-010**: O cabeçalho DEVE ter o logo, os links "Como funciona" (leva à demonstração), "Por que o Faro" e
-  "Perguntas", "Entrar" e
-  "Quero a tag". Ele fica fixo no topo e ganha fundo e sombra leve quando a página rola. No celular mostra só o
-  essencial (logo, "Entrar" e "Quero a tag"), sem menu sobreposto.
+- **FR-010**: O cabeçalho DEVE ficar fixo no topo e ganhar fundo e sombra leve quando a página rola. A partir de
+  1024 px: logo, "Como funciona", "Planos", "Perguntas", "Achei um pet", "Entrar" e "Quero a tag". Abaixo disso:
+  logo, "Quero a tag" compacto e um botão de menu que **expande uma lista abaixo do cabeçalho**, sem camada por
+  cima, sem prender o foco, que fecha com Esc e ao tocar num link e que funciona antes do JavaScript.
 - **FR-011**: O logo DEVE vir sempre dos arquivos oficiais, na versão certa para o fundo, e NUNCA ser recriado
   com texto.
 - **FR-012**: Todo "Quero a tag" DEVE seguir o mesmo destino, definido num único lugar
@@ -399,8 +404,10 @@ que um endereço de tag continua fora das buscas e com prévia genérica.
 - **FR-015A**: A foto em retrato do caramelo DEVE ser usada na chamada final (recortada com a borda de cima em
   arco) e como foto do exemplo da demonstração. A prévia de link usa um quadro do vídeo, porque o formato da
   prévia é horizontal e o retrato não cabe nele sem cortar o cachorro (ajuste do plano, 2026-12-01).
-- **FR-016**: O vídeo DEVE ter um botão visível de pausar e retomar, operável por toque, mouse e teclado, com
-  nome acessível que diz o estado.
+- **FR-016**: O vídeo DEVE tocar no máximo 3 voltas e parar no primeiro quadro (que é o do pôster), e ter um
+  **controle pequeno** (ícone de 44 px, sem texto) para pausar e retomar, operável por toque, mouse e teclado,
+  com nome acessível que diz o estado e sem ficar coberto por outra seção. Depois de parado, o controle retoma
+  por mais 3 voltas. O arquivo tem o fim fundido ao início (cerca de 300 ms) para a volta não dar salto.
 - **FR-017**: Com "reduzir movimento" ou economia de dados, o vídeo NÃO toca nem baixa: fica a foto.
 - **FR-018**: Se o vídeo não puder tocar, a foto fica e nenhum erro aparece.
 - **FR-019**: Nenhum texto fica atrás do vídeo. O vídeo recebido tem fundo opaco; o wordmark gigante atrás do
@@ -410,8 +417,10 @@ que um endereço de tag continua fora das buscas e com prévia genérica.
 
 **Campo do código**
 
-- **FR-021**: O campo DEVE aceitar o código em qualquer forma e normalizá-lo exatamente como o contrato do
-  código (Princípio VIII). Se a pessoa colar o endereço inteiro da tag, o campo usa o código do fim.
+- **FR-021**: O campo (na faixa clara depois da chamada final) DEVE aceitar o código em qualquer forma e
+  normalizá-lo exatamente como o contrato do código (Princípio VIII), exibindo-o com a máscara `XXXX-XXXX-X`
+  enquanto se digita. Se a pessoa colar o endereço inteiro da tag, o campo usa o código do fim e o texto colado
+  não é alterado. A frase "Também serve para ativar a sua tag" não existe: ativar é fluxo do tutor logado.
 - **FR-022**: O dígito verificador DEVE ser conferido antes de sair da página. Código válido leva ao endereço da
   tag; código inválido mostra na hora uma mensagem que diz como conferir, sem consulta ao servidor.
 - **FR-023**: O campo NÃO PODE revelar nada sobre a tag. Quem decide o que mostrar é a página da tag, com as
@@ -450,11 +459,10 @@ que um endereço de tag continua fora das buscas e com prévia genérica.
 **Movimento**
 
 - **FR-036**: As animações DEVEM ser leves e não atrasar o carregamento: entrada suave das seções ao rolar (uma
-  vez só), rabiscos da primeira tela, focinho e pedaços de QR flutuando devagar na seção "Por que o Faro" e a
-  faixa rolante do topo.
-- **FR-037**: Todo movimento que começa sozinho e dura mais de 5 segundos (vídeo, faixa rolante, elementos
-  flutuantes) DEVE poder ser pausado por um controle visível, por toque, mouse e teclado. A faixa rolante também
-  para enquanto o ponteiro ou o foco estão sobre ela.
+  vez só, 300–400 ms, com 60–80 ms entre itens de uma lista), rabiscos da primeira tela e o vídeo. O hero não
+  anima na entrada. Não há faixa rolante nem elementos flutuantes.
+- **FR-037**: Todo movimento que começa sozinho e dura mais de 5 segundos (hoje, só o vídeo) DEVE poder ser
+  pausado por um controle visível, por toque, mouse e teclado (ver FR-016).
 - **FR-038**: Com "reduzir movimento", nada se move. Nenhum conteúdo depende de animação para aparecer.
 
 **Aparência**
@@ -593,19 +601,18 @@ Os trechos marcados com **ajuste** mudaram em relação ao pedido. O motivo est�
 
 ## Out of Scope
 
-- Checkout, preços, planos, área logada nova, blog e depoimentos.
+- Checkout, preços **reais**, planos **funcionais** (a landing só mostra a prévia, constituição v2.2.0), área
+  logada nova, blog e depoimentos.
 - Lista de espera, até `TODO(WAITLIST)`.
 - Medição de uso, até `TODO(ANALYTICS)`.
-- Contato e redes no rodapé, até `TODO(CONTATO)` e `TODO(REDES)`.
+- Contato, redes e CNPJ no rodapé, até `TODO(CONTATO)` e `TODO(REDES)`.
+- Pergunta "Funciona para gatos?", até a resposta ser confirmada.
+- Números de pets e de lançamentos mensais nos planos (`[N]`), até o William decidir.
 - Enviar a foto do próprio pet na demonstração.
 - Escolha entre cão e gato na demonstração (volta quando houver foto de gato).
-- **Seção "Como funciona"** (adiada pelo William em 2026-12-01). Quando voltar: entra entre a demonstração e
-  "Por que o Faro"; o verso da tag na imagem precisa de um código sintético e de um QR que não leve a nenhuma
-  tag real (FR-048A; sugestão: `7K3M-Q9XA-C`, o exemplo das telas, que tem dígito válido e não está no
-  lote-001); "FRENTE" e "VERSO" saem de dentro da imagem e viram texto da página. Rascunho dos textos:
-  1. **Receba a tag.** Ela vem com um cartão e um PIN de ativação.
-  2. **Ative em poucos minutos.** Escaneie a tag, crie sua conta, cadastre o pet e digite o PIN.
-  3. **Prenda na coleira.** Pronto: quem encontrar seu pet fala com você.
-  - Legenda: "Na frente, a marca. No verso, o QR e um código para digitar se o QR estiver arranhado."
+- Imagem da tag de frente e verso: hoje há um placeholder rotulado (`TAG_IMAGE.src = null`). A imagem precisa de
+  um código sintético e de um QR que não leve a nenhuma tag real (FR-048A; sugestão `7K3M-Q9XA-C`); "FRENTE" e
+  "VERSO" viram texto da página, não ficam dentro da imagem.
 - Traduções para EN e ES (a arquitetura fica pronta).
-- Qualquer mudança no que a página de resgate mostra a quem achou um pet.
+- Qualquer mudança no que a página de resgate mostra a quem achou um pet (inclui o texto do chip do modo
+  perdido, hoje "Longe de casa há N", que a spec da 003 chama de "Perdido há N": decisão do William pendente).
