@@ -55,6 +55,19 @@ describe('Demo', () => {
     expect(q('[data-testid="public-owner-banner"]')).toBeNull();
   });
 
+  it('a moldura fica num contêiner de tamanho fixo escalado por transform, e os interruptores são um grupo', async () => {
+    const { q, el } = await setup();
+    const stage = q('[data-testid="landing-demo-stage"]')!;
+    expect(stage.contains(q('[data-testid="landing-demo-frame"]'))).toBe(true);
+    expect(q('[data-testid="landing-demo-frame"]')!.className).toContain('scale(');
+    const group = el.querySelector('[role="group"]')!;
+    expect(group.querySelectorAll('button[role="switch"]').length).toBe(5);
+    // Ordem do DOM = ordem visual: interruptores, prévia, nome, ação.
+    const pos = (sel: string) => q(sel)!.compareDocumentPosition(group);
+    expect(pos('[data-testid="landing-demo-name"]') & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    expect(group.compareDocumentPosition(stage) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('o nome muda a prévia a cada letra, respeita o limite e o vazio volta a Paçoca', async () => {
     const { fixture, q } = await setup();
     const input = q<HTMLInputElement>('[data-testid="landing-demo-name"]')!;

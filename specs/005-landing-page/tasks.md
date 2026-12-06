@@ -311,7 +311,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
   numerada no celular e três colunas no desktop, ícones Boxicons já usados no projeto (acrescente nomes em
   `faro-icons.ts` sem trocar os existentes). `#demonstracao` deixa de ser o destino de "Como funciona" e
   "Ver como funciona" (agora `#como-funciona`). **Feito quando**: teste de componente cobre os três passos.
-- [ ] T038 [FE] Demonstração (revisão item 6): celular com a prévia **primeiro**, escalada a no máximo ~70svh e os
+- [x] T038 [FE] Demonstração (revisão item 6): celular com a prévia **primeiro**, escalada a no máximo ~70svh e os
   controles abaixo (chips rolantes na horizontal se ficar longo); desktop em duas colunas com o celular de
   exemplo `sticky` e escalado para `max-height: calc(100svh - header - 48px)` mantendo a proporção, sem
   cortar; a seção nunca passa da altura da tela. Nada muda na `RescueView`. **Feito quando**: captura em 390×844,
