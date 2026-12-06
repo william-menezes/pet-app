@@ -144,3 +144,23 @@ está acima da meta informativa de 100 kB (133,5 kB), antes desta feature.
 - Armadilha: o botão "Pausar animações" fica com foco depois do clique, e `:focus-within` pausa a faixa de propósito;
   o teste tira o foco antes de conferir que voltou a andar. `test.use({ reducedMotion })` não existe no nível do teste:
   usar `page.emulateMedia` antes do `goto`.
+ 
+## Ajuste da fase 3 e T016 e T017 — User Story 2 (campo do código)
+
+- Ajuste: na captura antiga, o "vazio" entre a faixa de resgate e a chamada final vinha em parte do texto ainda
+  escondido pela revelação (a captura não rolava a página) e em parte de `pt-24` + `py-20`. Agora a chamada final é
+  **navy 800** (`#1A2459`, passo da escala do `DESIGN.md`; o rodapé segue em navy 900) e o topo dela caiu para
+  `pt-14` (celular) e `md:pt-16`. As capturas `screens/us1-{390,768,1440}.png` rolam a página até o fim antes de gravar.
+- `code-entry/code-entry.parse.ts` (puro; `parseCodeEntry(raw, fromQr?)`), `code-entry.navigator.ts`
+  (`CodeEntryNavigator`: `open(code)` = `location.assign('/' + código)` e `initialParam()`; trocável nos testes),
+  `code-entry.ts` (formulário `GET /`, `name="codigo"`, `aria-invalid`, `aria-live="polite"`, foco no campo no erro,
+  `?codigo=` lido em `afterNextRender`). Textos do contrato §4 e da spec; `7K3M-Q9XA-C` é o único exemplo.
+- **Desvio (relatado):** `check:bundle` proíbe `core/tag-code/qr-payload` no fecho estático da página pública
+  (003 T072, junto da câmera). Para reusar `codeFromQr` sem afrouxar o check, o componente o carrega por
+  `import()` só quando o texto tem `/` ou `.` (endereço colado); o analisador recebe `fromQr` por parâmetro e
+  continua puro. Sem o chunk, endereço cai em `url`. Se o William preferir liberar `qr-payload` no check, a mudança é
+  só tirar o `import()`.
+- Verificação: lint, `npm test -- --watch=false` (137 arquivos, 1381 testes), build, `check:ui`, `check:bundle`,
+  `check:headers`, `check:templates` verdes. Chromium contra o servidor de produção: `7K3MQ9XAD` mostra o erro e não
+  faz requisição; `7k3m q9xa c` navega para `/7K3MQ9XAC`; sem rolagem horizontal em 390, 768 e 1440.
+- `check:bundle` (gzip): pacote inicial 106,8 kB; **rota `/` 141,8 kB** (teto 170); **rota da tag 133,0 kB** (teto 134,5).

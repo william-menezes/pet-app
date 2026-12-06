@@ -155,7 +155,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
 **Goal**: campo do código com validação antes de sair da página.
 **Independent Test**: digitar códigos de cada tipo e conferir o destino.
 
-- [ ] T016 [US2] [FE] `code-entry/code-entry.parse.ts` puro (data-model CodeEntryResult), reutilizando
+- [x] T016 [US2] [FE] `code-entry/code-entry.parse.ts` puro (data-model CodeEntryResult), reutilizando
   `normalize`, `isValid` e `codeFromQr` de `core/tag-code`. **Feito quando**: teste unitário cobre:
   - vazio;
   - minúsculas, hífens e espaços;
@@ -167,7 +167,7 @@ tarefa de backend. Quem executa não tem memória da conversa que gerou este arq
   - outro domínio;
   - dois segmentos;
   - entrada de 80 caracteres.
-- [ ] T017 [US2] [FE] Componente do campo (research R5; contrato §2 e §4):
+- [x] T017 [US2] [FE] Componente do campo (research R5; contrato §2 e §4):
   - formulário `GET /` com `name="codigo"`;
   - envio interceptado e `location.assign('/' + código)` quando válido;
   - erro com `aria-invalid` e `aria-live`;
