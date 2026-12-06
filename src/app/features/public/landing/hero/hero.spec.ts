@@ -83,6 +83,7 @@ describe('Hero', () => {
     );
     expect(el.textContent).toContain('sem precisar de app');
     expect(q(el, 'landing-hero-cta')?.getAttribute('data-cta')).toBe('quero-a-tag');
+    expect(q(el, 'landing-hero-cta')?.getAttribute('href')).toBe('/auth/criar-conta');
     expect(q(el, 'landing-hero-how')?.getAttribute('href')).toBe('#como-funciona');
     expect(q(el, 'landing-hero-code-link')?.getAttribute('href')).toBe('#achou-um-pet');
   });

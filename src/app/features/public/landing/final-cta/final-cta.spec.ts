@@ -14,6 +14,7 @@ describe('FinalCta', () => {
     );
     const cta = el.querySelector('[data-testid="landing-final-cta"]');
     expect(cta?.getAttribute('data-cta')).toBe('quero-a-tag');
+    expect(cta?.getAttribute('href')).toBe('/auth/criar-conta');
     expect(cta?.textContent).toContain('Quero a tag');
   });
 });

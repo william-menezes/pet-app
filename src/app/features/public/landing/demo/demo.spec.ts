@@ -145,6 +145,7 @@ describe('Demo', () => {
     const { fixture, q } = await setup();
     const cta = () => q('[data-testid="landing-demo-cta"]')!;
     expect(cta().getAttribute('data-cta')).toBe('quero-a-tag');
+    expect(cta().getAttribute('href')).toBe('/auth/criar-conta');
     expect(cta().textContent).toContain('Quero a tag para Paçoca');
     const input = q<HTMLInputElement>('[data-testid="landing-demo-name"]')!;
     input.value = 'Thor';

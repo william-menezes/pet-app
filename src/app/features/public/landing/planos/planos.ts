@@ -26,7 +26,7 @@ interface Plan {
  *
  * Os cartões são brancos sobre o fundo da seção, sem borda e sem sombra. No celular o Família vem primeiro
  * (só visualmente: a ordem do HTML é a do desktop, Essencial à esquerda). "Começar com…" usa o botão do CTA,
- * sem destino (`TODO(CTA_DESTINATION)`).
+ * que leva a criar conta.
  */
 @Component({
   selector: 'app-landing-plans',

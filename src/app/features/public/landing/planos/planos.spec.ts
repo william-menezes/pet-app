@@ -3,14 +3,9 @@ import { provideIcons } from '@ng-icons/core';
 
 import { faroIcons } from '@/shared/icons/faro-icons';
 
-import { LANDING_CTA } from '../landing-cta';
 import { Plans } from './planos';
 
 describe('Plans', () => {
-  afterEach(() => {
-    LANDING_CTA.href = null;
-  });
-
   function render() {
     TestBed.configureTestingModule({ providers: [provideIcons(faroIcons)] });
     const fixture = TestBed.createComponent(Plans);
@@ -49,7 +44,7 @@ describe('Plans', () => {
     expect(text).toContain('Carteira de saúde com limite mensal de lançamentos (vacinas, consultas, remédios)');
     expect(essencial.querySelectorAll('[data-testid="landing-plan-soon"]').length).toBe(1);
     expect(essencial.querySelector('[data-testid="landing-plan-badge"]')).toBeNull();
-    const button = essencial.querySelector('button') as HTMLButtonElement;
+    const button = essencial.querySelector('a[data-cta]') as HTMLAnchorElement;
     expect(button.textContent).toContain('Começar com o Essencial');
     expect(button.getAttribute('data-cta')).toBe('comecar-essencial');
     expect(button.className).toContain('border-foreground');
@@ -66,7 +61,7 @@ describe('Plans', () => {
     expect(text).toContain('Carteira de saúde com limite mensal de lançamentos maior');
     expect(text).toContain('Compartilhar pets com a família ou um cuidador');
     expect(familia.querySelectorAll('[data-testid="landing-plan-soon"]').length).toBe(2);
-    const button = familia.querySelector('button') as HTMLButtonElement;
+    const button = familia.querySelector('a[data-cta]') as HTMLAnchorElement;
     expect(button.textContent).toContain('Começar com o Família');
     expect(button.getAttribute('data-cta')).toBe('comecar-familia');
     expect(button.className).toContain('bg-primary');
@@ -86,16 +81,14 @@ describe('Plans', () => {
     expect(el.textContent).not.toMatch(/\d{1,2}\s*(\/|de)\s*(jan|fev|mar|abr)/i);
   });
 
-  it('"Começar com…" não faz nada: sem destino, sem formulário e sem erro ao clicar', () => {
+  it('"Começar com…" são links para criar conta', () => {
     const el = render();
-    const buttons = Array.from(el.querySelectorAll<HTMLButtonElement>('button[data-cta]'));
-    expect(buttons.length).toBe(2);
-    for (const button of buttons) {
-      expect(button.type).toBe('button');
-      const event = new MouseEvent('click', { bubbles: true, cancelable: true });
-      expect(() => button.dispatchEvent(event)).not.toThrow();
-      expect(event.defaultPrevented).toBe(false);
+    const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('a[data-cta]'));
+    expect(links.map((a) => a.getAttribute('data-cta'))).toEqual(['comecar-essencial', 'comecar-familia']);
+    for (const link of links) {
+      expect(link.getAttribute('href')).toBe('/auth/criar-conta');
+      expect(link.hasAttribute('target')).toBe(false);
     }
-    expect(el.querySelector('a')).toBeNull();
+    expect(el.querySelector('button')).toBeNull();
   });
 });

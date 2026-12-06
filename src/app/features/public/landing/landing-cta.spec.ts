@@ -3,10 +3,6 @@ import { TestBed } from '@angular/core/testing';
 import { LANDING_CTA, LandingCta } from './landing-cta';
 
 describe('LandingCta', () => {
-  afterEach(() => {
-    LANDING_CTA.href = null;
-  });
-
   function render() {
     const fixture = TestBed.createComponent(LandingCta);
     fixture.componentRef.setInput('testId', 'landing-hero-cta');
@@ -16,36 +12,18 @@ describe('LandingCta', () => {
   const cta = (el: HTMLElement) =>
     el.querySelector<HTMLElement>('[data-testid="landing-hero-cta"]');
 
-  it('sem destino é um botão sem ação: clicar não navega e não lança erro', () => {
-    expect(LANDING_CTA.href).toBeNull();
-    const el = render();
-    const button = cta(el) as HTMLButtonElement;
-    expect(button.tagName).toBe('BUTTON');
-    expect(button.type).toBe('button');
-    expect(el.querySelector('a')).toBeNull();
-    expect(button.getAttribute('data-cta')).toBe('quero-a-tag');
-    expect(button.textContent).toContain('Quero a tag');
-
-    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
-    expect(() => button.dispatchEvent(event)).not.toThrow();
-    expect(event.defaultPrevented).toBe(false);
-    expect(button.closest('form')).toBeNull();
-  });
-
-  it('com destino vira link', () => {
-    LANDING_CTA.href = '/cadastro';
+  it('é um link comum para criar conta: <a href>, sem alvo novo e sem rota do roteador', () => {
+    expect(LANDING_CTA.href).toBe('/auth/criar-conta');
     const el = render();
     const link = cta(el) as HTMLAnchorElement;
     expect(link.tagName).toBe('A');
-    expect(link.getAttribute('href')).toBe('/cadastro');
+    expect(link.getAttribute('href')).toBe('/auth/criar-conta');
     expect(link.getAttribute('data-cta')).toBe('quero-a-tag');
+    expect(link.hasAttribute('target')).toBe(false);
     expect(link.hasAttribute('rel')).toBe(false);
+    expect(link.hasAttribute('routerlink')).toBe(false);
+    expect(link.textContent).toContain('Quero a tag');
     expect(el.querySelector('button')).toBeNull();
-  });
-
-  it('endereço externo ganha rel="noopener"', () => {
-    LANDING_CTA.href = 'https://exemplo.com.br/lista';
-    expect(cta(render())?.getAttribute('rel')).toBe('noopener');
   });
 
   it('o disco de seta é decorativo', () => {
@@ -62,7 +40,7 @@ describe('LandingCta', () => {
     fixture.componentRef.setInput('fullWidth', true);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
-    const button = el.querySelector('button') as HTMLButtonElement;
+    const button = el.querySelector('a') as HTMLAnchorElement;
     expect(button.getAttribute('data-cta')).toBe('comecar-essencial');
     expect(button.className).toContain('border-foreground');
     expect(button.className).not.toContain('bg-primary');

@@ -4,16 +4,16 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { ZardButtonComponent } from '@/shared/components/button';
 
 /**
- * Destino único de todo "Quero a tag" da landing (FR-012).
- * `null` = os botões aparecem e não fazem nada, sem erro. Ligar o destino depois é mudar só esta linha.
- * TODO(CTA_DESTINATION)
+ * Destino único de todo "Quero a tag" e "Começar com…" da landing (FR-012): a criação de conta. Link comum
+ * (`<a href>`, navegação completa, funciona antes do JavaScript), sem `routerLink` para não puxar o roteador
+ * de auth para o pacote público.
  */
-export const LANDING_CTA: { href: string | null } = { href: null };
+export const LANDING_CTA = { href: '/auth/criar-conta' } as const;
 
 /**
  * "Quero a tag" (DESIGN.md, "Landing"): botão principal lima, texto tinta, Outfit 600, 56px, com um disco
  * tinta de 40px na ponta e uma seta lima dentro. O disco é decorativo; a seta anda 3px no hover, e não anda
- * com "reduzir movimento". Sem destino é um `<button type="button">` sem ação; com destino, um `<a href>`.
+ * com "reduzir movimento". É sempre um `<a href>` para a criação de conta.
  */
 @Component({
   selector: 'app-landing-cta',
@@ -21,34 +21,18 @@ export const LANDING_CTA: { href: string | null } = { href: null };
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'hostClass()' },
   template: `
-    @if (href(); as destination) {
-      <a
-        z-button
-        [zSize]="compact() ? 'md' : 'lg'"
-        [zType]="variant() === 'outline' ? 'outline' : 'default'"
-        [class]="classes()"
-        [href]="destination"
-        [attr.rel]="external() ? 'noopener' : null"
-        [attr.data-cta]="cta()"
-        [attr.data-testid]="testId()"
-      >
-        {{ label() }}
-        <ng-container *ngTemplateOutlet="disc" />
-      </a>
-    } @else {
-      <button
-        z-button
-        [zSize]="compact() ? 'md' : 'lg'"
-        type="button"
-        [zType]="variant() === 'outline' ? 'outline' : 'default'"
-        [class]="classes()"
-        [attr.data-cta]="cta()"
-        [attr.data-testid]="testId()"
-      >
-        {{ label() }}
-        <ng-container *ngTemplateOutlet="disc" />
-      </button>
-    }
+    <a
+      z-button
+      [zSize]="compact() ? 'md' : 'lg'"
+      [zType]="variant() === 'outline' ? 'outline' : 'default'"
+      [class]="classes()"
+      [href]="href"
+      [attr.data-cta]="cta()"
+      [attr.data-testid]="testId()"
+    >
+      {{ label() }}
+      <ng-container *ngTemplateOutlet="disc" />
+    </a>
 
     <ng-template #disc>
       <span
@@ -82,7 +66,7 @@ export class LandingCta {
   readonly fullWidth = input(false);
   /** `outline` é o botão de contorno (plano Essencial); o padrão é o lima. */
   readonly variant = input<'primary' | 'outline'>('primary');
-  /** Valor de `data-cta`: cada botão sem destino tem o seu (`quero-a-tag`, `comecar-essencial`…). */
+  /** Valor de `data-cta`: cada botão tem o seu (`quero-a-tag`, `comecar-essencial`…). */
   readonly cta = input('quero-a-tag');
 
   protected readonly hostClass = computed(() =>
@@ -101,6 +85,5 @@ export class LandingCta {
           ? ' max-md:w-full max-md:justify-between'
           : ''),
   );
-  protected readonly href = computed(() => LANDING_CTA.href);
-  protected readonly external = computed(() => /^https?:\/\//i.test(LANDING_CTA.href ?? ''));
+  protected readonly href = LANDING_CTA.href;
 }
