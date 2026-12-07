@@ -365,7 +365,7 @@ skill `impeccable`. Teste em 320, 360, 390, 768, 1024 e 1440 px.
 
 - [x] T030 [QA] `e2e-real/a11y-screens.spec.ts`: axe em `/` nas três larguras, com um interruptor da
   demonstração mudado e uma pergunta aberta. **Feito quando**: zero violações A/AA.
-- [ ] T031 [QA] Lighthouse no CI (research R13):
+- [x] T031 [QA] Lighthouse no CI (research R13):
   - `lighthouserc.json` e um job `lighthouse` em `.github/workflows/ci.yml`;
   - build, servidor de produção e `@lhci/cli` com versão fixa conferida por `npm view`;
   - celular, 3 execuções, ≥ 0,90 nas quatro categorias;

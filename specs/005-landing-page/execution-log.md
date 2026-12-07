@@ -324,3 +324,10 @@ Prova contra o build de produção feito no commit `98d48fa` (HTML pré-renderiz
 - **T034**: linha da 005 em "Recent Changes" do `CLAUDE.md` atualizada com o resultado.
 - **Em aberto**: T031 (job do Lighthouse verde no GitHub: exige push); código queimado `void` antes de produção;
   `/security-review` e `/code-review` (gate humano).
+
+## T031 fechada (2026-12-06, depois do push)
+
+No PR nº 14 (run `47690151519`), todos os checks passaram: `app` (2m10s), `supabase` (4m14s), `e2e` com backend real (16m16s),
+**`lighthouse` (1m33s, verde no GitHub)** e a Vercel. O "Feito quando" da T031 (job verde) está cumprido. O risco anotado antes
+(LCP com ~70 ms de folga, TBT instável) continua valendo: se uma rodada futura ficar vermelha, o caminho é reduzir o JS do hero
+e da demonstração, não subir o teto. O `e2e` verde também é a prova que faltava para o job `e2e-real` citado na T093 da 003.
