@@ -33,7 +33,7 @@ tarefa, não que passa hoje (o último CI verde conhecido é o do PR nº 14, a c
 |---|---|
 | 003 T024A, T037A, T025 | preview da Vercel atrás do SSO (precisa token de bypass ou login); a T025 já tem código e testes e só falta marcar |
 | 003 T037 | decidir o orçamento de JS da rota da tag: 100 kB não é alcançável (~133 kB hoje, ~122 kB com todos os cortes) |
-| 003 T084, T085 | ~~fonte `JetBrainsMono-Bold.ttf`~~ (entregue em 2026-12-06) e **máscaras de QR do lote-001** (ainda faltam) para as etiquetas geradas pelo sistema |
+| 003 T084, T085 | ~~fonte e máscaras~~ (entregues em 2026-12-09; máscaras gravadas no banco); falta **implementar** `admin-labels` e o teste cruzado, e conferir 2 ou 3 etiquetas impressas |
 | 003 T099 | decidir se ainda quer a página estática de pré-lançamento ou fechar como obsoleta (a contingência real é `contingency-view`) |
 | 004 T065, 001 T034, T039 | Google real: ligar o provedor no painel, cadastrar `/auth/callback`, testar |
 | 004 T108 (captcha) | chaves do Cloudflare Turnstile e ligar o desafio (T104) |
@@ -42,7 +42,7 @@ tarefa, não que passa hoje (o último CI verde conhecido é o do PR nº 14, a c
 
 ## 3. Bloqueiam produção (fora das tarefas)
 
-1. **Código queimado do lote-001**: o lote ainda não foi importado (0 linhas em `tag_codes`), então o código já responde "não encontrada"; na importação ele entra como `void` na mesma transação (`docs/importar-lote-001.md`). Aplicar as migrations 0036 e 0037 no projeto remoto antes.
+1. ~~**Código queimado do lote-001**~~: **feito em 2026-12-09**. Lote importado (54 códigos, 53 disponíveis, 1 `void`) e conferido pelo MCP; migrations 0036 e 0037 registradas.
 2. **E-mail e SMS**: `TODO(EMAIL_PROVIDER)` (a conta do Google do projeto já existe) e `TODO(SMS_PROVIDER)`; sem celular confirmado ninguém ativa uma tag.
 3. **Contingência no domínio**: página no ar em `tagfaro.com.br` antes de qualquer tag sair (constituição, Princípio I).
 4. **Domínio**: renovar com anos de antecedência (Princípio VIII).
@@ -63,3 +63,8 @@ tarefa, não que passa hoje (o último CI verde conhecido é o do PR nº 14, a c
 - 004 T108: os e2e de cabeçalhos estão em `e2e-real/headers.spec.ts` (não existe `e2e/security/`).
 - 001, Google: `supabase/config.toml` tem o provedor em `enabled = false`, com a nota "staging/prod: true"; não há registro de que
   foi ligado no painel.
+
+## Atualização de 2026-12-09
+
+- Importação do lote-001 concluída e verificada (ver `docs/importar-lote-001.md`, "Registro").
+- Novo risco a decidir: o projeto Supabase está no plano **gratuito** (pausa por inatividade e sem backup), incompatível com "o QR nunca cai em erro".

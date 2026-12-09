@@ -171,3 +171,13 @@ select count(*) from public.tag_codes where batch_id = 'lote-001' and status = '
    código") ou com `update public.tag_codes set status = 'void' where code = public.tag_normalize(:'burned');` e confira como acima.
 4. Enquanto o lote **não** for importado (como hoje: `tag_codes` tem 0 linhas), o código já responde "tag não encontrada",
    como qualquer código inexistente: nada a anular ainda.
+
+## Registro: importação executada em 2026-12-09
+
+Importado no projeto Supabase de produção (`orawzpslqvduwsvmlemv`, migrations 0001 a 0037 registradas) pelo William, pelo `psql`
+no WSL, com o script local `importar-lote.psql` (fora do git) e o código queimado entrando como `void` na mesma transação.
+Conferido depois pelo MCP, sem imprimir código nem PIN: lote `lote-001` com 54 códigos; **53 `available` e 1 `void`**; todos com QR
+versão 3 e máscara de 0 a 7 (7 valores distintos); 54 hashes bcrypt com custo 12; nenhuma tag travada. `resolve_tag` do código
+queimado devolve só `not_found` (igual a um código inexistente); a de um código disponível devolve `available`.
+As máscaras vieram do `segno` 1.6.6 com a mesma chamada do `gerar_tags.py`; **ainda vale conferir 2 ou 3 etiquetas impressas** contra a máscara
+gravada (a reimpressão tem de sair idêntica, Princípio VIII).

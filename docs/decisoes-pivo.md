@@ -353,3 +353,11 @@ do lote-001. Decisão dele: **queimar esse código** e usar os outros. Consequê
   não foram aplicadas lá). `tag_codes` tem 0 linhas: o lote-001 não foi importado.
 - **Código queimado**: a anulação agora faz parte da própria importação (mesma transação), ver `docs/importar-lote-001.md`.
 - **Logo**: nas telas de entrada, cadastro, boas-vindas e nas páginas legais, o logo leva à landing (`/`).
+
+## Lote-001 importado (2026-12-09)
+
+O lote-001 foi importado no banco de produção (ver o "Registro" em `docs/importar-lote-001.md`): 54 códigos, **53 utilizáveis**
+e o código queimado como `void`. Isso cumpre a condição da exceção ao FR-048A da spec 005: a landing com a foto da tag pode ir a
+produção do ponto de vista do código. As máscaras de QR foram geradas e gravadas (destrava T084 e T085 da 003, que ainda precisam de
+implementação). Continuam em aberto: aplicar o plano pago do Supabase (o gratuito pausa por inatividade e não faz backup),
+provedores de e-mail e SMS, textos legais e revisão humana de segurança.
