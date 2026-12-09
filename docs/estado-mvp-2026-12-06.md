@@ -68,3 +68,26 @@ tarefa, não que passa hoje (o último CI verde conhecido é o do PR nº 14, a c
 
 - Importação do lote-001 concluída e verificada (ver `docs/importar-lote-001.md`, "Registro").
 - Novo risco a decidir: o projeto Supabase está no plano **gratuito** (pausa por inatividade e sem backup), incompatível com "o QR nunca cai em erro".
+
+## Ordem para chegar à produção (2026-12-09)
+
+Caminho crítico: **a primeira tag real ser ativada, lida e o tutor ser avisado**. Cada etapa só começa quando a anterior fecha.
+
+| # | Etapa | Quem | Depende de | Pronto quando |
+|---|---|---|---|---|
+| 0 | Mesclar o PR nº 14 na `develop` (CI todo verde) | William | , | merge feito |
+| 1 | **Publicar as Edge Functions que faltam**: `resolve-tag`, `register-scan`, `admin-create-batch` (hoje só 5 de 8 estão no projeto), com os segredos (`FARO_SSR_KEY`, `IP_HASH_SECRET`, e os do e-mail e do SMS quando existirem) | Claude, com autorização | 0 | `list_edge_functions` mostra as 8; `resolve-tag` responde pelo servidor |
+| 2 | **Plano pago do Supabase** (backup, sem pausa por inatividade, proteção contra senhas vazadas) | William | , | projeto fora do FREE |
+| 3 | **Auth**: Site URL e redirects do domínio, e-mail de confirmação, Google (conta `tagfaro.admin`), Turnstile (chave de produção e desafio ligado no Auth), provedores de e-mail e SMS | William, Claude guia | 2 | cadastro, confirmação por e-mail, SMS e Google funcionando no projeto |
+| 4 | **Vercel de produção**: variáveis de ambiente do servidor (URL do Supabase, `FARO_SSR_KEY`, `IP_HASH_SECRET`, chave do Turnstile), domínio `tagfaro.com.br`, checar o plano (o gratuito é para uso não comercial) | William | 1, 3 | `tagfaro.com.br` serve a landing e a rota da tag |
+| 5 | **Conta admin**: promover `tagfaro.admin@gmail.com` ao papel `admin` no banco | Claude, com autorização | 3 | painel `/admin` abre para ela |
+| 6 | **Teste de ponta a ponta com um lote de teste** (criar pelo `/admin`, não gastar as 53 tags reais): ativar com o PIN, ler a tag, receber o e-mail de aviso, abrir o WhatsApp, modo perdido, segunda via | William + QA | 1 a 5 | roteiro completo sem erro |
+| 7 | **Textos legais** ligados às páginas `/legal/termos` e `/legal/privacidade` (aguardo o texto) | William envia, Claude liga | , | páginas sem a nota `TODO(LEGAL_TEXTS)` |
+| 8 | **QA que falta**: 004 T093 a T096 (portão de segurança, quickstart, relatório), 003 T093, T097, T107, 001 T033 e T045 | QA | 1 | tabela do portão registrada |
+| 9 | **Revisão humana**: `/security-review` e `/code-review` sobre a `develop` (os 28 avisos de função `SECURITY DEFINER` do Supabase entram aqui) | William | 8 | sem pendência |
+| 10 | **Promover** `develop` → `homolog` → `master` e apontar o DNS | William | 0 a 9 | produção no ar |
+| 11 | Etiquetas geradas pelo sistema (003 T084 e T085: `admin-labels`, teste cruzado, conferir 2 ou 3 etiquetas impressas) | Claude + William | 1 | reimpressão idêntica |
+
+Fora do caminho crítico (podem ir depois): `TODO(BILLING_MODEL)` e os números dos planos, contato e redes no rodapé, orçamento de JS da 003 (T037), página estática de pré-lançamento (T099).
+
+**Riscos a decidir**: (a) só existe **um** projeto Supabase, e ele é o de produção: a homologação aponta para ele; um segundo projeto (gratuito) para homologar evita testar em produção. (b) o texto de "Planos" e o de "Quero a tag" levam a `/auth/criar-conta`, mas **não há canal de venda definido** (checkout está fora do MVP).
