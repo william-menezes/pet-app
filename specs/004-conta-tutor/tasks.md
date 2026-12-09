@@ -122,6 +122,14 @@ função que não precisam de banco podem rodar localmente.
 
 ---
 
+> **Auditoria de 2026-12-06** (leitura; nada foi executado). Nenhuma das 6 abertas foi marcada:
+> - **Só QA, com Supabase local**: T094 (tabela dos 12 itens do portão de segurança: as peças existem, falta a tabela item a item),
+>   T095 (quickstart §4–§6 num banco recém-criado), T093 (rodar `lint` e `check:ui` e reinterpretar o "diff vazio" depois do merge),
+>   T096 (relatório final, por último).
+> - **Depende do William ou de ambiente**: T065 (Google real; o "Feito quando" aceita "pendência registrada", e ela está no log) e a parte de
+>   captcha da T108 (chaves do Cloudflare Turnstile e ligar o desafio, T104).
+> - T108, parte de cabeçalhos: **feita**, mas os testes ficaram em `e2e-real/headers.spec.ts`, não em `e2e/security/`.
+
 ## Phase 1: Setup
 
 **Objetivo**: conferir os pré-requisitos e preparar configuração e pastas.

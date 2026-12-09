@@ -13,6 +13,7 @@
 import { Injectable, inject } from '@angular/core';
 
 import type { Pet, PetSex, PetSize, PetSpecies } from '../../models';
+import { PET_NAME_MAX } from '../../models/pet-limits';
 import { AuthStore } from '../auth/auth.store';
 import { SupabaseService } from '../supabase/supabase.service';
 import { PHOTO_PROCESSOR } from './image-resize';
@@ -31,7 +32,8 @@ export interface PetDraft {
   careNotes?: string | null;
 }
 
-export const PET_NAME_MAX = 40;
+// O limite do nome mora em models/pet-limits (módulo puro, que a landing importa); reexportado aqui.
+export { PET_NAME_MAX };
 export const PET_BREED_MAX = 60;
 export const PET_CARE_MAX = 280;
 export const PET_TEMPERAMENT_MAX_ITEMS = 5;

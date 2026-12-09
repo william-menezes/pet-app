@@ -34,6 +34,8 @@ export class RescueView {
   readonly profile = input.required<PublicRescueProfile>();
   /** "Há quanto tempo" calculado no servidor; ausente se o tutor não liberou ou se a data é inválida. */
   readonly lostElapsed = input<LostElapsed | null>(null);
+  /** Prioridade da foto: 'low' na demonstração da landing, para não disputar com a primeira tela. */
+  readonly photoPriority = input<'high' | 'low'>('high');
   /** Visão do dono: o tutor logado abrindo a própria tag. */
   readonly ownerView = input(false);
   /** Visão do dono: mostra o botão "Editar" da faixa. Desligado na prévia dentro do app (ela tem o próprio "voltar"). */

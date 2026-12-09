@@ -74,3 +74,6 @@ playwright-report/
 src/environments/environment.e2e.ts
 playwright-report-real/
 test-results-real/
+
+# Lighthouse CI (relatorios locais)
+.lighthouseci/

@@ -59,8 +59,9 @@ test.describe('rota publica no servidor de producao', () => {
     expect(lcp, 'LCP').toBeLessThanOrEqual(2500);
   });
 
-  // DEF-003-02: o JS da rota publica passa de 100 kB gzip (o orcamento de T037). Mais de 130 kB hoje: so o Angular e ~95 kB.
-  test.fail('DEF-003-02: JS da rota publica <= 100 kB gzip', async ({ page }) => {
+  // T037 (decisao do William em 2026-12-09): o orcamento do JS da rota publica passou de 100 kB para 135 kB gzip (133 a 134 kB
+  // medidos; so o Angular e ~95 kB). Era o DEF-003-02, registrado com `test.fail`; agora e um limite de verdade.
+  test('orcamento: JS da rota publica <= 135 kB gzip', async ({ page }) => {
     await page.route(/supabase\.co/, (route) => route.abort());
     const sizes = new Map<string, number>();
     const pending: Promise<void>[] = [];
@@ -75,7 +76,7 @@ test.describe('rota publica no servidor de producao', () => {
     await Promise.all(pending);
     const kb = [...sizes.values()].reduce((a, b) => a + b, 0) / 1024;
     test.info().annotations.push({ type: 'medido', description: `JS ${kb.toFixed(1)} kB gzip em ${sizes.size} arquivos` });
-    expect(kb).toBeLessThanOrEqual(100);
+    expect(kb).toBeLessThanOrEqual(135);
   });
 
   test('os quatro estados no build de producao: axe, sem erro tecnico, sem segredo, sem chunk do app autenticado', async ({ page, request }) => {

@@ -77,6 +77,18 @@ Igual à `004`: a máquina não tem Docker nem a CLI do Supabase. Todo "Feito qu
 
 ---
 
+> **Auditoria de 2026-12-06** (leitura de código, testes, execution-log e git; nada foi executado). Das 12 abertas, **nenhuma
+> está feita por completo**, por isso nenhuma caixa foi marcada:
+> - **Código ou QA, sem depender de ninguém**: T093 (provar o job `e2e-real` verde e conferir telas), T097 (corrigir as divergências do
+>   `quickstart.md` e rodar do zero), T100 (escrever `docs/dominio-tagfaro.md`; a execução é do William), T107 (roteiro de rotação no
+>   `quickstart.md` e spec no caminho pedido, ou ajustar a tarefa para `e2e-real/gate-security.spec.ts`).
+> - **Depende do William ou de ambiente**: T024A e T037A (preview da Vercel atrás do SSO), T025 (código e testes prontos em `src/server.ts` e
+>   `scan-api.ts`; só marcar depois da T024A), T037 (o JS da rota da tag está em ~133 kB gzip, contra 100 kB; decidir o novo orçamento),
+>   T084 e T085 (fonte JetBrains Mono e máscaras do lote-001), T099 (a contingência real é `contingency-view`; decidir se ainda quer a
+>   página estática de pré-lançamento).
+> - **Defasada**: T098 pedia revisão antes do merge em `develop`, e o merge já aconteceu (PR nº 5); não há registro explícito de um
+>   `/security-review` separado.
+
 ## Phase 1: Setup
 
 - [x] T001 [BE] Criar a branch `003-tag-qr` a partir de `develop`. Adicionar ao `.gitignore`:
@@ -247,7 +259,7 @@ Igual à `004`: a máquina não tem Docker nem a CLI do Supabase. Todo "Feito qu
 - [x] T036 [US1] [QA] `supabase/tests/rpc_resolve_tag.test.sql`: anti-enumeração e Rescue-First de
   `contracts/rls-expectations.md`, mais o caso de `contracts/integration-002-004.contract.md` §4.4
   (depois de `end_assignments_for_account`, a tag responde "não ativada"). **Feito quando**: passa.
-- [ ] T037 [US1] [QA] Orçamento da rota pública (LCP, TTFB, JS) e axe nas quatro telas públicas.
+- [x] T037 [US1] [QA] Orçamento da rota pública (LCP, TTFB, JS) e axe nas quatro telas públicas. **Fechada em 2026-12-09**: o orçamento de JS da rota da tag passou de 100 kB para **135 kB gzip** (decisão do William; 133,3 kB medidos). `check:bundle` e `e2e-real/prod-server.spec.ts` agora reprovam acima disso. TTFB e LCP foram medidos no servidor de produção local; a medição no preview da Vercel segue na T037A.
   **Feito quando**: dentro do orçamento e sem violações AA.
 - [ ] T037A [US1] [QA] **Conferência no preview da Vercel (PARE se falhar).** Com a página de
   resgate pronta, abrir uma tag do seed num deploy de preview, com o console do navegador aberto, e
@@ -483,7 +495,7 @@ Igual à `004`: a máquina não tem Docker nem a CLI do Supabase. Todo "Feito qu
 Estas duas tarefas não dependem das specs 002 e 004. Elas protegem o lote-001, que pode ser
 impresso antes de o MVP ficar pronto.
 
-- [ ] T099 [FE] Página de contingência de pré-lançamento: enquanto a rota `/:code` de verdade não
+- [x] T099 [FE] Página de contingência de pré-lançamento: enquanto a rota `/:code` de verdade não **Substituída em 2026-12-09 (decisão do William)**: não haverá página estática de pré-lançamento; a landing em `/` e a contingência real da rota `/:code` (`contingency-view`) cumprem o papel.
   existir em produção, qualquer caminho de um segmento em `tagfaro.com.br` responde `200` com uma
   página estática "Este pet tem dono. Em breve mais informações.", com o logo, sem JavaScript
   obrigatório, sem dados e com `noindex`. Implementar como a própria rota `/:codigo` atual

@@ -1093,7 +1093,7 @@ vestígio de PrimeNG.
     desvios e as paradas.
   - **Feito quando**: todos os comandos passam e o log está completo.
 
-- [x] T070 **BLOQUEADA (depende do William)**: trocar os arquivos do logo quando o novo wordmark em Outfit chegar — `public/logos/logo-full-light.svg`, `public/logos/logo-full-dark.svg` e, se preciso, `src/app/shared/components/faro/logo/brand-assets.ts`
+- [x] T070 ~~**BLOQUEADA (depende do William)**~~ (concluída em 2026-11-21): trocar os arquivos do logo quando o novo wordmark em Outfit chegar — `public/logos/logo-full-light.svg`, `public/logos/logo-full-dark.svg` e, se preciso, `src/app/shared/components/faro/logo/brand-assets.ts`
   - **Não execute até o William entregar os arquivos.** Deixe a tarefa desmarcada.
   - **Faça**, quando chegarem: se os arquivos tiverem os mesmos nomes e a mesma proporção
     (770 × 290), sobrescreva os dois em `public/logos/`. Se o nome ou a proporção mudarem, edite
@@ -1120,7 +1120,7 @@ vestígio de PrimeNG.
 - **US4 (T051–T056)**: depende da US3 (casca do tutor e galeria) e da US1 (diálogo).
 - **US5 (T057–T062)**: depende só da Fundação. Pode ser feita em qualquer momento depois da US2
   (a T062 edita o script criado na T038).
-- **Acabamento (T063–T070)**: depende de todas as histórias. A T070 fica bloqueada.
+- **Acabamento (T063–T070)**: depende de todas as histórias. A T070 foi concluída em 2026-11-21.
 
 ### Dentro da Fundação (ordem obrigatória)
 
@@ -1213,7 +1213,7 @@ Depois confira, um por um:
 - [x] `src/app/app.html` contém só `<router-outlet />`.
 - [x] `specs/002-ui-zardui/execution-log.md` tem a linha de base, o spike aprovado, os desvios,
       as regras de lint desligadas e o resultado final com a tabela "antes × depois".
-- [ ] A T070 continua desmarcada, com a nota de que depende do William.
+- [x] A T070 foi concluída: o logo em Outfit chegou em 2026-11-21 e foi conferido (ver `execution-log.md`, Fase 8). Nota antiga de "depende do William" superada.
 
 ---
 

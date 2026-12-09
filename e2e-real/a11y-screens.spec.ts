@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 import { expectNoHorizontalScroll, expectNoSeriousA11y, WIDTHS } from '../e2e/support/ui';
 import { loginViaUi, tid } from './support/flows';
@@ -107,4 +108,77 @@ test('DEF-003-03: axe sem violacao grave com um aviso (toast) na tela', async ({
   await expect(page.locator(tid('admin-pin-reveal-pin'))).toBeVisible({ timeout: 20_000 });
   await expect(page.locator('ngx-sonner-toast').first()).toBeAttached({ timeout: 5_000 });
   await expectNoSeriousA11y(page);
+});
+
+// ---------------------------------------------------------------------------------------------------------
+// Spec 005, T030: axe (WCAG 2.0/2.1 A e AA, ZERO violacoes, nao so as graves) na landing `/`, no SERVIDOR DE PRODUCAO CONSTRUIDO, nas
+// tres larguras, com um interruptor da demonstracao mudado, o modo perdido ligado e uma pergunta aberta, e com o menu do celular
+// aberto em 390 e 768. A `rescue-view` da moldura (`[inert]`) traz h1 e landmarks proprios e fica fora da arvore de acessibilidade:
+// o axe a ignora (mesma regra do `e2e/landing.spec.ts`). A landing nao usa o backend: so precisa de `E2E_PROD_URL` (porta 4300 do job `e2e`).
+const LANDING_PROD = process.env['E2E_PROD_URL'];
+const MENU_UNTIL = 1024; // o cabecalho completo so existe de `lg` (1024) em diante
+const landingAxe = (page: Page) =>
+  new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).exclude('[inert]').analyze();
+const landingReport = (vs: Awaited<ReturnType<typeof landingAxe>>['violations']) =>
+  vs.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`).join('\n');
+
+test.describe('landing no servidor de producao: axe A/AA em 3 larguras (T030)', () => {
+  test.skip(!LANDING_PROD, 'E2E_PROD_URL (servidor de producao construido) nao definido');
+  test.use({ baseURL: LANDING_PROD });
+
+  for (const size of SIZES) {
+    test(`axe: zero violacoes A/AA a ${size.width}px com interruptor mudado, modo perdido, pergunta aberta${size.width < MENU_UNTIL ? ' e menu aberto' : ''}`, async ({ page }) => {
+      test.setTimeout(120_000);
+      await page.setViewportSize(size);
+      await page.goto('/');
+      await expect(page.locator('.landing-root')).toHaveAttribute('data-reveal', 'on', { timeout: 20_000 });
+      await page.waitForLoadState('networkidle');
+
+      const toggle = page.getByTestId('landing-header-menu-toggle');
+      const list = page.getByTestId('landing-header-menu-list');
+      // a revelacao ao rolar mostra tudo (itens fora da tela comecam invisiveis e enganariam o contraste)
+      const step = await page.evaluate(() => window.innerHeight * 0.8);
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < height; y += step) {
+        await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+        await page.waitForTimeout(60);
+      }
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+
+      // demonstracao: um interruptor mudado e o modo perdido ligado (com o menu fechado: aberto, a lista cobre a pagina)
+      await page.locator('#demonstracao').scrollIntoViewIfNeeded();
+      const phone = page.getByTestId('landing-demo-toggle-phone').locator('button[role=switch]');
+      const before = await phone.getAttribute('aria-checked');
+      await expect(async () => {
+        await phone.click();
+        expect(await phone.getAttribute('aria-checked')).not.toBe(before);
+      }).toPass({ timeout: 20_000 });
+      await page.getByTestId('landing-demo-toggle-lost').locator('button[role=switch]').click();
+      await expect(page.getByTestId('landing-demo-frame').getByTestId('public-rescue-lost')).toHaveCount(1);
+
+      // uma pergunta alem da primeira (que ja nasce aberta)
+      const q = page.getByTestId('landing-faq-item').nth(1);
+      await q.locator('summary').click();
+      await expect(q).toHaveJSProperty('open', true);
+      await page.waitForTimeout(500); // transicoes de cor de 150 ms
+
+      const closed = await landingAxe(page);
+      expect(closed.violations, landingReport(closed.violations)).toEqual([]);
+      await expect(page.locator('h1:not([inert] h1)')).toHaveCount(1);
+      await expect(page.locator('main:not([inert] main)')).toHaveCount(1);
+      await expectNoHorizontalScroll(page);
+
+      // o mesmo estado com o menu do celular/tablet ABERTO (no topo, onde fica o botao)
+      if (size.width < MENU_UNTIL) {
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await toggle.click();
+        await expect(page.getByTestId('landing-header-menu')).toHaveJSProperty('open', true);
+        await expect(list).toBeVisible();
+        await page.waitForTimeout(300);
+        const withMenu = await landingAxe(page);
+        expect(withMenu.violations, landingReport(withMenu.violations)).toEqual([]);
+        await expectNoHorizontalScroll(page);
+      }
+    });
+  }
 });

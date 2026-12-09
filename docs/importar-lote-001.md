@@ -50,6 +50,10 @@ psql "$DATABASE_URL"
 ```
 
 ```sql
+-- O código queimado (ver o "Passo final") entra já anulado, na mesma transação: nunca fica `available`.
+-- Leia-o na foto da tag da landing (public/landing, fora de qualquer arquivo versionado) e guarde só nesta sessão:
+set burned 'COLE-AQUI-O-CODIGO-DA-FOTO'
+
 begin;
 
 -- Tabela temporária: some sozinha ao fim da sessão, e é apagada de novo no fim deste passo.
@@ -84,9 +88,13 @@ select code,
        qr_mask
   from lote_import;
 
+-- Anula o código queimado ANTES do commit. Esperado: UPDATE 1 (qualquer outro número: rollback).
+update public.tag_codes set status = 'void' where code = public.tag_normalize(:'burned') and batch_id = 'lote-001';
+
 -- Conferência DEPOIS de gravar.
 select count(*)                                  as no_banco   from public.tag_codes where batch_id = 'lote-001';                         -- 54
-select count(*) filter (where status = 'available') as disponiveis from public.tag_codes where batch_id = 'lote-001';                    -- 54
+select count(*) filter (where status = 'available') as disponiveis from public.tag_codes where batch_id = 'lote-001';                    -- 53
+select count(*) filter (where status = 'void')      as anulados    from public.tag_codes where batch_id = 'lote-001';                    -- 1
 -- Cada PIN do arquivo confere com o hash gravado (54 de 54), sem imprimir nenhum PIN:
 select count(*) as pins_conferem
   from lote_import l
@@ -140,3 +148,36 @@ Lotes depois do 001 **não** passam por este procedimento de leitura de máscara
 Function `admin-create-batch` gera códigos e PINs, grava só os hashes e devolve o pacote (hoje só `pins.csv`) uma única
 vez. A máscara calculada pelo servidor vale **apenas para lotes novos**; o lote-001 usa sempre a máscara lida das
 etiquetas impressas. Enquanto a etiqueta no servidor não existe (T084), veja `docs/producao-tags.md` para imprimir.
+
+## Passo final: conferir o código queimado (obrigatório antes da landing ir ao ar)
+
+Em 2026-12-06 o William decidiu **queimar um código do lote-001**: o que aparece impresso na foto da tag usada na seção
+"A tag" da landing (`design/landing/tag-frente-verso.jpg`, fora do git; o código também está nas imagens publicadas em
+`public/landing/tag-*`). Como fica visível num site público, **a tag desse código não pode ser ativada nem entregue**, e a
+etiqueta física dele deve ser descartada.
+
+**Desde 2026-12-06 a anulação faz parte do passo 2**: o código entra como `void` na mesma transação da importação (a variável
+`burned` no começo do bloco SQL), então não existe janela em que ele esteja `available`. Este passo final só **confere**:
+
+```sql
+select status from public.tag_codes where code = public.tag_normalize(:'burned');   -- esperado: void
+select count(*) from public.tag_codes where batch_id = 'lote-001' and status = 'available';   -- esperado: 53
+```
+
+1. Abra a página desse código no site: tem de mostrar "tag não encontrada" (a mesma mensagem de código inexistente).
+2. O código **não é apagado**: `void` preserva o histórico (Princípio VIII) e ninguém sai de `void` (o banco impede).
+3. Anote no log da importação (sem o código): "código queimado anulado em <data>". **A landing com a foto só vai a produção depois
+   disso.** Se o lote já tiver sido importado antes desta mudança no procedimento, anule o código pelo painel admin ("Anular
+   código") ou com `update public.tag_codes set status = 'void' where code = public.tag_normalize(:'burned');` e confira como acima.
+4. Enquanto o lote **não** for importado (como hoje: `tag_codes` tem 0 linhas), o código já responde "tag não encontrada",
+   como qualquer código inexistente: nada a anular ainda.
+
+## Registro: importação executada em 2026-12-09
+
+Importado no projeto Supabase de produção (`orawzpslqvduwsvmlemv`, migrations 0001 a 0037 registradas) pelo William, pelo `psql`
+no WSL, com o script local `importar-lote.psql` (fora do git) e o código queimado entrando como `void` na mesma transação.
+Conferido depois pelo MCP, sem imprimir código nem PIN: lote `lote-001` com 54 códigos; **53 `available` e 1 `void`**; todos com QR
+versão 3 e máscara de 0 a 7 (7 valores distintos); 54 hashes bcrypt com custo 12; nenhuma tag travada. `resolve_tag` do código
+queimado devolve só `not_found` (igual a um código inexistente); a de um código disponível devolve `available`.
+As máscaras vieram do `segno` 1.6.6 com a mesma chamada do `gerar_tags.py`; **ainda vale conferir 2 ou 3 etiquetas impressas** contra a máscara
+gravada (a reimpressão tem de sair idêntica, Princípio VIII).

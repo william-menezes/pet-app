@@ -28,6 +28,24 @@ test('galeria de desenvolvimento: as seis páginas das cascas abrem', async ({ p
   }
 });
 
+test('galeria de desenvolvimento: os seis estados da página da tag abrem em tela cheia', async ({ page }) => {
+  const states = [
+    ['rescue', 'public-rescue-photo'],
+    ['lost', 'public-rescue-lost'],
+    ['no-photo', 'public-rescue-photo-placeholder'],
+    ['owner', 'public-owner-banner'],
+    ['not-activated', 'public-not-activated'],
+    ['not-found', 'public-not-found'],
+  ] as const;
+  for (const [state, testId] of states) {
+    await page.goto(`/dev/ui/public/rescue/${state}`);
+    await expect(page.locator(`[data-testid="${testId}"]`), state).toBeVisible();
+    await expect(page.locator('[data-testid="dev-gallery"]'), state).toHaveCount(0);
+  }
+  await page.goto('/dev/ui/public/rescue?state=lost');
+  await expect(page.locator('[data-testid="public-rescue-reward"]')).toBeVisible();
+});
+
 // DEF-003-03: o aviso (toast) tem de passar no axe COM o aviso na tela e continuar anunciado a leitor de tela.
 test('galeria de desenvolvimento: o aviso na tela passa no axe e é anunciado (aria-live)', async ({ page }) => {
   // A galeria é renderizada no servidor em dev: o clique antes da hidratação não abriria o aviso.

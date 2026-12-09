@@ -36,7 +36,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./features/public/landing/landing').then((m) => m.Landing),
-    title: $localize`Faro — O caminho de volta para casa`,
+    title: $localize`Faro · Tag com QR Code para a coleira do seu pet`,
   },
 
   // ── Editar pet: os formulários do novo pet, na casca de fluxo (sempre clara). Fica antes de `app` para o caminho

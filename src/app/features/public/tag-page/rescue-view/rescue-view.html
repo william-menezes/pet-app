@@ -1,6 +1,6 @@
 @if (ownerView()) {
   <div
-    class="flex items-center gap-3 bg-brand px-4 py-3 md:px-8 md:py-3.5"
+    class="flex items-center gap-3 bg-brand px-4 py-3 pub-md:px-8 pub-md:py-3.5"
     role="status"
     data-testid="public-owner-banner"
   >
@@ -23,43 +23,43 @@
         [alt]="photoAlt()"
         width="1200"
         height="900"
-        fetchpriority="high"
-        loading="eager"
+        [attr.fetchpriority]="photoPriority()"
+        [attr.loading]="photoPriority() === 'high' ? 'eager' : 'lazy'"
         decoding="async"
         referrerpolicy="no-referrer"
-        class="absolute inset-0 size-full object-cover object-[center_28%] xl:object-[center_30%]"
+        class="absolute inset-0 size-full object-cover object-[center_28%] pub-xl:object-[center_30%]"
         data-testid="public-rescue-photo"
       />
     } @else {
       <div class="absolute inset-0 flex items-center justify-center" data-testid="public-rescue-photo-placeholder">
-        <app-focinho class="w-36 text-foreground/10 md:w-44 xl:w-64" />
+        <app-focinho class="w-36 text-foreground/10 pub-md:w-44 pub-xl:w-64" />
       </div>
     }
-    <div class="absolute top-4 left-4 md:top-6 md:left-6 xl:top-8 xl:left-8">
-      <div class="md:hidden"><app-brand-mark [size]="44" /></div>
-      <div class="hidden md:block xl:hidden"><app-brand-mark [size]="52" /></div>
-      <div class="hidden xl:block"><app-brand-mark [size]="56" /></div>
+    <div class="absolute top-4 left-4 pub-md:top-6 pub-md:left-6 pub-xl:top-8 pub-xl:left-8">
+      <div class="pub-md:hidden"><app-brand-mark [size]="44" /></div>
+      <div class="hidden pub-md:block pub-xl:hidden"><app-brand-mark [size]="52" /></div>
+      <div class="hidden pub-xl:block"><app-brand-mark [size]="56" /></div>
     </div>
   </div>
 
   @if (isLost()) {
     <div
       lead
-      class="rounded-t-3xl bg-lost text-lost-foreground md:rounded-t-4xl xl:rounded-none"
+      class="rounded-t-3xl bg-lost text-lost-foreground pub-md:rounded-t-4xl pub-xl:rounded-none"
       data-testid="public-rescue-lost"
     >
       <div
-        class="mx-auto flex w-full flex-col px-5 pt-[22px] pb-5 md:max-w-[560px] md:px-0 md:pt-9 md:pb-8 xl:max-w-none xl:px-24 xl:pt-[88px] xl:pb-11"
+        class="mx-auto flex w-full flex-col px-5 pt-[22px] pb-5 pub-md:max-w-[560px] pub-md:px-0 pub-md:pt-9 pub-md:pb-8 pub-xl:max-w-none pub-xl:px-24 pub-xl:pt-[88px] pub-xl:pb-11"
       >
         <h1
-          class="font-display text-[40px] leading-[1.02] font-bold tracking-[-0.03em] text-lost-foreground md:text-[56px] xl:text-[64px]"
+          class="font-display text-[40px] leading-[1.02] font-bold tracking-[-0.03em] text-lost-foreground pub-md:text-[56px] pub-xl:text-[64px]"
           data-testid="public-rescue-title"
         >
           <ng-container i18n>Sou {{ name() }}.</ng-container>
           <br />
           <ng-container i18n>Me perdi de casa.</ng-container>
         </h1>
-        <p class="mt-2.5 max-w-[480px] text-base leading-[1.45] md:mt-3.5 md:text-lg xl:mt-4 xl:text-[19px]" i18n>
+        <p class="mt-2.5 max-w-[480px] text-base leading-[1.45] pub-md:mt-3.5 pub-md:text-lg pub-xl:mt-4 pub-xl:text-[19px]" i18n>
           Minha família está me procurando. Você me ajuda a voltar para casa?
         </p>
         @if (elapsed() !== null || reward()) {
@@ -109,31 +109,31 @@
         </div>
       }
       <ng-container *ngTemplateOutlet="details" />
-      <div class="min-h-3 flex-1 xl:hidden"></div>
+      <div class="min-h-3 flex-1 pub-xl:hidden"></div>
       <ng-container *ngTemplateOutlet="actions" />
     </div>
   } @else {
     <div class="flex flex-1 flex-col">
       <h1
-        class="font-display text-[46px] leading-none font-bold tracking-[-0.03em] text-foreground md:text-[64px] xl:text-[72px]"
+        class="font-display text-[46px] leading-none font-bold tracking-[-0.03em] text-foreground pub-md:text-[64px] pub-xl:text-[72px]"
         data-testid="public-rescue-title"
       >
         <ng-container i18n>Oi, eu sou</ng-container>
         <br />
         {{ name() }}.
       </h1>
-      <p class="mt-3 max-w-[480px] text-[17px] leading-[1.45] text-text md:mt-4 md:text-[19px] xl:mt-[18px] xl:text-xl" data-testid="public-rescue-lead">
+      <p class="mt-3 max-w-[480px] text-[17px] leading-[1.45] text-text pub-md:mt-4 pub-md:text-[19px] pub-xl:mt-[18px] pub-xl:text-xl" data-testid="public-rescue-lead">
         @if (tutor(); as who) {
           <ng-container i18n>Se você me encontrou, avise {{ who }}. Minha família me leva de volta para casa.</ng-container>
         } @else {
           <ng-container i18n>Se você me encontrou, avise minha família. Ela me leva de volta para casa.</ng-container>
         }
       </p>
-      <div class="mt-3.5 flex flex-col gap-3.5 md:mt-4 xl:mt-5">
+      <div class="mt-3.5 flex flex-col gap-3.5 pub-md:mt-4 pub-xl:mt-5">
         <ng-container *ngTemplateOutlet="details" />
       </div>
-      <div class="min-h-3 flex-1 xl:hidden"></div>
-      <div class="hidden h-7 shrink-0 xl:block"></div>
+      <div class="min-h-3 flex-1 pub-xl:hidden"></div>
+      <div class="hidden h-7 shrink-0 pub-xl:block"></div>
       <ng-container *ngTemplateOutlet="actions" />
     </div>
   }

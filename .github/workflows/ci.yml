@@ -49,6 +49,11 @@ jobs:
           kill %1 || true
       - run: npm run check:secrets
       - run: npm run check:templates
+      # Spec 005, T045: gate FR-048A (QR legivel e codigo real da tag). O leitor de QR decodifica imagens e video com
+      # ffmpeg; sem o lote (que nao esta no CI) so o QR e o padrao em public/ reprovam. Excecao: public/landing/tag-*.
+      - name: ffmpeg para o leitor de QR
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npm run check:landing-codes
       - run: npm run test:scripts
       - run: npm run check:audit
 
@@ -177,3 +182,62 @@ jobs:
       - name: Parar o Supabase local
         if: always()
         run: supabase stop --no-backup || true
+
+  # Spec 005, T031 (research R13): Lighthouse (celular, 3 execucoes, mediana) na landing `/` do build de PRODUCAO. NAO usa o
+  # Supabase: a landing nao depende do backend. @lhci/cli fixado (0.16.1, publicado em 2026-11-11, conferido com `npm view`).
+  # O relatorio fica so como artefato do job (target `filesystem`): nada e enviado a servico de terceiros.
+  # Compressao: o servidor Node (`server.mjs`) serve sem gzip/brotli; a Vercel (producao) comprime. Medir o servidor cru daria um LCP
+  # de ~5,4 s que o visitante nunca ve. Um proxy de compressao (porta 4400 -> servidor na 4401) reproduz o que a Vercel entrega.
+  # O canonico (https://tagfaro.com.br/) nao confere em localhost: a auditoria `canonical` e pulada (lighthouserc.json); o e2e de
+  # producao (landing-prod.spec.ts) confere o canonico.
+  lighthouse:
+    name: lighthouse
+    runs-on: ubuntu-24.04 # traz o Google Chrome instalado
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Servidor de producao e proxy de compressao
+        run: |
+          cat > "$RUNNER_TEMP/zproxy.mjs" <<'EOF'
+          import http from 'node:http';
+          import zlib from 'node:zlib';
+          const [, , listen, target] = process.argv;
+          const TEXT = /^(text\/|application\/(javascript|json|xml|manifest\+json|ld\+json)|image\/svg\+xml)/;
+          http.createServer((req, res) => {
+            const up = http.request({ host: '127.0.0.1', port: Number(target), path: req.url, method: req.method, headers: { ...req.headers, 'accept-encoding': 'identity', host: 'localhost' } }, (r) => {
+              const h = { ...r.headers };
+              const br = /\bbr\b/.test(String(req.headers['accept-encoding'] ?? ''));
+              if (TEXT.test(String(h['content-type'] ?? '')) && !h['content-encoding']) {
+                delete h['content-length']; h['content-encoding'] = br ? 'br' : 'gzip'; h['vary'] = 'Accept-Encoding';
+                res.writeHead(r.statusCode, h);
+                r.pipe(br ? zlib.createBrotliCompress() : zlib.createGzip()).pipe(res);
+              } else { res.writeHead(r.statusCode, h); r.pipe(res); }
+            });
+            up.on('error', () => { res.statusCode = 502; res.end(); });
+            req.pipe(up);
+          }).listen(Number(listen), '127.0.0.1');
+          EOF
+          NG_ALLOWED_HOSTS=localhost PORT=4401 node dist/faro/server/server.mjs > /tmp/ssr-lh.log 2>&1 &
+          node "$RUNNER_TEMP/zproxy.mjs" 4400 4401 > /tmp/zproxy.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:4400/favicon.ico && break; sleep 1; done
+          curl -sf -o /dev/null http://localhost:4400/favicon.ico || { echo "::error::servidor de producao nao subiu"; exit 1; }
+          # a landing chega comprimida (brotli): o proxy esta no caminho
+          curl -sI -H "Accept-Encoding: br" http://localhost:4400/ | grep -qi "^content-encoding: br" || { echo "::error::proxy de compressao nao esta comprimindo"; exit 1; }
+      - name: Lighthouse (celular, 3 execucoes, mediana)
+        run: npx --yes @lhci/cli@0.16.1 autorun --config=lighthouserc.json
+      - name: Relatorio do Lighthouse
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-report
+          path: .lighthouseci
+          retention-days: 7
+          if-no-files-found: warn

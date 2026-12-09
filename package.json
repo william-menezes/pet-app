@@ -18,6 +18,7 @@
     "check:headers": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/security/check-headers.mjs",
     "check:secrets": "node scripts/security/check-secrets.mjs",
     "check:audit": "npm audit --omit=dev --audit-level=high",
+    "check:landing-codes": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/security/check-landing-codes.mjs",
     "check:templates": "node scripts/security/check-templates.mjs",
     "check:prod-config": "node scripts/security/check-prod-config.mjs",
     "test:scripts": "node --test \"scripts/security/*.test.mjs\"",

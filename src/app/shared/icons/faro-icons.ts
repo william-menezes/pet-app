@@ -1,6 +1,7 @@
 import type { IconDefinition, IconPack } from '@boxicons/js';
 import { AlertCircle } from '@boxicons/js/icons/AlertCircle';
 import { AlertTriangle } from '@boxicons/js/icons/AlertTriangle';
+import { Battery } from '@boxicons/js/icons/Battery';
 import { Bell } from '@boxicons/js/icons/Bell';
 import { Block } from '@boxicons/js/icons/Block';
 import { Camera } from '@boxicons/js/icons/Camera';
@@ -15,12 +16,16 @@ import { Eye } from '@boxicons/js/icons/Eye';
 import { EyeSlash } from '@boxicons/js/icons/EyeSlash';
 import { Home } from '@boxicons/js/icons/Home';
 import { InfoCircle } from '@boxicons/js/icons/InfoCircle';
+import { Keyboard } from '@boxicons/js/icons/Keyboard';
 import { ListUl } from '@boxicons/js/icons/ListUl';
 import { LoaderLines } from '@boxicons/js/icons/LoaderLines';
 import { Location } from '@boxicons/js/icons/Location';
 import { Lock } from '@boxicons/js/icons/Lock';
+import { Menu } from '@boxicons/js/icons/Menu';
 import { Minus } from '@boxicons/js/icons/Minus';
 import { PawPrint } from '@boxicons/js/icons/PawPrint';
+import { Pause } from '@boxicons/js/icons/Pause';
+import { Play } from '@boxicons/js/icons/Play';
 import { Plus } from '@boxicons/js/icons/Plus';
 import { Printer } from '@boxicons/js/icons/Printer';
 import { Qr } from '@boxicons/js/icons/Qr';
@@ -54,6 +59,7 @@ export const faroIcons = {
   chev: svg(ChevronRight),
   down: svg(ChevronDown),
   close: svg(X),
+  menu: svg(Menu),
   check: svg(Check),
   plus: svg(Plus),
   clock: svg(Clock),
@@ -79,6 +85,10 @@ export const faroIcons = {
   loader: svg(LoaderLines),
   alert: svg(AlertCircle),
   checkCircle: svg(CheckCircle),
+  battery: svg(Battery),
+  keyboard: svg(Keyboard),
+  pause: svg(Pause),
+  play: svg(Play),
   whats: svg(Whatsapp, 'brands'),
 };
 

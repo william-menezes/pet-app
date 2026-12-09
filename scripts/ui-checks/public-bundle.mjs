@@ -95,8 +95,12 @@ export function analyze(stats) {
   return { violations, publicSet, outputs };
 }
 
-/** Meta de JavaScript baixado pela rota da tag (gzip), em kB (contrato `rls-expectations`: JS <= 100 KB). */
-const TAG_ROUTE_BUDGET_KB = 100;
+/**
+ * Orçamento de JavaScript baixado pela rota da tag (gzip), em kB. Era 100 kB (contrato `rls-expectations`), mas o Angular
+ * sozinho passa de 95 kB e a rota nunca coube; em 2026-12-09 o William aprovou ~133 kB. Fixado em 135 kB (133,3 kB medidos em
+ * 2026-12-09, mais uma folga pequena): passar disso REPROVA o check.
+ */
+const TAG_ROUTE_BUDGET_KB = 135;
 
 function selfTest() {
   const sample = {
@@ -219,8 +223,9 @@ function main() {
   const tagRoute = routeSets.find(([entry]) => entry.endsWith('/tag-page/tag-page.ts'));
   if (tagRoute) {
     const { gz } = sizes(tagRoute[1]);
-    const verdict = gz / 1024 <= TAG_ROUTE_BUDGET_KB ? 'dentro da meta' : 'ACIMA da meta';
-    console.log(`  rota da tag: ${kb(gz)} em gzip, meta de ${TAG_ROUTE_BUDGET_KB} kB: ${verdict}`);
+    const over = gz / 1024 > TAG_ROUTE_BUDGET_KB;
+    console.log(`  rota da tag: ${kb(gz)} em gzip, orçamento de ${TAG_ROUTE_BUDGET_KB} kB: ${over ? 'ACIMA do orçamento' : 'dentro do orçamento'}`);
+    if (over) violations.push(`a rota da tag passou do orçamento de JavaScript: ${kb(gz)} em gzip (máximo ${TAG_ROUTE_BUDGET_KB} kB)`);
   }
 
   if (violations.length > 0) {

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-02T01:20:09.856Z",
+        "reason": "William decided Inter for body text on 2026-11-21 (docs/decisoes-pivo.md 'Fonte de títulos: Outfit... Inter continua no texto'; DESIGN.md Typography)"
+      }
+    ]
+  }
+}

@@ -209,7 +209,10 @@ O que está impresso é para sempre. Nada aqui muda sem aprovação explícita d
 - **Outfit** em títulos e botões; **Inter** no texto.
 - WhatsApp e Google usam o ícone oficial da empresa.
 - As telas de referência são as páginas "MVP v2" do canvas *Faro · Telas do MVP*, com cópia em `design/telas-v2/`. A direção foi aprovada em 12 telas-piloto; as demais ainda não foram revisadas pelo William. Em conflito, `DESIGN.md` e os contratos vencem a tela.
-- Para criticar ou refinar UI, use a skill **`impeccable`**.
+- A skill **`impeccable`** (4.13.0, em `.claude/skills/impeccable/`) é o guia de design de **todo** trabalho de
+  UI: carregue antes de criar ou mudar telas e use para criticar e refinar. O gancho dela (em
+  `.claude/settings.local.json`) roda o detector depois de cada edição. Em conflito, `DESIGN.md` e os contratos
+  vencem. Telemetria desligada. Atualizar: `npx impeccable@<versão> update`.
 
 ## Code Style
 
@@ -233,7 +236,7 @@ O que está impresso é para sempre. Nada aqui muda sem aprovação explícita d
 ## Fases
 
 - **MVP (em andamento)**: `001-login` (feito, em PrimeNG) · `002-ui-zardui` · `003-tag-qr` ·
-  `004-conta-tutor`.
+  `004-conta-tutor` · `005-landing-page` (landing em `/`).
 - **Fase 2**: carteira de saúde (vacinas, remédios, consultas, documentos) + lembretes.
 - **Depois, sem ordem**: emergência, família e cuidadores, peso, relatório para o veterinário.
 - **Ideia, sem compromisso**: checagem de sintomas por IA.
@@ -264,6 +267,17 @@ Pipeline em [docs/dev-pipeline.md](docs/dev-pipeline.md). Specs, planos e tarefa
 - 2026-11-21: Decisões de marca e produto fechadas em entrevista ([docs/decisoes-pivo.md](docs/decisoes-pivo.md)): lima como cor de ação, navy `#25337A`, Outfit, responsivo em três larguras, tema escuro só no app do tutor, sem service worker, SMS para confirmar celular. Telas "MVP v2" (87) e design system revisados no Claude Design.
 - 2026-11-21 (retomada): William confirmou as decisões das specs, com duas mudanças (WhatsApp começa marcado na ativação, com aviso; excluir conta mantém o PIN). Constituição **v2.1.0**. Logo em Outfit, `tools/tag-generator/gerar_tags.py` e o lote-001 entregues. Implementação **liberada**, começando pela `002`.
 - 2026-11-21: **Spec `002-ui-zardui` executada**: PrimeNG, PrimeIcons e `@primeuix/themes` saíram; ZardUI + Tailwind v4 com tema único em `src/styles.css`, componentes próprios em `shared/components/faro/`, cascas em `shared/shells/`, tema escuro só na casca do tutor, login refeito, service worker removido (arquivo de desligamento em `public/`), ícones do app a partir do focinho. Detalhe em `specs/002-ui-zardui/execution-log.md`.
+- 2026-12-01 a 2026-12-06: **Spec `005-landing-page` implementada** (landing em `/`, prerender; branch a partir da
+  `003-tag-qr`). Seções: cabeçalho (menu sem overlay abaixo de 1024px), primeira tela com vídeo (3 voltas, controle
+  de 44px), "Como funciona", demonstração (a própria `RescueView` numa moldura, por variantes `pub-md`/`pub-xl`/
+  `in-preview` que não mudam a página real; guarda de pixels em `e2e/rescue-pixels.spec.ts`), "A tag" (com foto),
+  "Planos" (**só prévia**, constituição **v2.2.0**: preço "R$ [PREÇO]", funções do backlog "Em breve"), faixa de
+  resgate, perguntas, chamada final, faixa clara "Achou um pet?" (campo do código) e rodapé. "Quero a tag" e
+  "Começar com…" levam a `/auth/criar-conta`. `DESIGN.md` ganhou a seção "Landing". Mídia original em
+  `design/landing/` (fora do git; `node scripts/landing-assets/build.mjs` gera `public/landing/`). Gate de privacidade:
+  `npm run check:landing-codes`. **Código real da foto da tag queimado por decisão do William: ele precisa estar
+  `void` no banco antes da landing ir a produção** (`docs/importar-lote-001.md`, "Passo final"). Detalhe e provas em
+  `specs/005-landing-page/execution-log.md`.
 - 2026-11-21: `CLAUDE.md` reescrito; `DESIGN.md` e `PRODUCT.md` criados; specs **`002-ui-zardui`**, **`003-tag-qr`** e **`004-conta-tutor`** criadas com plano e tarefas; subagentes reduzidos a três (backend, frontend, QA) e reescritos para o pivô. Implementação ainda **não iniciada**.
 
 <!-- MANUAL ADDITIONS START -->

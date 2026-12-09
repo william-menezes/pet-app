@@ -17,7 +17,7 @@ import { Logo } from '@/shared/components/faro/logo/logo';
   template: `
     <header class="flex items-center justify-between px-5 py-3.5 md:px-8 md:py-6 xl:px-12">
       <a routerLink="/" class="inline-flex min-h-11 items-center" aria-label="Faro" i18n-aria-label>
-        <app-logo tone="on-light" [height]="40" />
+        <app-logo tone="on-light" [height]="40" [homeLink]="true" />
       </a>
       <a
         routerLink="/auth/login"
